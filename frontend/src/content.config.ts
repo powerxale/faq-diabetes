@@ -1,0 +1,39 @@
+import { defineCollection, z } from 'astro:content';
+import { docsLoader } from '@astrojs/starlight/loaders';
+import { docsSchema } from '@astrojs/starlight/schema';
+
+export const collections = {
+  docs: defineCollection({
+    loader: docsLoader(),
+    schema: docsSchema({
+      extend: z.object({
+        date_added: z.string().optional(),
+        diabetes_subtypes: z.array(
+          z.enum(['Type 1', 'Type 2', 'LADA', 'MODY', 'Gestational', 'General'])
+        ).default(['General']),
+        correlated_conditions: z.array(z.string()).default([]),
+        affected_systems: z.array(
+          z.enum(['Endocrine', 'Cardiovascular', 'Renal', 'Nervous', 'Immune', 'Ocular', 'Metabolic'])
+        ).default([]),
+        sources: z.array(
+          z.object({
+            title: z.string(),
+            authors: z.string(),
+            year: z.number(),
+            study_type: z.enum([
+              'Systematic Review / Meta-Analysis',
+              'Randomized Controlled Trial (RCT)',
+              'Prospective Cohort Study',
+              'Observational / Cross-Sectional',
+              'Pathophysiology Review',
+              'Clinical Consensus Statement'
+            ]),
+            sample_or_scope: z.string(),
+            url_or_doi: z.string(),
+          })
+        ).default([]),
+        related_pages: z.array(z.string()).default([]),
+      }),
+    }),
+  }),
+};

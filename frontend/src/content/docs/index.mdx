@@ -1,0 +1,61 @@
+---
+title: "Diabetes Literature Wiki & AI Librarian"
+description: "Open-access, machine-curated scientific research archive on diabetes mechanisms, subtypes, and comorbidities."
+template: splash
+hero:
+  tagline: "A curated scientific literature repository on diabetes pathophysiology, organ system consequences, and cross-disease interactions."
+  actions:
+    - text: "Browse Master Catalog"
+      link: /catalog/
+      icon: right-arrow
+      variant: primary
+    - text: "Curation Log"
+      link: /log/
+      icon: open-book
+      variant: secondary
+---
+
+import DisclaimerBanner from '../../components/DisclaimerBanner.astro';
+import LibrarianChat from '../../components/LibrarianChat.astro';
+import { Card, CardGrid } from '@astrojs/starlight/components';
+
+<DisclaimerBanner />
+
+<LibrarianChat />
+
+## Core Knowledge Domains
+
+<CardGrid stagger>
+  <Card title="Diabetes Subtypes & Boundaries" icon="document">
+    Detailed molecular and clinical classifications from classic T1D and T2D to LADA, MODY, and gestational diabetes.
+    <br/>
+    👉 **Explore:** [LADA Pathophysiology](/subtypes/lada-pathophysiology/)
+  </Card>
+
+  <Card title="Physiological Mechanisms" icon="puzzle">
+    Cellular and biochemical cascades of glucose toxicity, mitochondrial superoxide overproduction, and vascular injury.
+    <br/>
+    👉 **Explore:** [Glycemic Variability & Endothelium](/mechanisms/glycemic-variability-endothelium/)
+  </Card>
+
+  <Card title="Comorbidities & Cross-Conditions" icon="random">
+    Shared genetic architecture (HLA haplotypes) and physiological interactions with autoimmune thyroiditis, celiac enteropathy, and more.
+    <br/>
+    👉 **Explore:** [Thyroid & Celiac Overlap](/comorbidities/autoimmune-thyroid-celiac-overlap/)
+  </Card>
+
+  <Card title="Deterministic Master Catalog" icon="list-format">
+    Machine-readable catalog powering Karpathy two-step retrieval for the AI Librarian and local CLI curators.
+    <br/>
+    👉 **Explore:** [Master Catalog Index](/catalog/)
+  </Card>
+</CardGrid>
+
+---
+
+## Archival Methodology & Non-Clinical Notice
+
+This repository operates under the **Karpathy `llm-wiki`** architecture:
+1. **Deterministic Grounding:** The AI Librarian retrieves content solely from verified, curated Markdown pages in this archive without ungrounded hallucination.
+2. **Explicit Attribution:** Every finding is cited with primary study design (RCT, Cohort, Meta-Analysis), publication year, cohort size, and persistent DOIs.
+3. **Strict Non-Clinical Boundary:** This platform does not provide diagnostic directives or drug dosing calculations.

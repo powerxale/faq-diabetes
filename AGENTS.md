@@ -1,0 +1,163 @@
+# AGENTS.md — Local Curator Rulebook (Karpathy `llm-wiki` Pattern)
+
+Welcome to the **Diabetes Literature Wiki & Read-Only AI Librarian**. This repository implements a hybrid Karpathy `llm-wiki` architecture: an open-access, machine-curated research archive maintained locally by LLM agents, compiled as a static Starlight documentation site, and surfaced to users via a read-only FastAPI librarian.
+
+---
+
+## 1. Ethical & Epistemic Guardrails (Non-Clinical Positioning)
+
+1. **Informational & Educational Scope Only:**
+   - This repository is an open-access, curated scientific literature archive on diabetes mellitus, its molecular and physiological mechanisms, systemic complications, and inter-disease relationships (comorbidities).
+   - **NEVER** frame articles or synthesized responses as "medically reviewed," clinical directives, treatment recommendations, or personalized medical advice.
+   - Disclaimers must be omnipresent: any user inquiring about personal diagnosis, symptom triage, or drug dosing must be referred to qualified healthcare providers.
+
+2. **Strict Attribution & Contextualization:**
+   - Always attribute empirical claims to specific published studies, clinical trials, systematic reviews, or pathophysiological consensus papers.
+   - State the publication year, study design, and sample size or scope (e.g., *"In a 2024 multicenter prospective cohort study (n=1,420)..."*, *"In a 2021 meta-analysis of 14 RCTs (n=4,890)..."*).
+   - When evidence is mixed or conflicting across trials, preserve both perspectives with their respective study designs and population characteristics; **never** discard or homogenize conflicting scientific data.
+
+3. **Windows 10 & Technical Execution Constraints:**
+   - **Encoding:** Always enforce `encoding="utf-8"` in all Python `open()`, `read_text()`, and `write_text()` operations to protect scientific glyphs (`β-cell`, `μmol/L`, `±SD`, `HbA1c ≥ 6.5%`).
+   - **Paths:** Always use `pathlib.Path` with native Windows path handling in Python 3.11+. Do not hardcode POSIX forward-slash strings in OS-level scripts.
+   - **PowerShell:** When running commands in Windows PowerShell, execute sequentially or separate with `;`. Do not use `&&` which is unsupported in PowerShell 5.1.
+
+---
+
+## 2. Repository Layout
+
+```text
+faq-diabetes/
+├── AGENTS.md                        # This rulebook
+├── PLAN.md                          # Implementation roadmap
+├── .gitignore
+├── raw/                             # Immutable source papers, notes, study excerpts
+│   └── .gitkeep
+├── scripts/                         # Curator Python utilities
+│   ├── validate_wiki.py             # Schema validator & link integrity checker
+│   └── ingest_helper.py             # Pre-ingestion formatter
+├── backend/                         # Public read-only FastAPI Librarian service
+│   ├── app/
+│   │   ├── config.py                # Environment & directory configuration
+│   │   ├── safety.py                # Regex safety & PII scrubbing guardrails
+│   │   ├── librarian.py             # Two-step catalog retrieval engine
+│   │   └── main.py                  # API routes & rate-limiting middleware
+│   └── tests/                       # Safety & catalog integrity test suite
+└── frontend/                        # Astro + Starlight static website
+    └── src/
+        ├── content.config.ts        # Zod schema for literature wiki collection
+        ├── components/              # SourceCard, DisclaimerBanner, LibrarianChat
+        └── content/docs/
+            ├── index.mdx            # Site landing page & overview
+            ├── catalog.md           # Machine-readable master index (Karpathy index.md)
+            ├── log.md               # Chronological curation audit log
+            ├── mechanisms/          # Pathophysiological pathways
+            ├── subtypes/            # Diabetes classifications & diagnostic boundaries
+            └── comorbidities/       # Associated autoimmune, vascular & metabolic conditions
+```
+
+---
+
+## 3. Frontmatter Schema Standard
+
+Every page in `frontend/src/content/docs/{mechanisms,subtypes,comorbidities}/` MUST include YAML frontmatter matching this schema:
+
+```yaml
+---
+title: "Article Title"
+description: "A concise 1-2 sentence summary of the scientific focus."
+date_added: "YYYY-MM-DD"
+diabetes_subtypes:
+  - "Type 1" # Valid: 'Type 1', 'Type 2', 'LADA', 'MODY', 'Gestational', 'General'
+correlated_conditions:
+  - "Hashimoto's Thyroiditis"
+affected_systems:
+  - "Endocrine" # Valid: 'Endocrine', 'Cardiovascular', 'Renal', 'Nervous', 'Immune', 'Ocular', 'Metabolic'
+sources:
+  - title: "Full paper or review title"
+    authors: "Primary author et al."
+    year: 2024
+    study_type: "Systematic Review / Meta-Analysis" # Valid enum options below
+    sample_or_scope: "n=1,420 adult patients"
+    url_or_doi: "https://doi.org/10.xxxx/xxxxx"
+related_pages:
+  - "/subtypes/example-slug/"
+---
+```
+
+### Valid `study_type` Enum Values:
+- `Systematic Review / Meta-Analysis`
+- `Randomized Controlled Trial (RCT)`
+- `Prospective Cohort Study`
+- `Observational / Cross-Sectional`
+- `Pathophysiology Review`
+- `Clinical Consensus Statement`
+
+---
+
+## 4. The Three Core Curator Operations
+
+Local curators (and LLM agents working on maintainer tasks) must execute only these three structured operations:
+
+### OPERATION 1: `INGEST <raw_file>`
+When adding a new paper or document from `raw/`:
+1. **Read & Analyze:** Parse the raw source document in `raw/<filename>.md`. Extract the key study metadata (authors, year, design, cohort size, DOI), core pathophysiological mechanisms, and clinical observations.
+2. **Determine Target Section:** Classify into one or more categories:
+   - `mechanisms/` (e.g. molecular cascades, oxidative stress, signaling pathways, insulin resistance pathways)
+   - `subtypes/` (e.g. LADA, MODY, T1D, T2D, neonatal diabetes)
+   - `comorbidities/` (e.g. celiac disease, thyroiditis, retinopathy, cardiovascular disease, CKD)
+3. **Draft / Update Wiki Articles:**
+   - Create new `.md` files or update existing ones in `frontend/src/content/docs/`.
+   - Maintain the required frontmatter with populated `sources` and `related_pages`.
+   - Use standard bidirectional Markdown links (`[Article Name](/category/slug/)`) between interconnected concepts to form a dense knowledge graph.
+4. **Update Master Catalog (`catalog.md`):**
+   - Add or update the article entry in `frontend/src/content/docs/catalog.md`.
+   - Include the Slug, Title, Subtypes, Correlated Conditions, Affected Systems, and a clean 1-sentence machine-readable summary.
+5. **Update Operation Log (`log.md`):**
+   - Append an entry formatted as:
+     ```markdown
+     ### [YYYY-MM-DD HH:MM] INGEST: <raw_filename>
+     - **Files Created/Modified:** `category/slug.md`
+     - **Key Topics:** Subtypes, mechanisms, or comorbidities added.
+     - **Curator Notes:** Summary of additions.
+     ```
+6. **Validate:** Run `python scripts/validate_wiki.py` to ensure schema conformance and zero broken links.
+
+---
+
+### OPERATION 2: `LINT`
+Periodic audit of repository health and scientific integrity:
+1. **Run Automated Checker:** Execute `python scripts/validate_wiki.py`.
+2. **Orphan & Link Detection:**
+   - Detect articles with no incoming links from other wiki pages.
+   - Detect references to non-existent pages.
+   - Detect discrepancy between files on disk and entries in `catalog.md`.
+3. **Contradiction & Epistemic Audit:**
+   - Review related articles to detect conflicting findings.
+   - Ensure conflicting findings are contextualized with study design differences (e.g., differing cohort demographics, assay sensitivities) rather than synthesized into false consensus.
+4. **Record in Log:**
+   - Record lint findings and remediation actions in `frontend/src/content/docs/log.md`.
+
+---
+
+### OPERATION 3: `QUERY` (Local Exploration)
+To synthesize answers for local research without altering the wiki:
+1. **Catalog First:** Consult `frontend/src/content/docs/catalog.md` to identify candidate articles addressing the query.
+2. **Read Pages:** Load only the identified pages with `encoding="utf-8"`.
+3. **Synthesize:** Ground the answer entirely in the loaded documents. Explicitly cite the study design, cohort, year, and DOI.
+4. **No Auto-Save:** Never alter or create wiki pages during a `QUERY` operation unless the maintainer specifically instructs an ingestion or revision.
+
+---
+
+## 5. Machine-Readable Catalog Format (`catalog.md`)
+
+`catalog.md` serves as the deterministic index for Karpathy two-step routing. It must follow a structured table or parseable block layout:
+
+```markdown
+# Master Literature Catalog
+
+| Slug | Title | Subtypes | Conditions | Systems | Summary |
+|---|---|---|---|---|---|
+| /subtypes/lada-pathophysiology/ | Latent Autoimmune Diabetes in Adults (LADA) Pathophysiology | LADA | Hashimoto's Thyroiditis, Celiac Disease | Endocrine, Immune | Characterized by adult-onset autoimmune beta-cell loss with positive GAD65 antibodies and slower C-peptide decline than juvenile T1D. |
+```
+
+This catalog allows the backend AI Librarian to route user queries with minimum context token usage and zero hallucinated URLs.

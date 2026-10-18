@@ -1,0 +1,136 @@
+---
+// SourceCard.astro
+interface Source {
+  title: string;
+  authors: string;
+  year: number;
+  study_type: string;
+  sample_or_scope: string;
+  url_or_doi: string;
+}
+
+interface Props {
+  sources?: Source[];
+  source?: Source;
+}
+
+const { sources = [], source } = Astro.props;
+const sourceList: Source[] = source ? [source] : sources;
+---
+
+{sourceList.length > 0 && (
+  <div class="source-card-container">
+    <h3 class="source-header">Referenced Primary Literature & Consensus</h3>
+    <div class="source-cards">
+      {sourceList.map((s) => (
+        <article class="source-card">
+          <div class="source-badge-row">
+            <span class="source-type-badge">{s.study_type}</span>
+            <span class="source-year">{s.year}</span>
+          </div>
+          <h4 class="source-title">
+            <a href={s.url_or_doi} target="_blank" rel="noopener noreferrer">
+              {s.title}
+              <span class="external-icon" aria-hidden="true"> ↗</span>
+            </a>
+          </h4>
+          <p class="source-authors"><strong>Authors:</strong> {s.authors}</p>
+          <p class="source-scope"><strong>Cohort / Scope:</strong> {s.sample_or_scope}</p>
+          <div class="source-doi">
+            <code>{s.url_or_doi}</code>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+)}
+
+<style>
+  .source-card-container {
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--sl-color-hairline, #e2e8f0);
+  }
+
+  .source-header {
+    font-size: 1.1rem;
+    margin-bottom: 1rem;
+    color: var(--sl-color-white, #0f172a);
+  }
+
+  .source-cards {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .source-card {
+    background: var(--sl-color-gray-6, #f8fafc);
+    border: 1px solid var(--sl-color-gray-5, #e2e8f0);
+    border-radius: 8px;
+    padding: 1rem 1.25rem;
+    transition: border-color 0.2s ease;
+  }
+
+  :global([data-theme='dark']) .source-card {
+    background: var(--sl-color-gray-6, #1e293b);
+    border-color: var(--sl-color-gray-5, #334155);
+  }
+
+  .source-badge-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.5rem;
+  }
+
+  .source-type-badge {
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    background-color: var(--sl-color-accent-low, #dbeafe);
+    color: var(--sl-color-accent-high, #1e40af);
+    padding: 0.2rem 0.55rem;
+    border-radius: 4px;
+  }
+
+  .source-year {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--sl-color-gray-3, #64748b);
+  }
+
+  .source-title {
+    font-size: 1rem;
+    margin: 0.25rem 0 0.5rem;
+    line-height: 1.35;
+  }
+
+  .source-title a {
+    color: var(--sl-color-accent-high, #2563eb);
+    text-decoration: none;
+  }
+
+  .source-title a:hover {
+    text-decoration: underline;
+  }
+
+  .source-authors,
+  .source-scope {
+    font-size: 0.85rem;
+    margin: 0.25rem 0;
+    line-height: 1.4;
+  }
+
+  .source-doi {
+    margin-top: 0.5rem;
+    font-size: 0.75rem;
+    word-break: break-all;
+  }
+
+  .source-doi code {
+    background: transparent;
+    padding: 0;
+    color: var(--sl-color-gray-3, #64748b);
+  }
+</style>
