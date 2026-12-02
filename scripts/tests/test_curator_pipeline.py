@@ -439,3 +439,50 @@ No backlink to alpha.
     assert report["total_pending_ingest"] == 1
     assert report["by_category"]["subtypes"]["published"] == 1
     assert report["by_category"]["subtypes"]["raw_met"] == 0
+
+
+def test_parse_jats_xml_blocks_entity_expansion_and_oversize():
+    """parse_jats_xml must reject XML entity expansion (Billion Laughs) and oversized inputs."""
+    import pytest
+    from defusedxml import EntitiesForbidden
+
+    malicious_xml = """<?xml version="1.0"?>
+<!DOCTYPE lolz [
+  <!ENTITY lol "lol">
+  <!ENTITY lol2 "&lol;&lol;&lol;&lol;">
+]>
+<article><body><p>&lol2;</p></body></article>"""
+    with pytest.raises(EntitiesForbidden):
+        fetch_sources.parse_jats_xml(malicious_xml)
+
+    oversized = "<article/>" + (" " * (fetch_sources.MAX_XML_BYTES + 10))
+    with pytest.raises(ValueError, match="15 MB"):
+        fetch_sources.parse_jats_xml(oversized)
+
+
+def test_validate_wiki_rejects_non_https_source_urls(tmp_path):
+    """validate_wiki_corpus must reject javascript: or http:// url_or_doi values."""
+    docs = tmp_path / "docs"
+    (docs / "subtypes").mkdir(parents=True)
+    (docs / "subtypes" / "xss.mdx").write_text(
+        """---
+title: "XSS Test"
+diabetes_subtypes: ["Type 1"]
+correlated_conditions: ["None"]
+sources:
+  - title: "Bad Source"
+    authors: "Attacker"
+    year: 2024
+    study_type: "Pathophysiology Review"
+    sample_or_scope: "Test"
+    url_or_doi: "javascript:alert(1)"
+---
+Body.
+""",
+        encoding="utf-8",
+    )
+    catalog_path = docs / "catalog.md"
+    catalog_path.write_text("| /subtypes/xss/ | XSS Test |\n", encoding="utf-8")
+
+    errors, _, _ = validate_wiki.validate_wiki_corpus(docs, catalog_path)
+    assert any("must be a safe https:// URL" in e for e in errors)

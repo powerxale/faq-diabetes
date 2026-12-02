@@ -12,12 +12,16 @@ dependencies = [
     "litellm>=1.30.0",
     "python-dotenv>=1.0.0",
     "pyyaml>=6.0",
+    "defusedxml>=0.7.1",
 ]
 
 [project.optional-dependencies]
 dev = [
     "pytest>=8.0.0",
     "httpx>=0.27.0",
+    "bandit>=1.7.9",
+    "pip-audit>=2.7.3",
+    "ruff>=0.6.0",
 ]
 
 [build-system]

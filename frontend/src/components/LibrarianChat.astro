@@ -30,6 +30,8 @@ const { apiEndpoint = '/api/ask' } = Astro.props;
         type="text"
         id="librarian-input"
         placeholder="e.g., How does glycemic variability trigger endothelial oxidative stress?"
+        minlength="2"
+        maxlength="1000"
         required
         autocomplete="off"
       />
@@ -39,23 +41,23 @@ const { apiEndpoint = '/api/ask' } = Astro.props;
     </div>
   </form>
 
-  <div id="librarian-loading" class="chat-loading" style="display: none;">
+  <div id="librarian-loading" class="chat-loading is-hidden">
     <div class="spinner"></div>
     <span>Consulting master catalog and synthesizing research...</span>
   </div>
 
-  <div id="librarian-error" class="chat-error" style="display: none;"></div>
+  <div id="librarian-error" class="chat-error is-hidden"></div>
 
-  <div id="librarian-response" class="chat-response" style="display: none;">
-    <div id="librarian-alert" class="response-alert" style="display: none;"></div>
+  <div id="librarian-response" class="chat-response is-hidden">
+    <div id="librarian-alert" class="response-alert is-hidden"></div>
     <div id="librarian-answer" class="response-text"></div>
 
-    <div id="librarian-internal-links-box" class="response-section" style="display: none;">
+    <div id="librarian-internal-links-box" class="response-section is-hidden">
       <h4>Archived Wiki Pages Cited</h4>
       <ul id="librarian-internal-links" class="wiki-link-list"></ul>
     </div>
 
-    <div id="librarian-external-sources-box" class="response-section" style="display: none;">
+    <div id="librarian-external-sources-box" class="response-section is-hidden">
       <h4>Primary Literature & DOIs</h4>
       <ul id="librarian-external-sources" class="external-source-list"></ul>
     </div>
@@ -65,38 +67,75 @@ const { apiEndpoint = '/api/ask' } = Astro.props;
 </div>
 
 <script>
+  const SAFE_INTERNAL_SLUG_RE = /^\/(subtypes|mechanisms|comorbidities)\/[a-z0-9-]+\/$/;
+
+  function isSafeInternalSlug(slug: unknown): slug is string {
+    return typeof slug === 'string' && SAFE_INTERNAL_SLUG_RE.test(slug.trim());
+  }
+
+  function parseSafeHttpsUrl(rawUrl: unknown): string | null {
+    if (typeof rawUrl !== 'string') return null;
+    try {
+      const parsed = new URL(rawUrl.trim());
+      return parsed.protocol === 'https:' ? parsed.href : null;
+    } catch {
+      return null;
+    }
+  }
+
+  function escapeHtml(str: string): string {
+    const p = document.createElement('p');
+    p.appendChild(document.createTextNode(str));
+    return p.innerHTML;
+  }
+
+  function formatMarkdown(md: string): string {
+    const escaped = escapeHtml(md || '');
+    return escaped
+      .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+      .replace(/\*(.*?)\*/g, '<em>$1</em>')
+      .replace(/\n\n/g, '<br/><br/>')
+      .replace(/\n- /g, '<br/>• ');
+  }
+
+  function setVisible(el: HTMLElement | null, visible: boolean): void {
+    if (!el) return;
+    el.classList.toggle('is-hidden', !visible);
+  }
+
   function setupLibrarian() {
-    const container = document.querySelector('.librarian-chat-card');
-    if (!container) return;
+    const container = document.querySelector('.librarian-chat-card') as HTMLElement | null;
+    if (!container || container.getAttribute('data-initialized') === 'true') return;
+    container.setAttribute('data-initialized', 'true');
 
     const endpoint = container.getAttribute('data-api-endpoint') || '/api/ask';
-    const form = document.getElementById('librarian-chat-form') as HTMLFormElement;
-    const input = document.getElementById('librarian-input') as HTMLInputElement;
-    const submitBtn = document.getElementById('librarian-submit') as HTMLButtonElement;
-    const loading = document.getElementById('librarian-loading') as HTMLElement;
-    const errorDiv = document.getElementById('librarian-error') as HTMLElement;
-    const responseDiv = document.getElementById('librarian-response') as HTMLElement;
-    const alertBox = document.getElementById('librarian-alert') as HTMLElement;
-    const answerBox = document.getElementById('librarian-answer') as HTMLElement;
-    const internalBox = document.getElementById('librarian-internal-links-box') as HTMLElement;
-    const internalList = document.getElementById('librarian-internal-links') as HTMLUListElement;
-    const externalBox = document.getElementById('librarian-external-sources-box') as HTMLElement;
-    const externalList = document.getElementById('librarian-external-sources') as HTMLUListElement;
-    const disclaimerBox = document.getElementById('librarian-disclaimer') as HTMLElement;
+    const form = document.getElementById('librarian-chat-form') as HTMLFormElement | null;
+    const input = document.getElementById('librarian-input') as HTMLInputElement | null;
+    const submitBtn = document.getElementById('librarian-submit') as HTMLButtonElement | null;
+    const loading = document.getElementById('librarian-loading') as HTMLElement | null;
+    const errorDiv = document.getElementById('librarian-error') as HTMLElement | null;
+    const responseDiv = document.getElementById('librarian-response') as HTMLElement | null;
+    const alertBox = document.getElementById('librarian-alert') as HTMLElement | null;
+    const answerBox = document.getElementById('librarian-answer') as HTMLElement | null;
+    const internalBox = document.getElementById('librarian-internal-links-box') as HTMLElement | null;
+    const internalList = document.getElementById('librarian-internal-links') as HTMLUListElement | null;
+    const externalBox = document.getElementById('librarian-external-sources-box') as HTMLElement | null;
+    const externalList = document.getElementById('librarian-external-sources') as HTMLUListElement | null;
+    const disclaimerBox = document.getElementById('librarian-disclaimer') as HTMLElement | null;
 
-    if (!form || !input) return;
+    if (!form || !input || !submitBtn) return;
 
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
       const query = input.value.trim();
-      if (!query) return;
+      if (query.length < 2 || query.length > 1000) return;
 
-      loading.style.display = 'flex';
-      errorDiv.style.display = 'none';
-      responseDiv.style.display = 'none';
-      alertBox.style.display = 'none';
-      internalBox.style.display = 'none';
-      externalBox.style.display = 'none';
+      setVisible(loading, true);
+      setVisible(errorDiv, false);
+      setVisible(responseDiv, false);
+      setVisible(alertBox, false);
+      setVisible(internalBox, false);
+      setVisible(externalBox, false);
       submitBtn.disabled = true;
 
       try {
@@ -104,6 +143,7 @@ const { apiEndpoint = '/api/ask' } = Astro.props;
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ query }),
+          signal: AbortSignal.timeout(20_000),
         });
 
         if (!res.ok) {
@@ -113,76 +153,106 @@ const { apiEndpoint = '/api/ask' } = Astro.props;
 
         const data = await res.json();
 
-        // Render response
-        responseDiv.style.display = 'block';
+        setVisible(responseDiv, true);
 
         if (data.is_blocked) {
-          alertBox.style.display = 'block';
-          alertBox.className = 'response-alert alert-blocked';
-          alertBox.innerHTML = `<strong>Notice:</strong> ${escapeHtml(data.answer_markdown)}`;
-          answerBox.innerHTML = '';
-        } else {
-          answerBox.innerHTML = formatMarkdown(data.answer_markdown);
+          if (alertBox) {
+            setVisible(alertBox, true);
+            alertBox.className = 'response-alert alert-blocked';
+            alertBox.textContent = '';
+            const label = document.createElement('strong');
+            label.textContent = 'Notice: ';
+            alertBox.appendChild(label);
+            alertBox.appendChild(document.createTextNode(String(data.answer_markdown || '')));
+          }
+          if (answerBox) answerBox.textContent = '';
+        } else if (answerBox) {
+          answerBox.innerHTML = formatMarkdown(String(data.answer_markdown || ''));
         }
 
-        // Render Internal Links
-        if (data.internal_wiki_links && data.internal_wiki_links.length > 0) {
-          internalBox.style.display = 'block';
-          internalList.innerHTML = data.internal_wiki_links
-            .map((link: string) => `<li><a href="${link}">${escapeHtml(link)}</a></li>`)
-            .join('');
+        // Render Internal Links via safe DOM construction
+        if (internalList && Array.isArray(data.internal_wiki_links)) {
+          internalList.textContent = '';
+          const safeLinks = data.internal_wiki_links.filter(isSafeInternalSlug);
+          if (safeLinks.length > 0) {
+            setVisible(internalBox, true);
+            for (const link of safeLinks) {
+              const li = document.createElement('li');
+              const a = document.createElement('a');
+              a.setAttribute('href', link);
+              a.textContent = link;
+              li.appendChild(a);
+              internalList.appendChild(li);
+            }
+          }
         }
 
-        // Render External Sources
-        if (data.external_sources && data.external_sources.length > 0) {
-          externalBox.style.display = 'block';
-          externalList.innerHTML = data.external_sources
-            .map((s: any) => `<li>
-              <a href="${s.url_or_doi}" target="_blank" rel="noopener noreferrer">
-                <strong>${escapeHtml(s.title || s.url_or_doi)}</strong>
-              </a>
-              ${s.authors ? `— <em>${escapeHtml(s.authors)} (${s.year || ''})</em>` : ''}
-              ${s.sample_or_scope ? `<br/><small>Cohort: ${escapeHtml(s.sample_or_scope)}</small>` : ''}
-            </li>`)
-            .join('');
+        // Render External Sources strictly validating https:// URLs
+        if (externalList && Array.isArray(data.external_sources)) {
+          externalList.textContent = '';
+          let addedCount = 0;
+          for (const s of data.external_sources) {
+            if (!s || typeof s !== 'object') continue;
+            const safeHref = parseSafeHttpsUrl(s.url_or_doi);
+            if (!safeHref) continue;
+
+            const li = document.createElement('li');
+            const a = document.createElement('a');
+            a.setAttribute('href', safeHref);
+            a.setAttribute('target', '_blank');
+            a.setAttribute('rel', 'noopener noreferrer');
+            const strong = document.createElement('strong');
+            strong.textContent = String(s.title || safeHref);
+            a.appendChild(strong);
+            li.appendChild(a);
+
+            if (s.authors) {
+              li.appendChild(document.createTextNode(' — '));
+              const em = document.createElement('em');
+              em.textContent = `${String(s.authors)} (${String(s.year || '')})`;
+              li.appendChild(em);
+            }
+
+            if (s.sample_or_scope) {
+              li.appendChild(document.createElement('br'));
+              const small = document.createElement('small');
+              small.textContent = `Cohort: ${String(s.sample_or_scope)}`;
+              li.appendChild(small);
+            }
+
+            externalList.appendChild(li);
+            addedCount += 1;
+          }
+          if (addedCount > 0) {
+            setVisible(externalBox, true);
+          }
         }
 
-        if (data.disclaimer) {
-          disclaimerBox.textContent = data.disclaimer;
+        if (disclaimerBox && data.disclaimer) {
+          disclaimerBox.textContent = String(data.disclaimer);
         }
-
-      } catch (err: any) {
-        errorDiv.style.display = 'block';
-        errorDiv.textContent = `Error connecting to AI Librarian API: ${err.message || err}. (Make sure the backend is running at ${endpoint})`;
+      } catch (err: unknown) {
+        if (errorDiv) {
+          setVisible(errorDiv, true);
+          const message = err instanceof Error ? err.message : String(err);
+          errorDiv.textContent = `Error connecting to AI Librarian API: ${message}`;
+        }
       } finally {
-        loading.style.display = 'none';
+        setVisible(loading, false);
         submitBtn.disabled = false;
       }
     });
-
-    function escapeHtml(str: string): string {
-      const p = document.createElement('p');
-      p.appendChild(document.createTextNode(str));
-      return p.innerHTML;
-    }
-
-    function formatMarkdown(md: string): string {
-      // Basic formatting for paragraphs, bold, lists
-      const escaped = escapeHtml(md);
-      return escaped
-        .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
-        .replace(/\*(.*?)\*/g, '<em>$1</em>')
-        .replace(/\n\n/g, '<br/><br/>')
-        .replace(/\n- /g, '<br/>• ');
-    }
   }
 
-  // Initialize on load and on Astro page swaps
   setupLibrarian();
   document.addEventListener('astro:page-load', setupLibrarian);
 </script>
 
 <style>
+  .is-hidden {
+    display: none !important;
+  }
+
   .librarian-chat-card {
     border: 1px solid var(--sl-color-accent, #3b82f6);
     background: var(--sl-color-gray-6, #f8fafc);

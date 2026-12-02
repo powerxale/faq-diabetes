@@ -22,6 +22,7 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 from typing import Any, Dict, Iterable, List, Optional, Tuple
 
+from defusedxml import ElementTree as SafeET
 import httpx
 import yaml
 
@@ -581,9 +582,14 @@ def _truncate_text(text: str, limit: int) -> str:
     return cut.rstrip() + "\n\n[...truncated to curator context budget...]"
 
 
+MAX_XML_BYTES = 15 * 1024 * 1024
+
+
 def parse_jats_xml(xml_text: str, max_chars: int = 28000) -> Dict[str, str]:
-    """Parse PMC JATS XML into structured Markdown sections."""
-    root = ET.fromstring(xml_text)
+    """Parse PMC JATS XML into structured Markdown sections using defusedxml."""
+    if len(xml_text.encode("utf-8")) > MAX_XML_BYTES:
+        raise ValueError("XML payload exceeds 15 MB safety limit")
+    root = SafeET.fromstring(xml_text)
 
     abstract_elems = root.findall(".//abstract")
     abstract_parts = [_clean_xml_text(ab) for ab in abstract_elems]

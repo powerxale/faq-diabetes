@@ -169,3 +169,28 @@ To synthesize answers for local research without altering the wiki:
 ```
 
 This catalog allows the backend AI Librarian to route user queries with minimum context token usage and zero hallucinated URLs.
+
+---
+
+## 6. Engineering Robustness, Context7 MCP & Security Guardrails
+
+1. **Mandatory Context7 MCP Documentation Lookup (`context7`):**
+   - Whenever adding, upgrading, debugging, or modifying framework/library integrations—including **Astro**, **Starlight**, **Cloudflare Workers / Wrangler**, **FastAPI**, **Starlette**, **Pydantic**, or **LiteLLM**—agents MUST query the **Context7 MCP server** (`resolve-library-id` followed by `query-docs`, scoped to a single concept per query) instead of relying on pre-training memory.
+   - Never send API keys, credentials, or private user data inside Context7 query strings.
+
+2. **Secret & Transport Hygiene:**
+   - Pass upstream LLM credentials strictly via HTTP headers (`x-goog-api-key` for Gemini); **never** append API keys to request URLs (`?key=...`).
+   - Keep `.env`, `.dev.vars`, and `.dev.vars.*` untracked (enforced in `.gitignore`). Never echo raw upstream exceptions, stack traces, or host filesystem paths in HTTP responses (`/api/health` or 5xx handlers).
+
+3. **Pre-LLM Safety Parity & Prompt Isolation:**
+   - Normalize incoming queries with Unicode `NFKC` and strip zero-width/invisible formatting and ASCII control characters before evaluating safety regexes.
+   - Enforce emergency blocks for both `mg/dL` and `mmol/L` glycemic crisis thresholds, prescriptive dosing refusals, and GDPR Article 9 PII redaction identically across `backend/app/safety.py` and `frontend/src/worker.ts`, verified against `scripts/tests/shared_safety_vectors.json`.
+   - Separate LLM system instructions (`systemInstruction` / `role: "system"`) from untrusted user text wrapped in `<user_query>` tags.
+
+4. **Path Containment, Catalog Allowlisting & Safe DOM Rendering:**
+   - Validate all LLM-selected slugs against `^/(subtypes|mechanisms|comorbidities)/[a-z0-9-]+/$` and require membership in `catalog.md`. Enforce `Path.resolve().is_relative_to(docs_dir.resolve())` in Python and `Object.hasOwn(...)` in TypeScript.
+   - Enforce `https://` URLs for all external citations (`url_or_doi`). Build interactive DOM links in `frontend/` using safe DOM APIs (`document.createElement` + `textContent`) rather than interpolating untrusted strings into `innerHTML`.
+
+5. **Supply Chain & CI Security:**
+   - Parse untrusted external XML (e.g., Europe PMC JATS) exclusively with `defusedxml` under an explicit size ceiling.
+   - Pin all GitHub Actions in `.github/workflows/` to full commit SHAs with least-privilege `permissions` and `timeout-minutes`.

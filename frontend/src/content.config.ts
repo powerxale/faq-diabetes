@@ -54,10 +54,12 @@ export const collections = {
               'Clinical Consensus Statement'
             ]),
             sample_or_scope: z.string(),
-            url_or_doi: z.string(),
+            url_or_doi: z.string().url().startsWith('https://'),
           })
         ).default([]),
-        related_pages: z.array(z.string()).default([]),
+        related_pages: z.array(
+          z.string().regex(/^\/(subtypes|mechanisms|comorbidities)\/[a-z0-9-]+\/?$/)
+        ).default([]),
       }),
     }),
   }),

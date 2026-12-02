@@ -25,6 +25,8 @@ htmlcov/
 .env
 .env.local
 *.env
+.dev.vars
+.dev.vars.*
 
 # IDE & OS
 .vscode/

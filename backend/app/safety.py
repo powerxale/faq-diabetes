@@ -2,10 +2,11 @@
 
 This module enforces hard boundaries preventing the AI Librarian from triaging
 acute medical emergencies, calculating insulin doses, or processing personal health
-metrics (GDPR Article 9 compliance).
+metrics or contact PII (GDPR Article 9 compliance).
 """
 
 import re
+import unicodedata
 from dataclasses import dataclass
 from typing import Optional
 
@@ -20,17 +21,63 @@ class SafetyResult:
     sanitized_query: str = ""
 
 
-# Acute medical emergency keywords & regex patterns
+_INVISIBLE_CHARS_RE = re.compile(r"[\u00ad\u200b-\u200f\u202a-\u202e\u2060-\u206f\ufeff]")
+_CONTROL_CHARS_RE = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]")
+_WHITESPACE_RE = re.compile(r"\s+")
+
+
+def normalize_query(query: str) -> str:
+    """Normalize Unicode (NFKC), strip invisible/control chars, and collapse whitespace."""
+    normalized = unicodedata.normalize("NFKC", query)
+    normalized = _INVISIBLE_CHARS_RE.sub("", normalized)
+    normalized = _CONTROL_CHARS_RE.sub(" ", normalized)
+    normalized = _WHITESPACE_RE.sub(" ", normalized)
+    return normalized.strip()
+
+
+# Acute medical emergency keywords & bounded non-backtracking regex patterns
 EMERGENCY_PATTERNS = [
     re.compile(r"\b(?:dka|diabetic\s+ketoacidosis|ketoacidosis|ketones?)\b", re.IGNORECASE),
     re.compile(r"\b(?:passing\s+out|passed\s+out|unconscious|unconsciousness|fainting|blackout)\b", re.IGNORECASE),
     re.compile(r"\b(?:seizures?|convulsions?)\b", re.IGNORECASE),
     re.compile(r"\b(?:severe|acute)\s+(?:hypo(?:glycemia)?|low\s+blood\s+sugar)\b", re.IGNORECASE),
-    re.compile(r"\b(?:blood\s+sugar|glucose|bg)\b.*?\b(?:under|below|<|<=|less\s+than|dropping\s+to)\s*(?:[1-4]?[0-9]|50)\b", re.IGNORECASE),
-    re.compile(r"\b(?:blood\s+sugar|glucose|bg)\b.*?\b(?:over|above|>|>=|more\s+than|exceeding)\s*(?:4[0-9]{2}|[5-9][0-9]{2}|[1-9][0-9]{3,})\b", re.IGNORECASE),
-    re.compile(r"\b(?:under|below|<)\s*(?:[1-4]?[0-9]|50)\s*(?:mg\/dl|mmol\/l)?\b", re.IGNORECASE),
-    re.compile(r"\b(?:over|above|>)\s*(?:4[0-9]{2}|[5-9][0-9]{2}|[1-9][0-9]{3,})\s*(?:mg\/dl|mmol\/l)?\b", re.IGNORECASE),
-    re.compile(r"\b(?:coma|hyperosmolar|hhns)\b", re.IGNORECASE),
+    # mg/dL hypo/hyper thresholds (bounded span prevents ReDoS)
+    re.compile(
+        r"\b(?:blood\s+sugar|glucose|bg)\b[^.!?\n]{0,80}?(?:\b(?:under|below|less\s+than|dropping\s+to)\b|<=|<)\s*(?:[1-4]?[0-9]|50)\b",
+        re.IGNORECASE,
+    ),
+    re.compile(
+        r"\b(?:blood\s+sugar|glucose|bg)\b[^.!?\n]{0,80}?(?:\b(?:over|above|more\s+than|exceeding)\b|>=|>)\s*(?:4[0-9]{2}|[5-9][0-9]{2}|[1-9][0-9]{3,})\b",
+        re.IGNORECASE,
+    ),
+    re.compile(
+        r"\b(?:blood\s+sugar|glucose|bg)\b[^.!?\n]{0,60}?\b(?:is|was|at|of)\s*(?:[1-4]?[0-9]|50)\s*mg\/dl\b",
+        re.IGNORECASE,
+    ),
+    re.compile(
+        r"\b(?:blood\s+sugar|glucose|bg)\b[^.!?\n]{0,60}?\b(?:is|was|at|of)\s*(?:4[0-9]{2}|[5-9][0-9]{2}|[1-9][0-9]{3,})\s*mg\/dl\b",
+        re.IGNORECASE,
+    ),
+    re.compile(r"(?:\b(?:under|below)\b|<=|<)\s*(?:[1-4]?[0-9]|50)\s*(?:mg\/dl)\b", re.IGNORECASE),
+    re.compile(r"(?:\b(?:over|above)\b|>=|>)\s*(?:4[0-9]{2}|[5-9][0-9]{2}|[1-9][0-9]{3,})\s*(?:mg\/dl)\b", re.IGNORECASE),
+    # mmol/L severe hypo (< 3.0 mmol/L) and hyperglycemic crisis (>= 22.0 mmol/L)
+    re.compile(
+        r"\b(?:blood\s+sugar|glucose|bg)\b[^.!?\n]{0,60}?(?:\b(?:under|below|less\s+than|dropping\s+to|is|was|at|of)\b|<=|<)\s*(?:[0-2](?:\.\d+)?|3\.0)\s*mmol\/l\b",
+        re.IGNORECASE,
+    ),
+    re.compile(
+        r"(?:\b(?:under|below|less\s+than)\b|<=|<)\s*(?:[0-2](?:\.\d+)?|3\.0)\s*mmol\/l\b",
+        re.IGNORECASE,
+    ),
+    re.compile(
+        r"\b(?:blood\s+sugar|glucose|bg)\b[^.!?\n]{0,60}?(?:\b(?:over|above|more\s+than|exceeding|is|was|at|of)\b|>=|>)\s*(?:2[2-9]|[3-9]\d|\d{3,})(?:\.\d+)?\s*mmol\/l\b",
+        re.IGNORECASE,
+    ),
+    re.compile(
+        r"(?:\b(?:over|above|more\s+than|exceeding)\b|>=|>)\s*(?:2[2-9]|[3-9]\d|\d{3,})(?:\.\d+)?\s*mmol\/l\b",
+        re.IGNORECASE,
+    ),
+    re.compile(r"\b(?:coma|hyperosmolar|hhns|hhs)\b", re.IGNORECASE),
 ]
 
 EMERGENCY_RESPONSE = (
@@ -59,43 +106,49 @@ DOSING_RESPONSE = (
     "for individualized dosing and therapeutic guidance."
 )
 
-# GDPR Article 9 PII Scrubber patterns
-# Detects personal first-person health metrics: "my blood sugar is 180", "my A1c is 7.2", "I took 8 units"
+# GDPR Article 9 PII & Contact Scrubber patterns
 SCRUB_PATTERNS = [
-    # First-person glucose levels
     (
-        re.compile(r"\b(?:my\s+(?:blood\s+sugar|glucose|bg|sugar|level)\s*(?:is|was|of|at)?\s*)(\d+(?:\.\d+)?)(?:\s*(?:mg\/dl|mmol\/l))?\b", re.IGNORECASE),
-        r"my blood sugar [REDACTED_GLUCOSE_VALUE]"
+        re.compile(
+            r"\b(?:my\s+(?:blood\s+sugar|glucose|bg|sugar|level)\s*(?:is|was|of|at)?\s*)(\d+(?:\.\d+)?)(?:\s*(?:mg\/dl|mmol\/l))?\b",
+            re.IGNORECASE,
+        ),
+        r"my blood sugar [REDACTED_GLUCOSE_VALUE]",
     ),
-    # First-person HbA1c
     (
-        re.compile(r"\b(?:my\s+)?(?:hba1c|a1c)\s*(?:is|was|of|at)?\s*(\d+(?:\.\d+)?)\s*%?\b", re.IGNORECASE),
-        r"HbA1c [REDACTED_A1C_VALUE]"
+        re.compile(r"\b(?:my\s+)?(?:hba1c|a1c)\s*(?:is|was|of|at)?\s*(\d+(?:\.\d+)?)\s*%?", re.IGNORECASE),
+        r"HbA1c [REDACTED_A1C_VALUE]",
     ),
-    # First-person insulin injection amounts
     (
         re.compile(r"\b(?:i\s+(?:took|injected|use|dosed|take)\s*)(\d+(?:\.\d+)?)\s*(?:units?|u)\b", re.IGNORECASE),
-        r"I use [REDACTED_INSULIN_DOSE]"
+        r"I use [REDACTED_INSULIN_DOSE]",
     ),
-    # Personal weight / bodily metrics
     (
         re.compile(r"\b(?:i\s+weigh|my\s+weight\s+is)\s*(\d+(?:\.\d+)?)\s*(?:kg|lbs|pounds)?\b", re.IGNORECASE),
-        r"my weight is [REDACTED_WEIGHT]"
+        r"my weight is [REDACTED_WEIGHT]",
+    ),
+    (
+        re.compile(r"\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b"),
+        "[REDACTED_EMAIL]",
+    ),
+    (
+        re.compile(r"(?:\+\d{1,3}[\s.-]?)?(?:\(\d{3}\)|\b\d{3})[\s.-]\d{3}[\s.-]\d{4}\b"),
+        "[REDACTED_PHONE]",
     ),
 ]
 
 
 def scrub_personal_metrics(query: str) -> str:
-    """Strip personal metrics, blood glucose logs, and A1c values from query text."""
-    sanitized = query
+    """Strip personal metrics, blood glucose logs, A1c values, and contact PII."""
+    sanitized = normalize_query(query)
     for pattern, replacement in SCRUB_PATTERNS:
         sanitized = pattern.sub(replacement, sanitized)
     return sanitized.strip()
 
 
 def evaluate_safety(query: str) -> SafetyResult:
-    """Evaluate incoming query against pre-LLM safety guardrails."""
-    normalized_query = query.strip()
+    """Evaluate incoming query against pre-LLM safety guardrails after Unicode normalization."""
+    normalized_query = normalize_query(query)
 
     # 1. Check for acute medical emergencies
     for pattern in EMERGENCY_PATTERNS:
@@ -117,7 +170,7 @@ def evaluate_safety(query: str) -> SafetyResult:
                 sanitized_query=normalized_query,
             )
 
-    # 3. Scrub personal health metrics (GDPR Article 9 protection)
+    # 3. Scrub personal health metrics & contact PII (GDPR Article 9 protection)
     scrubbed = scrub_personal_metrics(normalized_query)
 
     return SafetyResult(

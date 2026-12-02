@@ -29,10 +29,14 @@ const sourceList: Source[] = source ? [source] : sources;
             <span class="source-year">{s.year}</span>
           </div>
           <h4 class="source-title">
-            <a href={s.url_or_doi} target="_blank" rel="noopener noreferrer">
-              {s.title}
-              <span class="external-icon" aria-hidden="true"> ↗</span>
-            </a>
+            {s.url_or_doi.startsWith('https://') ? (
+              <a href={s.url_or_doi} target="_blank" rel="noopener noreferrer">
+                {s.title}
+                <span class="external-icon" aria-hidden="true"> ↗</span>
+              </a>
+            ) : (
+              <span>{s.title}</span>
+            )}
           </h4>
           <p class="source-authors"><strong>Authors:</strong> {s.authors}</p>
           <p class="source-scope"><strong>Cohort / Scope:</strong> {s.sample_or_scope}</p>

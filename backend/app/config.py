@@ -26,10 +26,20 @@ class Settings(BaseSettings):
     LIBRARIAN_MODEL: str = "gemini/gemini-2.5-flash"
     GEMINI_API_KEY: str = ""
     OPENAI_API_KEY: str = ""
+    LLM_TIMEOUT_SECONDS: float = 15.0
 
-    # Operational settings
+    # Operational & Security Settings
     RATE_LIMIT_PER_MINUTE: int = 30
+    MAX_RATE_LIMIT_IPS: int = 10000
     CACHE_TTL_SECONDS: int = 3600
+    MAX_CACHE_ENTRIES: int = 512
+    MAX_REQUEST_BODY_BYTES: int = 8192
+    ENABLE_API_DOCS: bool = False
+    ALLOWED_HOSTS: List[str] = [
+        "localhost",
+        "127.0.0.1",
+        "testserver",
+    ]
     CORS_ORIGINS: List[str] = [
         "http://localhost:4321",
         "http://127.0.0.1:4321",

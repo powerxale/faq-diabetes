@@ -15,7 +15,7 @@ import json
 import re
 import sys
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Set, Tuple
+from typing import Any, Dict, List, Set, Tuple
 import yaml
 
 # Required Frontmatter Fields
@@ -164,6 +164,11 @@ def validate_wiki_corpus(
                 st_type = s.get("study_type")
                 if st_type and st_type not in VALID_STUDY_TYPES:
                     errors.append(f"{rel_path}: Source #{idx+1} has invalid study_type '{st_type}'")
+                raw_url = s.get("url_or_doi")
+                if not isinstance(raw_url, str) or not raw_url.startswith("https://") or any(
+                    ch.isspace() or ch in ('"', "'", "<", ">") for ch in raw_url
+                ):
+                    errors.append(f"{rel_path}: Source #{idx+1} url_or_doi must be a safe https:// URL")
 
         # Check internal links in markdown body
         for _, link_target in link_pattern.findall(body):
