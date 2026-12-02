@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-02T21:50:03Z",
+  "updated_at": "2026-12-02T23:14:10Z",
   "entries": {
     "10.2337/dc21-1752": {
       "doi": "10.2337/dc21-1752",
@@ -640,6 +640,186 @@
       "fetched_at": "2026-12-02T21:50:03Z",
       "topic_ids": [
         "diabetic-peripheral-neuropathy"
+      ],
+      "ingest_status": "pending",
+      "ingested_into_slugs": []
+    },
+    "10.2337/dc08-1956": {
+      "doi": "10.2337/dc08-1956",
+      "pmid": "19244086",
+      "pmcid": "PMC2681045",
+      "title": "Glycemic variability correlates strongly with postprandial beta-cell dysfunction in a segment of type 2 diabetic patients using oral hypoglycemic agents.",
+      "authors": "Kohnert KD, Augstein P, Zander E, et al.",
+      "year": 2009,
+      "journal": "Diabetes care",
+      "study_type": "Pathophysiology Review",
+      "access_level": "full_text_oa",
+      "quality_score": 84.39,
+      "raw_file": "raw/2009-glycemic-variability-correlates-strongly-with-postprandial-beta-cel.md",
+      "sha256": "b7c0ac884e5280810e3123601e7827dc01e1f1dddd5b7676109734cd124b8f24",
+      "fetched_at": "2026-12-02T23:11:56Z",
+      "topic_ids": [
+        "glycemic-variability-endothelium"
+      ],
+      "ingest_status": "pending",
+      "ingested_into_slugs": []
+    },
+    "10.2337/dc12-2430": {
+      "doi": "10.2337/dc12-2430",
+      "pmid": "24170754",
+      "pmcid": "PMC3836112",
+      "title": "Increased glycemic variability is independently associated with length of stay and mortality in noncritically ill hospitalized patients.",
+      "authors": "Mendez CE, Mok KT, Ata A, et al.",
+      "year": 2013,
+      "journal": "Diabetes care",
+      "study_type": "Pathophysiology Review",
+      "access_level": "full_text_oa",
+      "quality_score": 83.47,
+      "raw_file": "raw/2013-increased-glycemic-variability-is-independently-associated-with-len.md",
+      "sha256": "d5a4a29ef2cd24a140183e8f76f293b26feca85a2ec241aae6c4e2cf74842925",
+      "fetched_at": "2026-12-02T23:12:34Z",
+      "topic_ids": [
+        "glycemic-variability-endothelium"
+      ],
+      "ingest_status": "pending",
+      "ingested_into_slugs": []
+    },
+    "10.2337/dc11-s206": {
+      "doi": "10.2337/dc11-s206",
+      "pmid": "21525442",
+      "pmcid": "PMC3632148",
+      "title": "Postprandial hyperglycemia and glycemic variability: should we care?",
+      "authors": "Standl E, Schnell O, Ceriello A",
+      "year": 2011,
+      "journal": "Diabetes care",
+      "study_type": "Pathophysiology Review",
+      "access_level": "full_text_oa",
+      "quality_score": 83.37,
+      "raw_file": "raw/2011-postprandial-hyperglycemia-and-glycemic-variability-should-we-care.md",
+      "sha256": "b6c80de8e3b9370e958677f1cc01280911fceee127c370fb1576d0cd1d93fde0",
+      "fetched_at": "2026-12-02T23:12:42Z",
+      "topic_ids": [
+        "glycemic-variability-endothelium"
+      ],
+      "ingest_status": "pending",
+      "ingested_into_slugs": []
+    },
+    "10.1210/clinem/dgac034": {
+      "doi": "10.1210/clinem/dgac034",
+      "pmid": "35094087",
+      "pmcid": "PMC9113815",
+      "title": "Complications of Diabetes and Metrics of Glycemic Management Derived From Continuous Glucose Monitoring.",
+      "authors": "Yapanis M, James S, Craig ME, et al.",
+      "year": 2022,
+      "journal": "The Journal of clinical endocrinology and metabolism",
+      "study_type": "Pathophysiology Review",
+      "access_level": "full_text_oa",
+      "quality_score": 92.81,
+      "raw_file": "raw/2022-complications-of-diabetes-and-metrics-of-glycemic-management-derive.md",
+      "sha256": "dc6eeb9878160547cc0072a16f1abf8fedb1184b9a45ce366d7f0617a51cb861",
+      "fetched_at": "2026-12-02T23:13:10Z",
+      "topic_ids": [
+        "hba1c-cgm-biomarkers-diagnostics"
+      ],
+      "ingest_status": "pending",
+      "ingested_into_slugs": []
+    },
+    "10.2337/dc11-1909": {
+      "doi": "10.2337/dc11-1909",
+      "pmid": "22301125",
+      "pmcid": "PMC3322721",
+      "title": "Global prevalence and major risk factors of diabetic retinopathy.",
+      "authors": "Yau JW, Rogers SL, Kawasaki R, et al.",
+      "year": 2012,
+      "journal": "Diabetes care",
+      "study_type": "Systematic Review / Meta-Analysis",
+      "access_level": "full_text_oa",
+      "quality_score": 92.0,
+      "raw_file": "raw/2012-global-prevalence-and-major-risk-factors-of-diabetic-retinopathy.md",
+      "sha256": "77508e6d14118cc6fc235b375abcf336bacacc8c42688b4cbaee7a7329fc632a",
+      "fetched_at": "2026-12-02T23:13:11Z",
+      "topic_ids": [
+        "hba1c-cgm-biomarkers-diagnostics"
+      ],
+      "ingest_status": "pending",
+      "ingested_into_slugs": []
+    },
+    "10.2337/dc12-0413": {
+      "doi": "10.2337/dc12-0413",
+      "pmid": "22517736",
+      "pmcid": "PMC3357214",
+      "title": "Management of hyperglycemia in type 2 diabetes: a patient-centered approach: position statement of the American Diabetes Association (ADA) and the European Association for the Study of Diabetes (EASD).",
+      "authors": "Inzucchi SE, Bergenstal RM, Buse JB, et al.",
+      "year": 2012,
+      "journal": "Diabetes care",
+      "study_type": "Clinical Consensus Statement",
+      "access_level": "full_text_oa",
+      "quality_score": 92.0,
+      "raw_file": "raw/2012-management-of-hyperglycemia-in-type-2-diabetes-a-patient-centered-a.md",
+      "sha256": "0ab822b324aee9413855eaa046ea6a1de1ee1ffc833764653660ddeebfc5b2f6",
+      "fetched_at": "2026-12-02T23:13:24Z",
+      "topic_ids": [
+        "hba1c-cgm-biomarkers-diagnostics"
+      ],
+      "ingest_status": "pending",
+      "ingested_into_slugs": []
+    },
+    "10.2337/dc16-2641": {
+      "doi": "10.2337/dc16-2641",
+      "pmid": "28223445",
+      "pmcid": "PMC5402875",
+      "title": "Diabetic Retinopathy: A Position Statement by the American Diabetes Association.",
+      "authors": "Solomon SD, Chew E, Duh EJ, et al.",
+      "year": 2017,
+      "journal": "Diabetes care",
+      "study_type": "Clinical Consensus Statement",
+      "access_level": "full_text_oa",
+      "quality_score": 88.38,
+      "raw_file": "raw/2017-diabetic-retinopathy-a-position-statement-by-the-american-diabetes.md",
+      "sha256": "94dc53378d6932dfdddbbcc0ec6db8d3e841101c8789d81c806242e227e992e6",
+      "fetched_at": "2026-12-02T23:13:31Z",
+      "topic_ids": [
+        "diabetic-retinopathy-macular-edema"
+      ],
+      "ingest_status": "pending",
+      "ingested_into_slugs": []
+    },
+    "10.2337/dc20-1815": {
+      "doi": "10.2337/dc20-1815",
+      "pmid": "33444163",
+      "pmcid": "PMC7783944",
+      "title": "HbA 1c Change and Diabetic Retinopathy During GLP-1 Receptor Agonist Cardiovascular Outcome Trials: A Meta-analysis and Meta-regression.",
+      "authors": "Bethel MA, Diaz R, Castellana N, et al.",
+      "year": 2021,
+      "journal": "Diabetes care",
+      "study_type": "Systematic Review / Meta-Analysis",
+      "access_level": "full_text_oa",
+      "quality_score": 86.8,
+      "raw_file": "raw/2021-hba-1c-change-and-diabetic-retinopathy-during-glp-1-receptor-agonis.md",
+      "sha256": "8823af610bafcf89bcfd00c910d6158c31777efcf188b7b30e86fb5d9b6092cb",
+      "fetched_at": "2026-12-02T23:13:43Z",
+      "topic_ids": [
+        "diabetic-retinopathy-macular-edema"
+      ],
+      "ingest_status": "pending",
+      "ingested_into_slugs": []
+    },
+    "10.1007/s00125-018-4692-1": {
+      "doi": "10.1007/s00125-018-4692-1",
+      "pmid": "30030554",
+      "pmcid": "PMC6096638",
+      "title": "Neurodegeneration in diabetic retinopathy: does it really matter?",
+      "authors": "Simó R, Stitt AW, Gardner TW",
+      "year": 2018,
+      "journal": "Diabetologia",
+      "study_type": "Pathophysiology Review",
+      "access_level": "full_text_oa",
+      "quality_score": 86.76,
+      "raw_file": "raw/2018-neurodegeneration-in-diabetic-retinopathy-does-it-really-matter.md",
+      "sha256": "c22501304ccdab99ce5ad167b4eafeeb13ce9f32ee1d0c14b2227878a7c142b7",
+      "fetched_at": "2026-12-02T23:14:10Z",
+      "topic_ids": [
+        "diabetic-retinopathy-macular-edema"
       ],
       "ingest_status": "pending",
       "ingested_into_slugs": []
