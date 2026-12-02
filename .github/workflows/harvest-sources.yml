@@ -1,0 +1,94 @@
+name: Harvest Open Access Diabetes Literature
+
+on:
+  schedule:
+    # Run weekly on Mondays at 03:00 UTC
+    - cron: '0 3 * * 1'
+  workflow_dispatch:
+    inputs:
+      topic:
+        description: 'Specific topic ID from scripts/taxonomy.yaml (leave blank for --fill-gaps)'
+        required: false
+        default: ''
+        type: string
+      priority:
+        description: 'Priority filter when running --fill-gaps'
+        required: false
+        default: 'P0'
+        type: choice
+        options:
+          - P0
+          - P1
+          - P2
+          - all
+      max_topics:
+        description: 'Maximum topics per --fill-gaps run'
+        required: false
+        default: '3'
+        type: string
+      limit:
+        description: 'Maximum sources to harvest per topic'
+        required: false
+        default: '3'
+        type: string
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  harvest:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install Python dependencies
+        run: python -m pip install --upgrade pip && pip install httpx pyyaml pytest
+
+      - name: Harvest Open Access sources into raw/
+        env:
+          HARVESTER_CONTACT_EMAIL: ${{ vars.HARVESTER_CONTACT_EMAIL }}
+          INPUT_TOPIC: ${{ inputs.topic }}
+          INPUT_PRIORITY: ${{ inputs.priority || 'P0' }}
+          INPUT_MAX_TOPICS: ${{ inputs.max_topics || '3' }}
+          INPUT_LIMIT: ${{ inputs.limit || '3' }}
+        run: |
+          if [ -n "$INPUT_TOPIC" ]; then
+            python scripts/fetch_sources.py --topic "$INPUT_TOPIC" --limit "$INPUT_LIMIT"
+          elif [ "$INPUT_PRIORITY" = "all" ]; then
+            python scripts/fetch_sources.py --fill-gaps --max-topics "$INPUT_MAX_TOPICS" --limit "$INPUT_LIMIT"
+          else
+            python scripts/fetch_sources.py --fill-gaps --priority "$INPUT_PRIORITY" --max-topics "$INPUT_MAX_TOPICS" --limit "$INPUT_LIMIT"
+          fi
+
+      - name: Validate wiki and run curator tests
+        run: |
+          python scripts/validate_wiki.py --coverage
+          python -m pytest scripts/tests/test_curator_pipeline.py -v
+
+      - name: Create Pull Request if raw/ changed
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if [ -z "$(git status --porcelain raw/)" ]; then
+            echo "No new raw/ sources harvested."
+            exit 0
+          fi
+          BRANCH="harvest/auto-$(date -u +%Y%m%d-%H%M%S)"
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$BRANCH"
+          git add raw/
+          git commit -m "chore(raw): programmatic Open Access literature harvest"
+          git push -u origin "$BRANCH"
+          gh pr create \
+            --base main \
+            --head "$BRANCH" \
+            --title "chore(raw): automated literature harvest ($(date -u +%Y-%m-%d))" \
+            --body "Automated strict Open Access harvest from Europe PMC + OpenAlex + Crossref via \`scripts/fetch_sources.py\`. Passed \`scripts/validate_wiki.py --coverage\` and \`scripts/tests/test_curator_pipeline.py\`."

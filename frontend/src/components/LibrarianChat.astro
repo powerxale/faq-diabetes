@@ -4,7 +4,7 @@ interface Props {
   apiEndpoint?: string;
 }
 
-const { apiEndpoint = 'http://localhost:8000/api/ask' } = Astro.props;
+const { apiEndpoint = '/api/ask' } = Astro.props;
 ---
 
 <div class="librarian-chat-card" data-api-endpoint={apiEndpoint}>
@@ -69,7 +69,7 @@ const { apiEndpoint = 'http://localhost:8000/api/ask' } = Astro.props;
     const container = document.querySelector('.librarian-chat-card');
     if (!container) return;
 
-    const endpoint = container.getAttribute('data-api-endpoint') || 'http://localhost:8000/api/ask';
+    const endpoint = container.getAttribute('data-api-endpoint') || '/api/ask';
     const form = document.getElementById('librarian-chat-form') as HTMLFormElement;
     const input = document.getElementById('librarian-input') as HTMLInputElement;
     const submitBtn = document.getElementById('librarian-submit') as HTMLButtonElement;

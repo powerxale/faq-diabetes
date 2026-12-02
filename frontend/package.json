@@ -3,17 +3,23 @@
   "version": "0.1.0",
   "type": "module",
   "scripts": {
-    "dev": "astro dev",
-    "start": "astro dev",
-    "build": "astro build",
-    "preview": "astro preview",
-    "astro": "astro"
+    "dev": "node scripts/build-corpus.mjs && astro dev",
+    "start": "node scripts/build-corpus.mjs && astro dev",
+    "build": "node scripts/build-corpus.mjs && astro build",
+    "preview": "wrangler dev",
+    "astro": "astro",
+    "deploy": "wrangler deploy"
   },
   "dependencies": {
+    "@astrojs/markdown-remark": "^7.3.5",
     "@astrojs/starlight": "^0.42.6",
-    "astro": "^7.4.0"
+    "astro": "^7.4.0",
+    "katex": "^0.19.1",
+    "rehype-katex": "^7.0.1",
+    "remark-math": "^6.0.0"
   },
   "devDependencies": {
-    "typescript": "^5.5.0"
+    "typescript": "^5.5.0",
+    "wrangler": "^4.156.2"
   }
 }

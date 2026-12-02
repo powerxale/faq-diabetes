@@ -31,10 +31,13 @@ faq-diabetes/
 ├── PLAN.md                          # Implementation roadmap
 ├── .gitignore
 ├── raw/                             # Immutable source papers, notes, study excerpts
-│   └── .gitkeep
+│   ├── .gitkeep
+│   └── manifest.json                # DOI-keyed ledger tracking raw files and ingest status
 ├── scripts/                         # Curator Python utilities
-│   ├── validate_wiki.py             # Schema validator & link integrity checker
-│   └── ingest_helper.py             # Pre-ingestion formatter
+│   ├── taxonomy.yaml                # 36-topic diabetes coverage matrix & search queries
+│   ├── fetch_sources.py             # Quality-gated Open Access harvester (Europe PMC + OpenAlex + Crossref)
+│   ├── validate_wiki.py             # Schema validator, link integrity & --coverage checker
+│   └── ingest_helper.py             # Pre-ingestion formatter for manual extracts
 ├── backend/                         # Public read-only FastAPI Librarian service
 │   ├── app/
 │   │   ├── config.py                # Environment & directory configuration
@@ -67,11 +70,11 @@ title: "Article Title"
 description: "A concise 1-2 sentence summary of the scientific focus."
 date_added: "YYYY-MM-DD"
 diabetes_subtypes:
-  - "Type 1" # Valid: 'Type 1', 'Type 2', 'LADA', 'MODY', 'Gestational', 'General'
+  - "Type 1" # Valid: 'Type 1', 'Type 2', 'LADA', 'MODY', 'Gestational', 'Type 3c', 'Neonatal', 'Secondary', 'Prediabetes', 'General'
 correlated_conditions:
   - "Hashimoto's Thyroiditis"
 affected_systems:
-  - "Endocrine" # Valid: 'Endocrine', 'Cardiovascular', 'Renal', 'Nervous', 'Immune', 'Ocular', 'Metabolic'
+  - "Endocrine" # Valid: 'Endocrine', 'Cardiovascular', 'Renal', 'Nervous', 'Immune', 'Ocular', 'Metabolic', 'Hepatic', 'Gastrointestinal', 'Integumentary', 'Musculoskeletal', 'Reproductive', 'Oral'
 sources:
   - title: "Full paper or review title"
     authors: "Primary author et al."
@@ -96,7 +99,12 @@ related_pages:
 
 ## 4. The Three Core Curator Operations
 
-Local curators (and LLM agents working on maintainer tasks) must execute only these three structured operations:
+Local curators (and LLM agents working on maintainer tasks) must execute only these three structured operations (preceded by programmatic source harvesting into `raw/`):
+
+### Pre-Ingestion Harvesting (`scripts/fetch_sources.py`)
+1. **Check Coverage Gaps:** Run `python scripts/validate_wiki.py --coverage` to inspect uncovered topics in `scripts/taxonomy.yaml` and pending items in `raw/manifest.json`.
+2. **Harvest Open Access Literature:** Run `python scripts/fetch_sources.py --fill-gaps` (or `--topic <id>`) to retrieve quality-gated, non-retracted, strict Open Access full-text papers from Europe PMC, OpenAlex, and Crossref into `raw/<slug>.md` and `raw/manifest.json` (`ingest_status: "pending"`).
+3. **Mark Ingested:** After completing `OPERATION 1: INGEST` for a raw file, mark its DOI as ingested via `python scripts/fetch_sources.py --mark-ingested <doi> --wiki-slug /category/slug/`.
 
 ### OPERATION 1: `INGEST <raw_file>`
 When adding a new paper or document from `raw/`:
@@ -106,7 +114,7 @@ When adding a new paper or document from `raw/`:
    - `subtypes/` (e.g. LADA, MODY, T1D, T2D, neonatal diabetes)
    - `comorbidities/` (e.g. celiac disease, thyroiditis, retinopathy, cardiovascular disease, CKD)
 3. **Draft / Update Wiki Articles:**
-   - Create new `.md` files or update existing ones in `frontend/src/content/docs/`.
+   - Create new `.md` or `.mdx` files or update existing ones in `frontend/src/content/docs/`.
    - Maintain the required frontmatter with populated `sources` and `related_pages`.
    - Use standard bidirectional Markdown links (`[Article Name](/category/slug/)`) between interconnected concepts to form a dense knowledge graph.
 4. **Update Master Catalog (`catalog.md`):**
@@ -116,17 +124,17 @@ When adding a new paper or document from `raw/`:
    - Append an entry formatted as:
      ```markdown
      ### [YYYY-MM-DD HH:MM] INGEST: <raw_filename>
-     - **Files Created/Modified:** `category/slug.md`
+     - **Files Created/Modified:** `category/slug.mdx`
      - **Key Topics:** Subtypes, mechanisms, or comorbidities added.
      - **Curator Notes:** Summary of additions.
      ```
-6. **Validate:** Run `python scripts/validate_wiki.py` to ensure schema conformance and zero broken links.
+6. **Update Manifest & Validate:** Mark the ingested DOI via `python scripts/fetch_sources.py --mark-ingested <doi> --wiki-slug /category/slug/` (when tracked in `raw/manifest.json`), then run `python scripts/validate_wiki.py` to ensure schema conformance and zero broken links.
 
 ---
 
 ### OPERATION 2: `LINT`
 Periodic audit of repository health and scientific integrity:
-1. **Run Automated Checker:** Execute `python scripts/validate_wiki.py`.
+1. **Run Automated Checker:** Execute `python scripts/validate_wiki.py --coverage` to verify schema conformance, link graph connectivity, and taxonomy coverage gaps.
 2. **Orphan & Link Detection:**
    - Detect articles with no incoming links from other wiki pages.
    - Detect references to non-existent pages.

@@ -1,0 +1,6 @@
+@import 'katex/dist/katex.min.css';
+
+/* Fix potential Starlight layout/svg conflicts with KaTeX */
+.katex-html {
+  white-space: nowrap;
+}

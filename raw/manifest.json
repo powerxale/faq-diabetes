@@ -1,0 +1,648 @@
+{
+  "version": 1,
+  "updated_at": "2026-12-02T21:50:03Z",
+  "entries": {
+    "10.2337/dc21-1752": {
+      "doi": "10.2337/dc21-1752",
+      "pmid": "35349653",
+      "pmcid": "PMC9016739",
+      "title": "The Incidence of Adult-Onset Type 1 Diabetes: A Systematic Review From 32 Countries and Regions.",
+      "authors": "Harding JL, Wander PL, Zhang X, et al.",
+      "year": 2022,
+      "journal": "Diabetes care",
+      "study_type": "Systematic Review / Meta-Analysis",
+      "access_level": "full_text_oa",
+      "quality_score": 90.63,
+      "raw_file": "raw/2022-the-incidence-of-adult-onset-type-1-diabetes-a-systematic-review-fr.md",
+      "sha256": "aad69b4b6c332c36c38a5e7398734fdb9b208c8f274fe41a9b6ea49c384cc92c",
+      "fetched_at": "2026-12-02T21:25:03Z",
+      "topic_ids": [
+        "type-1-autoimmune-staging"
+      ],
+      "ingest_status": "pending",
+      "ingested_into_slugs": []
+    },
+    "10.1007/s00125-021-05568-3": {
+      "doi": "10.1007/s00125-021-05568-3",
+      "pmid": "34590174",
+      "pmcid": "PMC8481000",
+      "title": "The management of type 1 diabetes in adults. A consensus report by the American Diabetes Association (ADA) and the European Association for the Study of Diabetes (EASD).",
+      "authors": "Holt RIG, DeVries JH, Hess-Fischl A, et al.",
+      "year": 2021,
+      "journal": "Diabetologia",
+      "study_type": "Clinical Consensus Statement",
+      "access_level": "full_text_oa",
+      "quality_score": 90.08,
+      "raw_file": "raw/2021-the-management-of-type-1-diabetes-in-adults-a-consensus-report-by-t.md",
+      "sha256": "5e24f57565b46ac6887f351bd869a9435864b5d6f113a9a7951d3e8c984345d6",
+      "fetched_at": "2026-12-02T21:25:16Z",
+      "topic_ids": [
+        "type-1-autoimmune-staging"
+      ],
+      "ingest_status": "pending",
+      "ingested_into_slugs": []
+    },
+    "10.1007/s00125-019-4859-4": {
+      "doi": "10.1007/s00125-019-4859-4",
+      "pmid": "31001673",
+      "pmcid": "PMC6560022",
+      "title": "Canagliflozin reduces inflammation and fibrosis biomarkers: a potential mechanism of action for beneficial effects of SGLT2 inhibitors in diabetic kidney disease.",
+      "authors": "Heerspink HJL, Perco P, Mulder S, et al.",
+      "year": 2019,
+      "journal": "Diabetologia",
+      "study_type": "Pathophysiology Review",
+      "access_level": "full_text_oa",
+      "quality_score": 89.86,
+      "raw_file": "raw/2019-canagliflozin-reduces-inflammation-and-fibrosis-biomarkers-a-potent.md",
+      "sha256": "15a31b8f9ed50f31fcccf45f98a2b2ebb00ca596a70acd46c6f1a7161d03717c",
+      "fetched_at": "2026-12-02T21:25:35Z",
+      "topic_ids": [
+        "diabetic-kidney-disease-nephropathy"
+      ],
+      "ingest_status": "pending",
+      "ingested_into_slugs": []
+    },
+    "10.2337/dc14-1296": {
+      "doi": "10.2337/dc14-1296",
+      "pmid": "25249672",
+      "pmcid": "PMC4170131",
+      "title": "Diabetic kidney disease: a report from an ADA Consensus Conference.",
+      "authors": "Tuttle KR, Bakris GL, Bilous RW, et al.",
+      "year": 2014,
+      "journal": "Diabetes care",
+      "study_type": "Pathophysiology Review",
+      "access_level": "full_text_oa",
+      "quality_score": 88.97,
+      "raw_file": "raw/2014-diabetic-kidney-disease-a-report-from-an-ada-consensus-conference.md",
+      "sha256": "cf8f3de734c5a14325aee1c91a2bbb89dffb9c76139d6e5ef37f558a614ffcd2",
+      "fetched_at": "2026-12-02T21:25:42Z",
+      "topic_ids": [
+        "diabetic-kidney-disease-nephropathy"
+      ],
+      "ingest_status": "pending",
+      "ingested_into_slugs": []
+    },
+    "10.1007/s00125-021-05490-8": {
+      "doi": "10.1007/s00125-021-05490-8",
+      "pmid": "34110439",
+      "pmcid": "PMC8382625",
+      "title": "Replication and cross-validation of type 2 diabetes subtypes based on clinical variables: an IMI-RHAPSODY study.",
+      "authors": "Slieker RC, Donnelly LA, Fitipaldi H, et al.",
+      "year": 2021,
+      "journal": "Diabetologia",
+      "study_type": "Pathophysiology Review",
+      "access_level": "full_text_oa",
+      "quality_score": 85.03,
+      "raw_file": "raw/2021-replication-and-cross-validation-of-type-2-diabetes-subtypes-based.md",
+      "sha256": "d7ad5fa4fb47fbb79fb833a1c11f37cc5dfe30d49e9c65055931f1784cb5f533",
+      "fetched_at": "2026-12-02T21:29:53Z",
+      "topic_ids": [
+        "type-2-phenotypes-heterogeneity"
+      ],
+      "ingest_status": "pending",
+      "ingested_into_slugs": []
+    },
+    "10.2337/db20-1281": {
+      "doi": "10.2337/db20-1281",
+      "pmid": "34376475",
+      "pmcid": "PMC8564413",
+      "title": "Distinct Molecular Signatures of Clinical Clusters in People With Type 2 Diabetes: An IMI-RHAPSODY Study.",
+      "authors": "Slieker RC, Donnelly LA, Fitipaldi H, et al.",
+      "year": 2021,
+      "journal": "Diabetes",
+      "study_type": "Pathophysiology Review",
+      "access_level": "full_text_oa",
+      "quality_score": 84.04,
+      "raw_file": "raw/2021-distinct-molecular-signatures-of-clinical-clusters-in-people-with-t.md",
+      "sha256": "d57c561399ff6021652f01d9003ac59e2c28d4791232fde5becd519d289fb9e8",
+      "fetched_at": "2026-12-02T21:29:56Z",
+      "topic_ids": [
+        "type-2-phenotypes-heterogeneity"
+      ],
+      "ingest_status": "pending",
+      "ingested_into_slugs": []
+    },
+    "10.2337/dci23-0056": {
+      "doi": "10.2337/dci23-0056",
+      "pmid": "38011520",
+      "pmcid": "PMC10698213",
+      "title": "Risk Factors Amenable to Primary Prevention of Type 2 Diabetes Among Disaggregated Racial and Ethnic Subgroups in the U.S.",
+      "authors": "Koyama AK, Bullard KM, Onufrak S, et al.",
+      "year": 2023,
+      "journal": "Diabetes care",
+      "study_type": "Pathophysiology Review",
+      "access_level": "full_text_oa",
+      "quality_score": 83.02,
+      "raw_file": "raw/2023-risk-factors-amenable-to-primary-prevention-of-type-2-diabetes-amon.md",
+      "sha256": "4b6b2175768255da530ecb36814462d036568babbf8c06f34831c8f574a44948",
+      "fetched_at": "2026-12-02T21:29:58Z",
+      "topic_ids": [
+        "type-2-phenotypes-heterogeneity"
+      ],
+      "ingest_status": "pending",
+      "ingested_into_slugs": []
+    },
+    "10.2337/dbi20-0017": {
+      "doi": "10.2337/dbi20-0017",
+      "pmid": "32847960",
+      "pmcid": "PMC7809717",
+      "title": "Management of Latent Autoimmune Diabetes in Adults: A Consensus Statement From an International Expert Panel.",
+      "authors": "Buzzetti R, Tuomi T, Mauricio D, et al.",
+      "year": 2020,
+      "journal": "Diabetes",
+      "study_type": "Clinical Consensus Statement",
+      "access_level": "full_text_oa",
+      "quality_score": 89.19,
+      "raw_file": "raw/2020-management-of-latent-autoimmune-diabetes-in-adults-a-consensus-stat.md",
+      "sha256": "c0d2e75075b4e9f0a21be0d9076206f297a408b9bd7838aa02f3f4b66cc1db83",
+      "fetched_at": "2026-12-02T21:30:33Z",
+      "topic_ids": [
+        "lada-pathophysiology"
+      ],
+      "ingest_status": "pending",
+      "ingested_into_slugs": []
+    },
+    "10.1111/jdi.13814": {
+      "doi": "10.1111/jdi.13814",
+      "pmid": "35445591",
+      "pmcid": "PMC9434588",
+      "title": "Efficacy and safety of sitagliptin and insulin for latent autoimmune diabetes in adults: A systematic review and meta-analysis.",
+      "authors": "Lin T, Cai Y, Tang L, et al.",
+      "year": 2022,
+      "journal": "Journal of diabetes investigation",
+      "study_type": "Systematic Review / Meta-Analysis",
+      "access_level": "full_text_oa",
+      "quality_score": 71.43,
+      "raw_file": "raw/2022-efficacy-and-safety-of-sitagliptin-and-insulin-for-latent-autoimmun.md",
+      "sha256": "d3b6733d530524416c65596c8b8b0fb008b14bcf6ca90b735a39904c93d588e3",
+      "fetched_at": "2026-12-02T21:30:42Z",
+      "topic_ids": [
+        "lada-pathophysiology"
+      ],
+      "ingest_status": "pending",
+      "ingested_into_slugs": []
+    },
+    "10.2337/dc08-1419": {
+      "doi": "10.2337/dc08-1419",
+      "pmid": "18945926",
+      "pmcid": "PMC2606853",
+      "title": "Metabolic syndrome and autoimmune diabetes: action LADA 3.",
+      "authors": "Hawa MI, Thivolet C, Mauricio D, et al.",
+      "year": 2009,
+      "journal": "Diabetes care",
+      "study_type": "Pathophysiology Review",
+      "access_level": "full_text_oa",
+      "quality_score": 70.29,
+      "raw_file": "raw/2009-metabolic-syndrome-and-autoimmune-diabetes-action-lada-3.md",
+      "sha256": "ae0b9398808206d05c349163074f5da049728547890b03557db9117c8fc1fe9a",
+      "fetched_at": "2026-12-02T21:30:51Z",
+      "topic_ids": [
+        "lada-pathophysiology"
+      ],
+      "ingest_status": "pending",
+      "ingested_into_slugs": []
+    },
+    "10.1210/endrev/bnac003": {
+      "doi": "10.1210/endrev/bnac003",
+      "pmid": "35041752",
+      "pmcid": "PMC9512153",
+      "title": "A Clinical Update on Gestational Diabetes Mellitus.",
+      "authors": "Sweeting A, Wong J, Murphy HR, et al.",
+      "year": 2022,
+      "journal": "Endocrine reviews",
+      "study_type": "Pathophysiology Review",
+      "access_level": "full_text_oa",
+      "quality_score": 96.68,
+      "raw_file": "raw/2022-a-clinical-update-on-gestational-diabetes-mellitus.md",
+      "sha256": "f8579b65e403fdf5285e47bdc0a32666b1c825f683d922415f942dbac1fd8962",
+      "fetched_at": "2026-12-02T21:31:28Z",
+      "topic_ids": [
+        "gestational-diabetes-pathophysiology"
+      ],
+      "ingest_status": "pending",
+      "ingested_into_slugs": []
+    },
+    "10.2337/dc11-1641": {
+      "doi": "10.2337/dc11-1641",
+      "pmid": "22355019",
+      "pmcid": "PMC3322716",
+      "title": "Frequency of gestational diabetes mellitus at collaborating centers based on IADPSG consensus panel-recommended criteria: the Hyperglycemia and Adverse Pregnancy Outcome (HAPO) Study.",
+      "authors": "Sacks DA, Hadden DR, Maresh M, et al.",
+      "year": 2012,
+      "journal": "Diabetes care",
+      "study_type": "Pathophysiology Review",
+      "access_level": "full_text_oa",
+      "quality_score": 87.52,
+      "raw_file": "raw/2012-frequency-of-gestational-diabetes-mellitus-at-collaborating-centers.md",
+      "sha256": "25dee51a01851e9c9d28c1e1dbc900e2daab61c15d3985a3556aa17cad63e246",
+      "fetched_at": "2026-12-02T21:31:44Z",
+      "topic_ids": [
+        "gestational-diabetes-pathophysiology"
+      ],
+      "ingest_status": "pending",
+      "ingested_into_slugs": []
+    },
+    "10.1007/s00125-017-4206-6": {
+      "doi": "10.1007/s00125-017-4206-6",
+      "pmid": "28197657",
+      "pmcid": "PMC6518373",
+      "title": "Gestational diabetes and adverse perinatal outcomes from 716,152 births in France in 2012.",
+      "authors": "Billionnet C, Mitanchez D, Weill A, et al.",
+      "year": 2017,
+      "journal": "Diabetologia",
+      "study_type": "Pathophysiology Review",
+      "access_level": "full_text_oa",
+      "quality_score": 86.83,
+      "raw_file": "raw/2017-gestational-diabetes-and-adverse-perinatal-outcomes-from-716-152-bi.md",
+      "sha256": "11258d26c3eed7df9ab6c4f36b3539ca63de73ea2b8dae6ae9edb83f4254262a",
+      "fetched_at": "2026-12-02T21:32:09Z",
+      "topic_ids": [
+        "gestational-diabetes-pathophysiology"
+      ],
+      "ingest_status": "pending",
+      "ingested_into_slugs": []
+    },
+    "10.1007/s00125-021-05592-3": {
+      "doi": "10.1007/s00125-021-05592-3",
+      "pmid": "34718834",
+      "pmcid": "PMC8741660",
+      "title": "Prediabetes and risk of mortality, diabetes-related complications and comorbidities: umbrella review of meta-analyses of prospective studies.",
+      "authors": "Schlesinger S, Neuenschwander M, Barbaresko J, et al.",
+      "year": 2022,
+      "journal": "Diabetologia",
+      "study_type": "Systematic Review / Meta-Analysis",
+      "access_level": "full_text_oa",
+      "quality_score": 93.27,
+      "raw_file": "raw/2022-prediabetes-and-risk-of-mortality-diabetes-related-complications-an.md",
+      "sha256": "ae74bb18c83691cf5c9be08596c93fd6729b032c4d982c1c19ce1baa3ad3ebc1",
+      "fetched_at": "2026-12-02T21:32:50Z",
+      "topic_ids": [
+        "prediabetes-igt-ifg-progression"
+      ],
+      "ingest_status": "pending",
+      "ingested_into_slugs": []
+    },
+    "10.1161/circulationaha.120.052186": {
+      "doi": "10.1161/circulationaha.120.052186",
+      "pmid": "33186500",
+      "pmcid": "PMC7864599",
+      "title": "Effect of Empagliflozin on Left Ventricular Volumes in Patients With Type 2 Diabetes, or Prediabetes, and Heart Failure With Reduced Ejection Fraction (SUGAR-DM-HF).",
+      "authors": "Lee MMY, Brooksbank KJM, Wetherall K, et al.",
+      "year": 2021,
+      "journal": "Circulation",
+      "study_type": "Randomized Controlled Trial (RCT)",
+      "access_level": "full_text_oa",
+      "quality_score": 89.79,
+      "raw_file": "raw/2021-effect-of-empagliflozin-on-left-ventricular-volumes-in-patients-wit.md",
+      "sha256": "53fb324c3966993755332cd5e64ebd68fc0acae94d5768a1b26b5538d33d1972",
+      "fetched_at": "2026-12-02T21:33:05Z",
+      "topic_ids": [
+        "prediabetes-igt-ifg-progression"
+      ],
+      "ingest_status": "pending",
+      "ingested_into_slugs": []
+    },
+    "10.1210/clinem/dgac006": {
+      "doi": "10.1210/clinem/dgac006",
+      "pmid": "35137143",
+      "pmcid": "PMC9315162",
+      "title": "Thyroid Function and the Risk of Prediabetes and Type 2 Diabetes.",
+      "authors": "Roa Dueñas OH, Van der Burgh AC, Ittermann T, et al.",
+      "year": 2022,
+      "journal": "The Journal of clinical endocrinology and metabolism",
+      "study_type": "Systematic Review / Meta-Analysis",
+      "access_level": "full_text_oa",
+      "quality_score": 89.34,
+      "raw_file": "raw/2022-thyroid-function-and-the-risk-of-prediabetes-and-type-2-diabetes.md",
+      "sha256": "ae7306ca5cd8e2df479dd0ce1cb53a2397f88812a8fac74de3ef643c298b6d73",
+      "fetched_at": "2026-12-02T21:33:23Z",
+      "topic_ids": [
+        "prediabetes-igt-ifg-progression"
+      ],
+      "ingest_status": "pending",
+      "ingested_into_slugs": []
+    },
+    "10.4093/dmj.2021.0280": {
+      "doi": "10.4093/dmj.2021.0280",
+      "pmid": "34965646",
+      "pmcid": "PMC8831809",
+      "title": "Insulin Resistance: From Mechanisms to Therapeutic Strategies.",
+      "authors": "Lee SH, Park SY, Choi CS",
+      "year": 2022,
+      "journal": "Diabetes & metabolism journal",
+      "study_type": "Pathophysiology Review",
+      "access_level": "full_text_oa",
+      "quality_score": 85.13,
+      "raw_file": "raw/2022-insulin-resistance-from-mechanisms-to-therapeutic-strategies.md",
+      "sha256": "57b2b02cbc36de603b0a1a26c5116978a2e9819649ddbb637ac92e27be156a67",
+      "fetched_at": "2026-12-02T21:33:44Z",
+      "topic_ids": [
+        "insulin-signaling-and-resistance"
+      ],
+      "ingest_status": "pending",
+      "ingested_into_slugs": []
+    },
+    "10.2337/db09-1187": {
+      "doi": "10.2337/db09-1187",
+      "pmid": "20068143",
+      "pmcid": "PMC2844808",
+      "title": "Downregulation of the longevity-associated protein sirtuin 1 in insulin resistance and metabolic syndrome: potential biochemical mechanisms.",
+      "authors": "de Kreutzenberg SV, Ceolotto G, Papparella I, et al.",
+      "year": 2010,
+      "journal": "Diabetes",
+      "study_type": "Pathophysiology Review",
+      "access_level": "full_text_oa",
+      "quality_score": 84.57,
+      "raw_file": "raw/2010-downregulation-of-the-longevity-associated-protein-sirtuin-1-in-ins.md",
+      "sha256": "fe669c4a27d96b3cfe02614564996911dfaa117c5524535f9608fb3dcbf74752",
+      "fetched_at": "2026-12-02T21:33:57Z",
+      "topic_ids": [
+        "insulin-signaling-and-resistance"
+      ],
+      "ingest_status": "pending",
+      "ingested_into_slugs": []
+    },
+    "10.1038/s41392-022-01073-0": {
+      "doi": "10.1038/s41392-022-01073-0",
+      "pmid": "35794109",
+      "pmcid": "PMC9259665",
+      "title": "Trends in insulin resistance: insights into mechanisms and therapeutic strategy.",
+      "authors": "Li M, Chi X, Wang Y, et al.",
+      "year": 2022,
+      "journal": "Signal transduction and targeted therapy",
+      "study_type": "Pathophysiology Review",
+      "access_level": "full_text_oa",
+      "quality_score": 84.54,
+      "raw_file": "raw/2022-trends-in-insulin-resistance-insights-into-mechanisms-and-therapeut.md",
+      "sha256": "e34bf07533c071c3a204ae4e7e50ac231df0ac7121f342c76518b932236f70c9",
+      "fetched_at": "2026-12-02T21:34:18Z",
+      "topic_ids": [
+        "insulin-signaling-and-resistance"
+      ],
+      "ingest_status": "pending",
+      "ingested_into_slugs": []
+    },
+    "10.1007/s00125-022-05787-2": {
+      "doi": "10.1007/s00125-022-05787-2",
+      "pmid": "36151309",
+      "pmcid": "PMC9510507",
+      "title": "Management of hyperglycaemia in type 2 diabetes, 2022. A consensus report by the American Diabetes Association (ADA) and the European Association for the Study of Diabetes (EASD).",
+      "authors": "Davies MJ, Aroda VR, Collins BS, et al.",
+      "year": 2022,
+      "journal": "Diabetologia",
+      "study_type": "Clinical Consensus Statement",
+      "access_level": "full_text_oa",
+      "quality_score": 96.83,
+      "raw_file": "raw/2022-management-of-hyperglycaemia-in-type-2-diabetes-2022-a-consensus-re.md",
+      "sha256": "3ae1b808d4e4dbc08f86849d808aa52f410acef8b9e392eec7a57621a4d688da",
+      "fetched_at": "2026-12-02T21:41:16Z",
+      "topic_ids": [
+        "acute-crises-dka-hhs-pathophysiology"
+      ],
+      "ingest_status": "pending",
+      "ingested_into_slugs": []
+    },
+    "10.2337/dci22-0027": {
+      "doi": "10.2337/dci22-0027",
+      "pmid": "36189689",
+      "pmcid": "PMC9870667",
+      "title": "Diabetes Management in Chronic Kidney Disease: A Consensus Report by the American Diabetes Association (ADA) and Kidney Disease: Improving Global Outcomes (KDIGO).",
+      "authors": "de Boer IH, Khunti K, Sadusky T, et al.",
+      "year": 2022,
+      "journal": "Diabetes care",
+      "study_type": "Clinical Consensus Statement",
+      "access_level": "full_text_oa",
+      "quality_score": 96.57,
+      "raw_file": "raw/2022-diabetes-management-in-chronic-kidney-disease-a-consensus-report-by.md",
+      "sha256": "4a47ae10cd0d734cef74edecf1910ad0a7981591cb82a54776697774e4e59f5d",
+      "fetched_at": "2026-12-02T21:41:31Z",
+      "topic_ids": [
+        "acute-crises-dka-hhs-pathophysiology"
+      ],
+      "ingest_status": "pending",
+      "ingested_into_slugs": []
+    },
+    "10.2337/dc13-s011": {
+      "doi": "10.2337/dc13-s011",
+      "pmid": "23264422",
+      "pmcid": "PMC3537269",
+      "title": "Standards of medical care in diabetes--2013.",
+      "authors": "American Diabetes Association",
+      "year": 2013,
+      "journal": "Diabetes care",
+      "study_type": "Pathophysiology Review",
+      "access_level": "full_text_oa",
+      "quality_score": 92.0,
+      "raw_file": "raw/2013-standards-of-medical-care-in-diabetes-2013.md",
+      "sha256": "ddb04ec8ecdbdb58176bdb69e686388f35b708642c66f82981e89c9f0cf2a4d4",
+      "fetched_at": "2026-12-02T21:41:47Z",
+      "topic_ids": [
+        "acute-crises-dka-hhs-pathophysiology",
+        "autoimmune-thyroid-celiac-overlap"
+      ],
+      "ingest_status": "pending",
+      "ingested_into_slugs": []
+    },
+    "10.2337/dc13-s067": {
+      "doi": "10.2337/dc13-s067",
+      "pmid": "23264425",
+      "pmcid": "PMC3537273",
+      "title": "Diagnosis and classification of diabetes mellitus.",
+      "authors": "American Diabetes Association",
+      "year": 2013,
+      "journal": "Diabetes care",
+      "study_type": "Pathophysiology Review",
+      "access_level": "full_text_oa",
+      "quality_score": 91.21,
+      "raw_file": "raw/2013-diagnosis-and-classification-of-diabetes-mellitus.md",
+      "sha256": "d5b2580feac4d98919acb20094783ab56ed25b529881534cd87b6b74cd77b5e0",
+      "fetched_at": "2026-12-02T21:46:33Z",
+      "topic_ids": [
+        "autoimmune-thyroid-celiac-overlap"
+      ],
+      "ingest_status": "pending",
+      "ingested_into_slugs": []
+    },
+    "10.2337/dc09-s062": {
+      "doi": "10.2337/dc09-s062",
+      "pmid": "19118289",
+      "pmcid": "PMC2613584",
+      "title": "Diagnosis and classification of diabetes mellitus.",
+      "authors": "American Diabetes Association",
+      "year": 2009,
+      "journal": "Diabetes care",
+      "study_type": "Pathophysiology Review",
+      "access_level": "full_text_oa",
+      "quality_score": 90.61,
+      "raw_file": "raw/2009-diagnosis-and-classification-of-diabetes-mellitus.md",
+      "sha256": "41624f419ad3274ee6e0a0727080bf188152652aa08cb9dc00c689a99649cce7",
+      "fetched_at": "2026-12-02T21:46:45Z",
+      "topic_ids": [
+        "autoimmune-thyroid-celiac-overlap"
+      ],
+      "ingest_status": "pending",
+      "ingested_into_slugs": []
+    },
+    "10.1038/s41586-022-05473-8": {
+      "doi": "10.1038/s41586-022-05473-8",
+      "pmid": "36653562",
+      "pmcid": "PMC9849126",
+      "title": "FinnGen provides genetic insights from a well-phenotyped isolated population.",
+      "authors": "Kurki MI, Karjalainen J, Palta P, et al.",
+      "year": 2023,
+      "journal": "Nature",
+      "study_type": "Pathophysiology Review",
+      "access_level": "full_text_oa",
+      "quality_score": 88.0,
+      "raw_file": "raw/2023-finngen-provides-genetic-insights-from-a-well-phenotyped-isolated-p.md",
+      "sha256": "eef11f0149a77f32c325a5a5d5e56a540d0c03a816fd75afe801066dd12981c3",
+      "fetched_at": "2026-12-02T21:47:27Z",
+      "topic_ids": [
+        "beta-cell-dysfunction-dedifferentiation",
+        "cardiovascular-atherosclerosis-cad-pad"
+      ],
+      "ingest_status": "pending",
+      "ingested_into_slugs": []
+    },
+    "10.1007/s00204-023-03562-9": {
+      "doi": "10.1007/s00204-023-03562-9",
+      "pmid": "37597078",
+      "pmcid": "PMC10475008",
+      "title": "Reactive oxygen species, toxicity, oxidative stress, and antioxidants: chronic diseases and aging.",
+      "authors": "Jomova K, Raptova R, Alomar SY, et al.",
+      "year": 2023,
+      "journal": "Archives of toxicology",
+      "study_type": "Pathophysiology Review",
+      "access_level": "full_text_oa",
+      "quality_score": 87.77,
+      "raw_file": "raw/2023-reactive-oxygen-species-toxicity-oxidative-stress-and-antioxidants.md",
+      "sha256": "65658607aa67fea7df031c122fb8a8e719321d8c9f725a69c6050783e36f2e8e",
+      "fetched_at": "2026-12-02T21:47:45Z",
+      "topic_ids": [
+        "beta-cell-dysfunction-dedifferentiation"
+      ],
+      "ingest_status": "pending",
+      "ingested_into_slugs": []
+    },
+    "10.1038/s41392-024-01757-9": {
+      "doi": "10.1038/s41392-024-01757-9",
+      "pmid": "38433280",
+      "pmcid": "PMC10910037",
+      "title": "NF-κB in biology and targeted therapy: new insights and translational implications.",
+      "authors": "Guo Q, Jin Y, Chen X, et al.",
+      "year": 2024,
+      "journal": "Signal transduction and targeted therapy",
+      "study_type": "Pathophysiology Review",
+      "access_level": "full_text_oa",
+      "quality_score": 87.02,
+      "raw_file": "raw/2024-nf-b-in-biology-and-targeted-therapy-new-insights-and-translational.md",
+      "sha256": "f06b0ed618042e091c9d06b46802ad7eee24016896317d7053d3a2b28944a118",
+      "fetched_at": "2026-12-02T21:47:47Z",
+      "topic_ids": [
+        "beta-cell-dysfunction-dedifferentiation"
+      ],
+      "ingest_status": "pending",
+      "ingested_into_slugs": []
+    },
+    "10.1038/nm.3145": {
+      "doi": "10.1038/nm.3145",
+      "pmid": "23563705",
+      "pmcid": "PMC3650111",
+      "title": "Intestinal microbiota metabolism of L-carnitine, a nutrient in red meat, promotes atherosclerosis.",
+      "authors": "Koeth RA, Wang Z, Levison BS, et al.",
+      "year": 2013,
+      "journal": "Nature medicine",
+      "study_type": "Pathophysiology Review",
+      "access_level": "full_text_oa",
+      "quality_score": 92.0,
+      "raw_file": "raw/2013-intestinal-microbiota-metabolism-of-l-carnitine-a-nutrient-in-red-m.md",
+      "sha256": "64c637a4b77766c507e2dcc2d9b277c0454cf0c9103b4708fe653528dcae504b",
+      "fetched_at": "2026-12-02T21:48:16Z",
+      "topic_ids": [
+        "cardiovascular-atherosclerosis-cad-pad"
+      ],
+      "ingest_status": "pending",
+      "ingested_into_slugs": []
+    },
+    "10.2337/dbi20-0040": {
+      "doi": "10.2337/dbi20-0040",
+      "pmid": "33106255",
+      "pmcid": "PMC8162454",
+      "title": "SGLT2 Inhibition for CKD and Cardiovascular Disease in Type 2 Diabetes: Report of a Scientific Workshop Sponsored by the National Kidney Foundation.",
+      "authors": "Tuttle KR, Brosius FC, Cavender MA, et al.",
+      "year": 2021,
+      "journal": "Diabetes",
+      "study_type": "Pathophysiology Review",
+      "access_level": "full_text_oa",
+      "quality_score": 85.98,
+      "raw_file": "raw/2021-sglt2-inhibition-for-ckd-and-cardiovascular-disease-in-type-2-diabe.md",
+      "sha256": "68f444a707bc1c74ffe18cebd9bbd3ecad53064f5afbb1f1af23662c9ee22581",
+      "fetched_at": "2026-12-02T21:48:25Z",
+      "topic_ids": [
+        "cardiovascular-atherosclerosis-cad-pad"
+      ],
+      "ingest_status": "pending",
+      "ingested_into_slugs": []
+    },
+    "10.2337/dc16-2042": {
+      "doi": "10.2337/dc16-2042",
+      "pmid": "27999003",
+      "pmcid": "PMC6977405",
+      "title": "Diabetic Neuropathy: A Position Statement by the American Diabetes Association.",
+      "authors": "Pop-Busui R, Boulton AJ, Feldman EL, et al.",
+      "year": 2017,
+      "journal": "Diabetes care",
+      "study_type": "Clinical Consensus Statement",
+      "access_level": "full_text_oa",
+      "quality_score": 91.61,
+      "raw_file": "raw/2017-diabetic-neuropathy-a-position-statement-by-the-american-diabetes-a.md",
+      "sha256": "28c2800f27e526ab87710aceaf5569e41da0e40d9683b7f2a970f7a057e88f34",
+      "fetched_at": "2026-12-02T21:49:20Z",
+      "topic_ids": [
+        "diabetic-peripheral-neuropathy"
+      ],
+      "ingest_status": "pending",
+      "ingested_into_slugs": []
+    },
+    "10.2337/dc11-1108": {
+      "doi": "10.2337/dc11-1108",
+      "pmid": "21852677",
+      "pmcid": "PMC3177727",
+      "title": "Prevalence and characteristics of painful diabetic neuropathy in a large community-based diabetic population in the U.K.",
+      "authors": "Abbott CA, Malik RA, van Ross ER, et al.",
+      "year": 2011,
+      "journal": "Diabetes care",
+      "study_type": "Pathophysiology Review",
+      "access_level": "full_text_oa",
+      "quality_score": 88.13,
+      "raw_file": "raw/2011-prevalence-and-characteristics-of-painful-diabetic-neuropathy-in-a.md",
+      "sha256": "37c9074b8a2b1382cdca386f71b0a727c278592f6f1b444356e5d72b2f385da2",
+      "fetched_at": "2026-12-02T21:49:40Z",
+      "topic_ids": [
+        "diabetic-peripheral-neuropathy"
+      ],
+      "ingest_status": "pending",
+      "ingested_into_slugs": []
+    },
+    "10.2337/db08-1771": {
+      "doi": "10.2337/db08-1771",
+      "pmid": "19411614",
+      "pmcid": "PMC2699859",
+      "title": "Elevated triglycerides correlate with progression of diabetic neuropathy.",
+      "authors": "Wiggin TD, Sullivan KA, Pop-Busui R, et al.",
+      "year": 2009,
+      "journal": "Diabetes",
+      "study_type": "Pathophysiology Review",
+      "access_level": "full_text_oa",
+      "quality_score": 85.13,
+      "raw_file": "raw/2009-elevated-triglycerides-correlate-with-progression-of-diabetic-neuro.md",
+      "sha256": "0cc9d38d8563e9317d5fda9ff727119483156f017b881abe6711207a491e8568",
+      "fetched_at": "2026-12-02T21:50:03Z",
+      "topic_ids": [
+        "diabetic-peripheral-neuropathy"
+      ],
+      "ingest_status": "pending",
+      "ingested_into_slugs": []
+    }
+  }
+}

@@ -9,11 +9,36 @@ export const collections = {
       extend: z.object({
         date_added: z.string().optional(),
         diabetes_subtypes: z.array(
-          z.enum(['Type 1', 'Type 2', 'LADA', 'MODY', 'Gestational', 'General'])
+          z.enum([
+            'Type 1',
+            'Type 2',
+            'LADA',
+            'MODY',
+            'Gestational',
+            'Type 3c',
+            'Neonatal',
+            'Secondary',
+            'Prediabetes',
+            'General',
+          ])
         ).default(['General']),
         correlated_conditions: z.array(z.string()).default([]),
         affected_systems: z.array(
-          z.enum(['Endocrine', 'Cardiovascular', 'Renal', 'Nervous', 'Immune', 'Ocular', 'Metabolic'])
+          z.enum([
+            'Endocrine',
+            'Cardiovascular',
+            'Renal',
+            'Nervous',
+            'Immune',
+            'Ocular',
+            'Metabolic',
+            'Hepatic',
+            'Gastrointestinal',
+            'Integumentary',
+            'Musculoskeletal',
+            'Reproductive',
+            'Oral',
+          ])
         ).default([]),
         sources: z.array(
           z.object({

@@ -1,0 +1,686 @@
+# Diabetes Literature Coverage Matrix (Karpathy llm-wiki Taxonomy)
+# Defines 36 structured topics across subtypes/, mechanisms/, and comorbidities/
+# used by scripts/fetch_sources.py and scripts/validate_wiki.py --coverage.
+
+version: 1
+
+topics:
+  # ==========================================================================
+  # 1. DIABETES SUBTYPES & LIFE-STAGE PRESENTATIONS (10 Topics)
+  # ==========================================================================
+  - id: "type-1-autoimmune-staging"
+    title: "Type 1 Diabetes Autoimmune Staging, Insulitis, and Endotypes"
+    category: "subtypes"
+    priority: "P0"
+    diabetes_subtypes: ["Type 1"]
+    affected_systems: ["Endocrine", "Immune", "Metabolic"]
+    target_wiki_slugs:
+      - "/subtypes/type-1-autoimmune-staging/"
+    min_sources: 3
+    allow_preclinical: false
+    required_study_types:
+      - "Clinical Consensus Statement"
+      - "Systematic Review / Meta-Analysis"
+      - "Pathophysiology Review"
+    queries:
+      recent_synthesis: '(TITLE:"type 1 diabetes" OR TITLE:"autoimmune diabetes") AND (TITLE:staging OR TITLE:endotypes OR TITLE:insulitis OR TITLE:pathogenesis OR TITLE:consensus OR PUB_TYPE:"Systematic Review" OR PUB_TYPE:"Practice Guideline")'
+      landmark_or_mechanism: '(TITLE:"type 1 diabetes" OR TITLE:"type 1a diabetes") AND (TITLE:autoantibodies OR TITLE:staging OR TITLE:insulitis OR TITLE:"beta cell" OR TITLE:"beta-cell") AND (PUB_TYPE:"Review" OR PUB_TYPE:"Randomized Controlled Trial" OR PUB_TYPE:"Practice Guideline")'
+    contrasting_evidence_note: "Capture distinct pediatric vs. adult-onset T1D endotypes (T1DE1 vs. T1DE2) and variable rates of residual C-peptide persistence."
+
+  - id: "type-2-phenotypes-heterogeneity"
+    title: "Type 2 Diabetes Phenotypic Clusters and Pathophysiological Heterogeneity"
+    category: "subtypes"
+    priority: "P0"
+    diabetes_subtypes: ["Type 2"]
+    affected_systems: ["Endocrine", "Metabolic", "Cardiovascular", "Hepatic"]
+    target_wiki_slugs:
+      - "/subtypes/type-2-phenotypes-heterogeneity/"
+    min_sources: 3
+    allow_preclinical: false
+    required_study_types:
+      - "Systematic Review / Meta-Analysis"
+      - "Prospective Cohort Study"
+      - "Pathophysiology Review"
+    queries:
+      recent_synthesis: '(TITLE:"type 2 diabetes") AND (TITLE:clusters OR TITLE:subgroups OR TITLE:heterogeneity OR TITLE:phenotypes) AND (PUB_TYPE:"Systematic Review" OR PUB_TYPE:"Meta-Analysis" OR PUB_TYPE:"Review" OR PUB_TYPE:"Cohort")'
+      landmark_or_mechanism: '(TITLE:"type 2 diabetes") AND (TITLE:subtypes OR TITLE:clusters OR TITLE:"insulin-deficient" OR TITLE:"insulin-resistant")'
+    contrasting_evidence_note: "Compare Ahlqvist cluster stability across ethnic cohorts (European, East Asian, South Asian) and lean vs. obesity-driven T2D."
+
+  - id: "lada-pathophysiology"
+    title: "Latent Autoimmune Diabetes in Adults (LADA) Pathophysiology"
+    category: "subtypes"
+    priority: "P0"
+    diabetes_subtypes: ["LADA"]
+    affected_systems: ["Endocrine", "Immune", "Metabolic"]
+    target_wiki_slugs:
+      - "/subtypes/lada-pathophysiology/"
+    min_sources: 3
+    allow_preclinical: false
+    required_study_types:
+      - "Clinical Consensus Statement"
+      - "Prospective Cohort Study"
+      - "Systematic Review / Meta-Analysis"
+    queries:
+      recent_synthesis: '(TITLE:"latent autoimmune diabetes" OR TITLE:LADA) AND (PUB_TYPE:"Systematic Review" OR PUB_TYPE:"Meta-Analysis" OR PUB_TYPE:"Review" OR TITLE:consensus)'
+      landmark_or_mechanism: '(TITLE:"latent autoimmune diabetes" OR TITLE:LADA) AND (GAD65 OR GADA OR "C-peptide" OR HLA)'
+    contrasting_evidence_note: "Distinguish high-titer vs. low-titer GAD65 LADA trajectories and debate over whether LADA represents a discrete entity or slow T1D spectrum."
+
+  - id: "mody-monogenic-subtypes"
+    title: "MODY and Monogenic Beta-Cell Diabetes Subtypes"
+    category: "subtypes"
+    priority: "P1"
+    diabetes_subtypes: ["MODY"]
+    affected_systems: ["Endocrine", "Metabolic", "Renal", "Hepatic"]
+    target_wiki_slugs:
+      - "/subtypes/mody-monogenic-subtypes/"
+    min_sources: 2
+    allow_preclinical: false
+    required_study_types:
+      - "Systematic Review / Meta-Analysis"
+      - "Pathophysiology Review"
+      - "Observational / Cross-Sectional"
+    queries:
+      recent_synthesis: '(TITLE:MODY OR TITLE:"maturity-onset diabetes of the young" OR TITLE:"monogenic diabetes") AND (PUB_TYPE:"Systematic Review" OR PUB_TYPE:"Meta-Analysis" OR PUB_TYPE:"Review" OR PUB_TYPE:"Practice Guideline")'
+      landmark_or_mechanism: '(TITLE:MODY OR TITLE:"monogenic diabetes") AND (GCK OR HNF1A OR HNF4A OR HNF1B)'
+    contrasting_evidence_note: "Contrast stable mild fasting hyperglycemia in GCK-MODY with progressive sulfonylurea-sensitive HNF1A/HNF4A and renal-cyst HNF1B phenotypes."
+
+  - id: "gestational-diabetes-pathophysiology"
+    title: "Gestational Diabetes Mellitus (GDM) Placental Physiology and Outcomes"
+    category: "subtypes"
+    priority: "P0"
+    diabetes_subtypes: ["Gestational", "Type 2"]
+    affected_systems: ["Endocrine", "Metabolic", "Reproductive", "Cardiovascular"]
+    target_wiki_slugs:
+      - "/subtypes/gestational-diabetes-pathophysiology/"
+    min_sources: 3
+    allow_preclinical: false
+    required_study_types:
+      - "Systematic Review / Meta-Analysis"
+      - "Clinical Consensus Statement"
+      - "Pathophysiology Review"
+    queries:
+      recent_synthesis: '(TITLE:"gestational diabetes") AND (PUB_TYPE:"Systematic Review" OR PUB_TYPE:"Meta-Analysis" OR PUB_TYPE:"Practice Guideline" OR TITLE:pathophysiology)'
+      landmark_or_mechanism: '(TITLE:"gestational diabetes") AND (placenta OR "insulin resistance" OR HAPO OR "postpartum" OR "type 2 diabetes")'
+    contrasting_evidence_note: "Document differing diagnostic thresholds (IADPSG one-step vs. Carpenter-Coustan two-step) and long-term maternal cardiometabolic risk."
+
+  - id: "type-3c-pancreatogenic-diabetes"
+    title: "Type 3c (Pancreatogenic) Diabetes and Exocrine-Endocrine Crosstalk"
+    category: "subtypes"
+    priority: "P1"
+    diabetes_subtypes: ["Type 3c"]
+    affected_systems: ["Endocrine", "Gastrointestinal", "Metabolic"]
+    target_wiki_slugs:
+      - "/subtypes/type-3c-pancreatogenic-diabetes/"
+    min_sources: 2
+    allow_preclinical: false
+    required_study_types:
+      - "Systematic Review / Meta-Analysis"
+      - "Pathophysiology Review"
+      - "Prospective Cohort Study"
+    queries:
+      recent_synthesis: '(TITLE:"type 3c" OR TITLE:"pancreatogenic diabetes" OR TITLE:"pancreatic diabetes" OR TITLE:"post-pancreatitis diabetes") AND (PUB_TYPE:"Review" OR PUB_TYPE:"Systematic Review" OR PUB_TYPE:"Meta-Analysis")'
+      landmark_or_mechanism: '("type 3c diabetes" OR "pancreatogenic diabetes" OR "chronic pancreatitis" diabetes) AND ("pancreatic polypeptide" OR glucagon OR brittle OR exocrine)'
+    contrasting_evidence_note: "Contrast post-pancreatitis diabetes, cystic fibrosis-related diabetes, and pancreatic cancer-associated hyperglycemia."
+
+  - id: "neonatal-diabetes-mechanisms"
+    title: "Neonatal Diabetes Mellitus and KATP Channelopathy Mechanisms"
+    category: "subtypes"
+    priority: "P2"
+    diabetes_subtypes: ["Neonatal"]
+    affected_systems: ["Endocrine", "Nervous", "Metabolic"]
+    target_wiki_slugs:
+      - "/subtypes/neonatal-diabetes-mechanisms/"
+    min_sources: 2
+    allow_preclinical: false
+    required_study_types:
+      - "Pathophysiology Review"
+      - "Prospective Cohort Study"
+      - "Systematic Review / Meta-Analysis"
+    queries:
+      recent_synthesis: '(TITLE:"neonatal diabetes") AND (PUB_TYPE:"Review" OR PUB_TYPE:"Systematic Review" OR PUB_TYPE:"Cohort")'
+      landmark_or_mechanism: '(TITLE:"neonatal diabetes") AND (KCNJ11 OR ABCC8 OR INS OR 6q24 OR sulfonylurea)'
+    contrasting_evidence_note: "Distinguish transient (6q24) vs. permanent neonatal diabetes (KCNJ11/ABCC8/INS) and DEND syndrome neurodevelopmental features."
+
+  - id: "secondary-drug-induced-diabetes"
+    title: "Secondary and Drug-Induced Diabetes (Glucocorticoids, ICI, Antipsychotics)"
+    category: "subtypes"
+    priority: "P2"
+    diabetes_subtypes: ["Secondary"]
+    affected_systems: ["Endocrine", "Immune", "Metabolic", "Hepatic"]
+    target_wiki_slugs:
+      - "/subtypes/secondary-drug-induced-diabetes/"
+    min_sources: 2
+    allow_preclinical: false
+    required_study_types:
+      - "Systematic Review / Meta-Analysis"
+      - "Pathophysiology Review"
+    queries:
+      recent_synthesis: '(TITLE:"steroid-induced diabetes" OR TITLE:"glucocorticoid-induced diabetes" OR TITLE:"checkpoint inhibitor" diabetes OR TITLE:"drug-induced diabetes" OR TITLE:"post-transplant diabetes") AND (PUB_TYPE:"Review" OR PUB_TYPE:"Systematic Review" OR PUB_TYPE:"Meta-Analysis")'
+      landmark_or_mechanism: '("immune checkpoint inhibitor" diabetes OR "glucocorticoid" "insulin resistance" diabetes OR "calcineurin" diabetes) AND (pathophysiology OR mechanism)'
+    contrasting_evidence_note: "Separate reversible glucocorticoid/antipsychotic insulin resistance from fulminant immune checkpoint inhibitor-induced autoimmune beta-cell loss."
+
+  - id: "prediabetes-igt-ifg-progression"
+    title: "Prediabetes (IFG, IGT) Pathophysiology and Progression Trajectories"
+    category: "subtypes"
+    priority: "P0"
+    diabetes_subtypes: ["Prediabetes", "Type 2"]
+    affected_systems: ["Endocrine", "Metabolic", "Cardiovascular"]
+    target_wiki_slugs:
+      - "/subtypes/prediabetes-igt-ifg-progression/"
+    min_sources: 3
+    allow_preclinical: false
+    required_study_types:
+      - "Systematic Review / Meta-Analysis"
+      - "Randomized Controlled Trial (RCT)"
+      - "Pathophysiology Review"
+    queries:
+      recent_synthesis: '(TITLE:prediabetes OR TITLE:"impaired glucose tolerance" OR TITLE:"impaired fasting glucose") AND (PUB_TYPE:"Systematic Review" OR PUB_TYPE:"Meta-Analysis" OR PUB_TYPE:"Review")'
+      landmark_or_mechanism: '(TITLE:prediabetes OR TITLE:"impaired glucose tolerance") AND ("hepatic insulin resistance" OR "muscle insulin resistance" OR "Diabetes Prevention Program" OR progression OR remission)'
+    contrasting_evidence_note: "Distinguish hepatic insulin resistance in isolated IFG from peripheral skeletal muscle resistance and blunted early-phase secretion in IGT."
+
+  - id: "pediatric-and-geriatric-diabetes-physiology"
+    title: "Pediatric Youth-Onset vs. Geriatric Frailty-Associated Diabetes Physiology"
+    category: "subtypes"
+    priority: "P2"
+    diabetes_subtypes: ["Type 1", "Type 2"]
+    affected_systems: ["Endocrine", "Metabolic", "Musculoskeletal", "Nervous"]
+    target_wiki_slugs:
+      - "/subtypes/pediatric-geriatric-diabetes/"
+    min_sources: 2
+    allow_preclinical: false
+    required_study_types:
+      - "Clinical Consensus Statement"
+      - "Systematic Review / Meta-Analysis"
+      - "Prospective Cohort Study"
+    queries:
+      recent_synthesis: '(TITLE:"youth-onset type 2" OR TITLE:"pediatric diabetes" OR TITLE:"older adults" diabetes frailty) AND (PUB_TYPE:"Review" OR PUB_TYPE:"Systematic Review" OR PUB_TYPE:"Practice Guideline")'
+      landmark_or_mechanism: '("TODAY study" OR "SEARCH for Diabetes in Youth" OR "sarcopenia" diabetes "older adults") AND (beta-cell OR progression OR frailty)'
+    contrasting_evidence_note: "Contrast rapid beta-cell failure in youth-onset T2D (TODAY cohort) against sarcopenic insulin resistance and hypoglycemia vulnerability in older adults."
+
+  # ==========================================================================
+  # 2. MOLECULAR MECHANISMS, DIAGNOSTICS & NON-CLINICAL PHARMACOLOGY (13 Topics)
+  # ==========================================================================
+  - id: "insulin-signaling-and-resistance"
+    title: "Insulin Receptor Signaling, PI3K/Akt, and Tissue-Specific Resistance"
+    category: "mechanisms"
+    priority: "P0"
+    diabetes_subtypes: ["Type 2", "Prediabetes", "General"]
+    affected_systems: ["Endocrine", "Metabolic", "Hepatic", "Musculoskeletal"]
+    target_wiki_slugs:
+      - "/mechanisms/insulin-signaling-and-resistance/"
+    min_sources: 3
+    allow_preclinical: false
+    required_study_types:
+      - "Pathophysiology Review"
+      - "Systematic Review / Meta-Analysis"
+    queries:
+      recent_synthesis: '(TITLE:"insulin resistance" OR TITLE:"insulin signaling") AND (PI3K OR Akt OR GLUT4 OR IRS1 OR pathway OR mechanism) AND (PUB_TYPE:"Review" OR PUB_TYPE:"Systematic Review")'
+      landmark_or_mechanism: '(TITLE:"insulin resistance") AND (TITLE:mechanisms OR TITLE:signaling OR TITLE:pathophysiology) AND (skeletal OR hepatic OR adipose)'
+    contrasting_evidence_note: "Address pathway-selective hepatic insulin resistance (preserved lipogenesis despite impaired gluconeogenic suppression)."
+
+  - id: "beta-cell-dysfunction-dedifferentiation"
+    title: "Pancreatic Beta-Cell Dysfunction, ER Stress, and Dedifferentiation"
+    category: "mechanisms"
+    priority: "P0"
+    diabetes_subtypes: ["Type 1", "Type 2", "LADA"]
+    affected_systems: ["Endocrine", "Metabolic", "Immune"]
+    target_wiki_slugs:
+      - "/mechanisms/beta-cell-dysfunction-dedifferentiation/"
+    min_sources: 3
+    allow_preclinical: false
+    required_study_types:
+      - "Pathophysiology Review"
+      - "Systematic Review / Meta-Analysis"
+    queries:
+      recent_synthesis: '(TITLE:"beta cell" OR TITLE:"beta-cell") AND (TITLE:dysfunction OR TITLE:dedifferentiation OR TITLE:"ER stress" OR TITLE:glucotoxicity) AND diabetes AND (PUB_TYPE:"Review" OR PUB_TYPE:"Systematic Review")'
+      landmark_or_mechanism: '("beta-cell dedifferentiation" OR "unfolded protein response" "beta cell" OR "beta-cell failure") AND diabetes'
+    contrasting_evidence_note: "Evaluate relative contributions of beta-cell apoptosis vs. reversible dedifferentiation/transdifferentiation in human T2D islets."
+
+  - id: "glycemic-variability-endothelium"
+    title: "Glycemic Variability and Endothelial Dysfunction"
+    category: "mechanisms"
+    priority: "P0"
+    diabetes_subtypes: ["Type 1", "Type 2", "LADA"]
+    affected_systems: ["Cardiovascular", "Renal", "Ocular", "Endocrine"]
+    target_wiki_slugs:
+      - "/mechanisms/glycemic-variability-endothelium/"
+    min_sources: 3
+    allow_preclinical: false
+    required_study_types:
+      - "Systematic Review / Meta-Analysis"
+      - "Randomized Controlled Trial (RCT)"
+      - "Pathophysiology Review"
+    queries:
+      recent_synthesis: '(TITLE:"glycemic variability" OR TITLE:"glucose variability") AND (endothelial OR "oxidative stress" OR microvascular OR complications) AND (PUB_TYPE:"Review" OR PUB_TYPE:"Systematic Review" OR PUB_TYPE:"Meta-Analysis")'
+      landmark_or_mechanism: '(TITLE:"glycemic variability" OR TITLE:"oscillating glucose") AND (superoxide OR eNOS OR endothelial OR MAGE)'
+    contrasting_evidence_note: "Note ongoing debate on independent predictive value of glycemic variability metrics (MAGE, %CV) beyond mean HbA1c in DCCT vs. observational cohorts."
+
+  - id: "incretin-axis-glp1-gip-glucagon"
+    title: "Incretin Axis Physiology (GLP-1, GIP) and Alpha-Cell Glucagon Dysregulation"
+    category: "mechanisms"
+    priority: "P1"
+    diabetes_subtypes: ["Type 2", "General"]
+    affected_systems: ["Endocrine", "Gastrointestinal", "Metabolic"]
+    target_wiki_slugs:
+      - "/mechanisms/incretin-axis-glp1-gip-glucagon/"
+    min_sources: 2
+    allow_preclinical: false
+    required_study_types:
+      - "Pathophysiology Review"
+      - "Systematic Review / Meta-Analysis"
+    queries:
+      recent_synthesis: '(TITLE:incretin OR TITLE:"GLP-1" OR TITLE:GIP OR TITLE:glucagon) AND diabetes AND (PUB_TYPE:"Review" OR PUB_TYPE:"Systematic Review")'
+      landmark_or_mechanism: '("incretin effect" OR "alpha cell" glucagon) AND "type 2 diabetes" AND (secretion OR resistance OR physiology)'
+    contrasting_evidence_note: "Clarify whether reduced GLP-1 secretion vs. impaired beta-cell GIP/GLP-1 responsiveness drives the blunted incretin effect in T2D."
+
+  - id: "lipotoxicity-ectopic-fat-metabolism"
+    title: "Lipotoxicity, Ceramides, DAG, and Ectopic Fat in Metabolic Dysfunction"
+    category: "mechanisms"
+    priority: "P1"
+    diabetes_subtypes: ["Type 2", "Prediabetes"]
+    affected_systems: ["Metabolic", "Hepatic", "Endocrine", "Musculoskeletal"]
+    target_wiki_slugs:
+      - "/mechanisms/lipotoxicity-ectopic-fat/"
+    min_sources: 2
+    allow_preclinical: false
+    required_study_types:
+      - "Pathophysiology Review"
+      - "Systematic Review / Meta-Analysis"
+    queries:
+      recent_synthesis: '(TITLE:lipotoxicity OR TITLE:"ectopic fat" OR TITLE:ceramides) AND (diabetes OR "insulin resistance") AND (PUB_TYPE:"Review" OR PUB_TYPE:"Systematic Review")'
+      landmark_or_mechanism: '(diacylglycerol OR ceramide OR "free fatty acids") AND ("insulin resistance" OR "beta-cell") AND PKC'
+    contrasting_evidence_note: "Examine distinct roles of diacylglycerol-PKC activation vs. ceramide accumulation across liver and skeletal muscle."
+
+  - id: "age-rage-polyol-microvascular-pathways"
+    title: "Hyperglycemic Biochemical Cascades (AGE-RAGE, Polyol, Hexosamine, PKC)"
+    category: "mechanisms"
+    priority: "P1"
+    diabetes_subtypes: ["Type 1", "Type 2"]
+    affected_systems: ["Cardiovascular", "Renal", "Ocular", "Nervous"]
+    target_wiki_slugs:
+      - "/mechanisms/age-rage-polyol-pathways/"
+    min_sources: 2
+    allow_preclinical: true
+    required_study_types:
+      - "Pathophysiology Review"
+      - "Systematic Review / Meta-Analysis"
+    queries:
+      recent_synthesis: '(TITLE:"advanced glycation" OR TITLE:RAGE OR TITLE:polyol OR TITLE:"metabolic memory") AND diabetes AND (PUB_TYPE:"Review" OR PUB_TYPE:"Systematic Review")'
+      landmark_or_mechanism: '("advanced glycation end products" OR "polyol pathway" OR "hexosamine pathway" OR "protein kinase C") AND "diabetic complications"'
+    contrasting_evidence_note: "Connect Brownlee's unifying mitochondrial superoxide model with epigenetic 'metabolic memory' observed in DCCT/EDIC."
+
+  - id: "gut-microbiome-intestinal-barrier"
+    title: "Gut Microbiome, Short-Chain Fatty Acids, and Intestinal Barrier in Diabetes"
+    category: "mechanisms"
+    priority: "P2"
+    diabetes_subtypes: ["Type 1", "Type 2"]
+    affected_systems: ["Gastrointestinal", "Immune", "Metabolic"]
+    target_wiki_slugs:
+      - "/mechanisms/gut-microbiome-intestinal-barrier/"
+    min_sources: 2
+    allow_preclinical: false
+    required_study_types:
+      - "Systematic Review / Meta-Analysis"
+      - "Pathophysiology Review"
+    queries:
+      recent_synthesis: '(TITLE:"gut microbiota" OR TITLE:"gut microbiome") AND diabetes AND (PUB_TYPE:"Systematic Review" OR PUB_TYPE:"Meta-Analysis" OR PUB_TYPE:"Review")'
+      landmark_or_mechanism: '("gut microbiota" OR "short-chain fatty acids" OR "intestinal permeability") AND ("type 1 diabetes" OR "type 2 diabetes")'
+    contrasting_evidence_note: "Distinguish associative metagenomic shifts (e.g., butyrate-producer depletion) from causal interventional evidence."
+
+  - id: "genetics-epigenetics-diabetes-risk"
+    title: "Genetic Architecture (GWAS, Polygenic Scores) and Epigenetics of Diabetes"
+    category: "mechanisms"
+    priority: "P1"
+    diabetes_subtypes: ["Type 1", "Type 2", "MODY"]
+    affected_systems: ["Endocrine", "Immune", "Metabolic"]
+    target_wiki_slugs:
+      - "/mechanisms/genetics-epigenetics-diabetes/"
+    min_sources: 2
+    allow_preclinical: false
+    required_study_types:
+      - "Pathophysiology Review"
+      - "Systematic Review / Meta-Analysis"
+    queries:
+      recent_synthesis: '(TITLE:genetics OR TITLE:genomics OR TITLE:GWAS OR TITLE:epigenetics OR TITLE:"polygenic risk") AND TITLE:diabetes AND (PUB_TYPE:"Review" OR PUB_TYPE:"Systematic Review")'
+      landmark_or_mechanism: '("TCF7L2" OR "polygenic score" OR "DNA methylation") AND ("type 1 diabetes" OR "type 2 diabetes")'
+    contrasting_evidence_note: "Contrast high-penetrance monogenic variants and HLA haplotypes in T1D against hundreds of small-effect common loci in T2D."
+
+  - id: "hba1c-cgm-biomarkers-diagnostics"
+    title: "Glycemic Biomarkers (HbA1c Kinetics, Fructosamine) and CGM Metrics"
+    category: "mechanisms"
+    priority: "P0"
+    diabetes_subtypes: ["Type 1", "Type 2", "General"]
+    affected_systems: ["Endocrine", "Metabolic", "Renal"]
+    target_wiki_slugs:
+      - "/mechanisms/hba1c-cgm-biomarkers/"
+    min_sources: 3
+    allow_preclinical: false
+    required_study_types:
+      - "Clinical Consensus Statement"
+      - "Systematic Review / Meta-Analysis"
+      - "Pathophysiology Review"
+    queries:
+      recent_synthesis: '(TITLE:"continuous glucose monitoring" OR TITLE:"time in range" OR TITLE:HbA1c) AND (consensus OR biomarkers OR limitations OR discordance) AND (PUB_TYPE:"Review" OR PUB_TYPE:"Systematic Review" OR PUB_TYPE:"Practice Guideline")'
+      landmark_or_mechanism: '("time in range" OR "glucose management indicator" OR "glycation gap" OR "hemoglobinopathy" HbA1c) AND diabetes'
+    contrasting_evidence_note: "Document HbA1c confounders (erythrocyte lifespan, CKD, anemia, hemoglobin variants) and TIR-to-GMI discordance."
+
+  - id: "islet-autoantibodies-c-peptide-diagnostics"
+    title: "Islet Autoantibody Panels and C-Peptide Secretion Assays"
+    category: "mechanisms"
+    priority: "P1"
+    diabetes_subtypes: ["Type 1", "LADA"]
+    affected_systems: ["Endocrine", "Immune"]
+    target_wiki_slugs:
+      - "/mechanisms/islet-autoantibodies-c-peptide/"
+    min_sources: 2
+    allow_preclinical: false
+    required_study_types:
+      - "Systematic Review / Meta-Analysis"
+      - "Clinical Consensus Statement"
+      - "Pathophysiology Review"
+    queries:
+      recent_synthesis: '(TITLE:"islet autoantibodies" OR TITLE:"C-peptide" OR TITLE:GAD65 OR TITLE:ZnT8) AND diabetes AND (PUB_TYPE:"Review" OR PUB_TYPE:"Systematic Review" OR PUB_TYPE:"Practice Guideline")'
+      landmark_or_mechanism: '("C-peptide" OR "ZnT8" OR "IA-2" OR "islet autoantibodies") AND (classification OR screening OR "type 1 diabetes" OR LADA)'
+    contrasting_evidence_note: "Highlight assay sensitivity/specificity differences (RIA vs. ELISA vs. ECL) and non-autoimmune causes of transiently low C-peptide (glucotoxicity)."
+
+  - id: "pharmacologic-mechanisms-incretin-sglt2"
+    title: "Molecular Mechanisms of SGLT2 Inhibitors and GLP-1/GIP Receptor Agonists"
+    category: "mechanisms"
+    priority: "P1"
+    diabetes_subtypes: ["Type 2", "Type 1", "General"]
+    affected_systems: ["Endocrine", "Renal", "Cardiovascular", "Metabolic"]
+    target_wiki_slugs:
+      - "/mechanisms/sglt2-incretin-pharmacology/"
+    min_sources: 2
+    allow_preclinical: false
+    required_study_types:
+      - "Pathophysiology Review"
+      - "Systematic Review / Meta-Analysis"
+      - "Randomized Controlled Trial (RCT)"
+    queries:
+      recent_synthesis: '(TITLE:"SGLT2" OR TITLE:"GLP-1 receptor" OR TITLE:tirzepatide) AND (TITLE:mechanisms OR TITLE:cardiorenal OR TITLE:pathophysiology) AND (PUB_TYPE:"Review" OR PUB_TYPE:"Systematic Review" OR PUB_TYPE:"Meta-Analysis")'
+      landmark_or_mechanism: '("tubuloglomerular feedback" SGLT2 OR "cardiorenal" "SGLT2 inhibitors" mechanisms OR "GLP-1" hypothalamic)'
+    contrasting_evidence_note: "Focus strictly on cellular/organ physiology (tubuloglomerular feedback, ketogenesis, central satiety signaling) without clinical dosing directives."
+
+  - id: "pharmacologic-mechanisms-metformin-insulin"
+    title: "Molecular Mechanisms of Metformin (AMPK/Complex I) and Exogenous Insulin Analogs"
+    category: "mechanisms"
+    priority: "P1"
+    diabetes_subtypes: ["Type 1", "Type 2"]
+    affected_systems: ["Endocrine", "Hepatic", "Metabolic", "Gastrointestinal"]
+    target_wiki_slugs:
+      - "/mechanisms/metformin-insulin-mechanisms/"
+    min_sources: 2
+    allow_preclinical: false
+    required_study_types:
+      - "Pathophysiology Review"
+      - "Systematic Review / Meta-Analysis"
+    queries:
+      recent_synthesis: '(TITLE:metformin OR TITLE:"insulin analogs" OR TITLE:"basal insulin") AND (TITLE:mechanisms OR TITLE:AMPK OR TITLE:pharmacokinetics OR TITLE:mitochondrial) AND (PUB_TYPE:"Review" OR PUB_TYPE:"Systematic Review")'
+      landmark_or_mechanism: '(metformin AND (AMPK OR "complex I" OR GDF15 OR intestinal)) OR ("insulin analogs" AND pharmacokinetics AND hexamer)'
+    contrasting_evidence_note: "Reflect evolving understanding of metformin's hepatic AMPK/mGPDH inhibition vs. gut-mediated GLP-1/GDF15 signaling."
+
+  - id: "exercise-nutrition-circadian-physiology"
+    title: "Exercise-Induced GLUT4 Translocation, Nutritional Metabolism, and Circadian Clocks"
+    category: "mechanisms"
+    priority: "P1"
+    diabetes_subtypes: ["Type 2", "Prediabetes", "General"]
+    affected_systems: ["Metabolic", "Musculoskeletal", "Endocrine"]
+    target_wiki_slugs:
+      - "/mechanisms/exercise-nutrition-circadian/"
+    min_sources: 2
+    allow_preclinical: false
+    required_study_types:
+      - "Systematic Review / Meta-Analysis"
+      - "Pathophysiology Review"
+      - "Randomized Controlled Trial (RCT)"
+    queries:
+      recent_synthesis: '(TITLE:exercise OR TITLE:circadian OR TITLE:"time-restricted" OR TITLE:dietary) AND (TITLE:diabetes OR TITLE:"insulin sensitivity") AND (PUB_TYPE:"Systematic Review" OR PUB_TYPE:"Meta-Analysis" OR PUB_TYPE:"Review")'
+      landmark_or_mechanism: '(exercise AND GLUT4 AND AMPK AND diabetes) OR (circadian AND "insulin sensitivity" AND "beta cell")'
+    contrasting_evidence_note: "Compare non-insulin-dependent contraction-mediated GLUT4 translocation with dietary carbohydrate/weight-loss remission evidence (e.g., DiRECT)."
+
+  # ==========================================================================
+  # 3. COMPLICATIONS, ACUTE CRISES & SYSTEMIC COMORBIDITIES (13 Topics)
+  # ==========================================================================
+  - id: "diabetic-retinopathy-macular-edema"
+    title: "Diabetic Retinopathy and Diabetic Macular Edema Pathophysiology"
+    category: "comorbidities"
+    priority: "P0"
+    diabetes_subtypes: ["Type 1", "Type 2"]
+    affected_systems: ["Ocular", "Cardiovascular", "Nervous"]
+    target_wiki_slugs:
+      - "/comorbidities/diabetic-retinopathy/"
+    min_sources: 3
+    allow_preclinical: false
+    required_study_types:
+      - "Systematic Review / Meta-Analysis"
+      - "Pathophysiology Review"
+      - "Clinical Consensus Statement"
+    queries:
+      recent_synthesis: '(TITLE:"diabetic retinopathy" OR TITLE:"diabetic macular edema") AND (PUB_TYPE:"Systematic Review" OR PUB_TYPE:"Meta-Analysis" OR PUB_TYPE:"Review" OR PUB_TYPE:"Practice Guideline")'
+      landmark_or_mechanism: '(TITLE:"diabetic retinopathy") AND (VEGF OR pericyte OR neurodegeneration OR "blood-retinal barrier" OR pathophysiology)'
+    contrasting_evidence_note: "Highlight retinal neurodegeneration preceding clinically visible microvascular lesions and paradoxical early worsening after rapid glycemic reduction."
+
+  - id: "diabetic-kidney-disease-nephropathy"
+    title: "Diabetic Kidney Disease (Nephropathy) Pathophysiology and Progression"
+    category: "comorbidities"
+    priority: "P0"
+    diabetes_subtypes: ["Type 1", "Type 2"]
+    affected_systems: ["Renal", "Cardiovascular", "Metabolic"]
+    target_wiki_slugs:
+      - "/comorbidities/diabetic-kidney-disease/"
+    min_sources: 3
+    allow_preclinical: false
+    required_study_types:
+      - "Clinical Consensus Statement"
+      - "Systematic Review / Meta-Analysis"
+      - "Pathophysiology Review"
+    queries:
+      recent_synthesis: '(TITLE:"diabetic kidney disease" OR TITLE:"diabetic nephropathy") AND (PUB_TYPE:"Systematic Review" OR PUB_TYPE:"Meta-Analysis" OR PUB_TYPE:"Practice Guideline" OR PUB_TYPE:"Review")'
+      landmark_or_mechanism: '(TITLE:"diabetic kidney disease" OR TITLE:"diabetic nephropathy") AND (hyperfiltration OR podocyte OR albuminuria OR SGLT2 OR pathophysiology)'
+    contrasting_evidence_note: "Capture albuminuric vs. non-albuminuric DKD trajectories and histopathologic differences between T1D and T2D glomerulopathy."
+
+  - id: "diabetic-peripheral-neuropathy"
+    title: "Diabetic Peripheral Neuropathy (DPN): Axonal, Schwann Cell, and Microvascular Injury"
+    category: "comorbidities"
+    priority: "P0"
+    diabetes_subtypes: ["Type 1", "Type 2"]
+    affected_systems: ["Nervous", "Cardiovascular", "Metabolic"]
+    target_wiki_slugs:
+      - "/comorbidities/diabetic-peripheral-neuropathy/"
+    min_sources: 3
+    allow_preclinical: false
+    required_study_types:
+      - "Systematic Review / Meta-Analysis"
+      - "Pathophysiology Review"
+      - "Clinical Consensus Statement"
+    queries:
+      recent_synthesis: '(TITLE:"diabetic neuropathy" OR TITLE:"diabetic peripheral neuropathy") AND (PUB_TYPE:"Systematic Review" OR PUB_TYPE:"Meta-Analysis" OR PUB_TYPE:"Review" OR PUB_TYPE:"Practice Guideline")'
+      landmark_or_mechanism: '(TITLE:"diabetic neuropathy" OR TITLE:"diabetic peripheral neuropathy") AND ("small fiber" OR Schwann OR axonal OR dyslipidemia OR pathophysiology)'
+    contrasting_evidence_note: "Address why intensive glycemic control strongly prevents DPN in T1D (DCCT) yet shows attenuated benefit in T2D due to dyslipidemia/metabolic syndrome drivers."
+
+  - id: "diabetic-autonomic-neuropathy-gastroparesis"
+    title: "Diabetic Autonomic Neuropathy (CAN) and Diabetic Gastroparesis"
+    category: "comorbidities"
+    priority: "P1"
+    diabetes_subtypes: ["Type 1", "Type 2"]
+    affected_systems: ["Nervous", "Cardiovascular", "Gastrointestinal"]
+    target_wiki_slugs:
+      - "/comorbidities/autonomic-neuropathy-gastroparesis/"
+    min_sources: 2
+    allow_preclinical: false
+    required_study_types:
+      - "Systematic Review / Meta-Analysis"
+      - "Pathophysiology Review"
+    queries:
+      recent_synthesis: '(TITLE:"cardiac autonomic neuropathy" OR TITLE:"diabetic autonomic neuropathy" OR TITLE:"diabetic gastroparesis") AND (PUB_TYPE:"Review" OR PUB_TYPE:"Systematic Review" OR PUB_TYPE:"Meta-Analysis")'
+      landmark_or_mechanism: '("cardiac autonomic neuropathy" OR "interstitial cells of Cajal" gastroparesis) AND diabetes'
+    contrasting_evidence_note: "Link vagal denervation, interstitial cells of Cajal loss, and bidirectional postprandial glycemic excursions."
+
+  - id: "cardiovascular-atherosclerosis-cad-pad"
+    title: "Diabetic Macrovascular Disease: Accelerated Atherosclerosis, CAD, and PAD"
+    category: "comorbidities"
+    priority: "P0"
+    diabetes_subtypes: ["Type 1", "Type 2"]
+    affected_systems: ["Cardiovascular", "Metabolic", "Immune"]
+    target_wiki_slugs:
+      - "/comorbidities/cardiovascular-atherosclerosis/"
+    min_sources: 3
+    allow_preclinical: false
+    required_study_types:
+      - "Systematic Review / Meta-Analysis"
+      - "Pathophysiology Review"
+      - "Clinical Consensus Statement"
+    queries:
+      recent_synthesis: '(TITLE:"cardiovascular disease" OR TITLE:atherosclerosis OR TITLE:"peripheral artery disease") AND TITLE:diabetes AND (PUB_TYPE:"Systematic Review" OR PUB_TYPE:"Meta-Analysis" OR PUB_TYPE:"Review" OR PUB_TYPE:"Practice Guideline")'
+      landmark_or_mechanism: '(atherosclerosis OR "coronary artery" OR "vascular calcification") AND diabetes AND (inflammation OR endothelial OR dyslipidemia)'
+    contrasting_evidence_note: "Compare cardiovascular outcomes across intensive glucose-lowering trials (UKPDS legacy effect vs. ACCORD/ADVANCE/VADT mortality signals)."
+
+  - id: "diabetic-cardiomyopathy-heart-failure"
+    title: "Diabetic Cardiomyopathy and Heart Failure (HFpEF / HFrEF) in Diabetes"
+    category: "comorbidities"
+    priority: "P1"
+    diabetes_subtypes: ["Type 2", "Type 1"]
+    affected_systems: ["Cardiovascular", "Metabolic", "Renal"]
+    target_wiki_slugs:
+      - "/comorbidities/diabetic-cardiomyopathy-heart-failure/"
+    min_sources: 2
+    allow_preclinical: false
+    required_study_types:
+      - "Pathophysiology Review"
+      - "Systematic Review / Meta-Analysis"
+    queries:
+      recent_synthesis: '(TITLE:"diabetic cardiomyopathy" OR (TITLE:"heart failure" AND TITLE:diabetes)) AND (PUB_TYPE:"Review" OR PUB_TYPE:"Systematic Review" OR PUB_TYPE:"Meta-Analysis")'
+      landmark_or_mechanism: '(TITLE:"diabetic cardiomyopathy") AND (fibrosis OR lipotoxicity OR stiffness OR HFpEF OR mitochondrial)'
+    contrasting_evidence_note: "Distinguish ischemic coronary cardiomyopathy from load-independent diabetic myocardial fibrosis and microvascular HFpEF."
+
+  - id: "autoimmune-thyroid-celiac-overlap"
+    title: "Autoimmune Thyroid and Celiac Disease Overlap in Diabetes"
+    category: "comorbidities"
+    priority: "P0"
+    diabetes_subtypes: ["Type 1", "LADA"]
+    affected_systems: ["Endocrine", "Immune", "Metabolic", "Gastrointestinal"]
+    target_wiki_slugs:
+      - "/comorbidities/autoimmune-thyroid-celiac-overlap/"
+    min_sources: 3
+    allow_preclinical: false
+    required_study_types:
+      - "Systematic Review / Meta-Analysis"
+      - "Prospective Cohort Study"
+      - "Pathophysiology Review"
+    queries:
+      recent_synthesis: '(TITLE:"celiac disease" OR TITLE:"thyroid") AND TITLE:"type 1 diabetes" AND (PUB_TYPE:"Systematic Review" OR PUB_TYPE:"Meta-Analysis" OR PUB_TYPE:"Review")'
+      landmark_or_mechanism: '(celiac OR Hashimoto OR "autoimmune thyroid") AND ("type 1 diabetes" OR LADA) AND (HLA OR polyautoimmunity)'
+    contrasting_evidence_note: "Evaluate whether screen-detected asymptomatic celiac disease consistently alters HbA1c trajectories across pediatric vs. adult cohorts."
+
+  - id: "acute-crises-dka-hhs-pathophysiology"
+    title: "Acute Hyperglycemic Crises: DKA and HHS Pathophysiology"
+    category: "comorbidities"
+    priority: "P0"
+    diabetes_subtypes: ["Type 1", "Type 2"]
+    affected_systems: ["Metabolic", "Endocrine", "Renal", "Nervous"]
+    target_wiki_slugs:
+      - "/comorbidities/acute-crises-dka-hhs/"
+    min_sources: 3
+    allow_preclinical: false
+    required_study_types:
+      - "Clinical Consensus Statement"
+      - "Pathophysiology Review"
+      - "Systematic Review / Meta-Analysis"
+    queries:
+      recent_synthesis: '(TITLE:"diabetic ketoacidosis" OR TITLE:"hyperglycemic crises" OR TITLE:"hyperosmolar") AND (PUB_TYPE:"Review" OR PUB_TYPE:"Systematic Review" OR PUB_TYPE:"Practice Guideline" OR TITLE:consensus)'
+      landmark_or_mechanism: '("diabetic ketoacidosis" OR "hyperosmolar hyperglycemic" OR "euglycemic ketoacidosis") AND (ketogenesis OR glucagon OR pathophysiology)'
+    contrasting_evidence_note: "Cover euglycemic DKA associated with SGLT2 inhibition alongside classic insulinopenic DKA and hyperosmolar non-ketotic pathophysiology."
+
+  - id: "hypoglycemia-unawareness-counterregulation"
+    title: "Hypoglycemia-Associated Autonomic Failure (HAAF) and Counterregulation"
+    category: "comorbidities"
+    priority: "P1"
+    diabetes_subtypes: ["Type 1", "Type 2"]
+    affected_systems: ["Nervous", "Endocrine", "Cardiovascular"]
+    target_wiki_slugs:
+      - "/comorbidities/hypoglycemia-unawareness/"
+    min_sources: 2
+    allow_preclinical: false
+    required_study_types:
+      - "Pathophysiology Review"
+      - "Systematic Review / Meta-Analysis"
+      - "Clinical Consensus Statement"
+    queries:
+      recent_synthesis: '(TITLE:"impaired awareness of hypoglycemia" OR TITLE:"hypoglycemia unawareness" OR TITLE:"hypoglycemia-associated autonomic failure") AND (PUB_TYPE:"Review" OR PUB_TYPE:"Systematic Review" OR PUB_TYPE:"Meta-Analysis" OR PUB_TYPE:"Practice Guideline")'
+      landmark_or_mechanism: '("hypoglycemia" AND "counterregulatory" AND (epinephrine OR glucagon OR "autonomic failure")) AND diabetes'
+    contrasting_evidence_note: "Examine mechanisms of blunted alpha-cell glucagon and sympathoadrenal epinephrine responses and reversibility via strict hypoglycemia avoidance."
+
+  - id: "masld-mash-hepatic-steatosis"
+    title: "MASLD / MASH (NAFLD) Bidirectional Relationship with Type 2 Diabetes"
+    category: "comorbidities"
+    priority: "P1"
+    diabetes_subtypes: ["Type 2", "Prediabetes"]
+    affected_systems: ["Hepatic", "Metabolic", "Cardiovascular"]
+    target_wiki_slugs:
+      - "/comorbidities/masld-hepatic-steatosis/"
+    min_sources: 2
+    allow_preclinical: false
+    required_study_types:
+      - "Systematic Review / Meta-Analysis"
+      - "Clinical Consensus Statement"
+      - "Pathophysiology Review"
+    queries:
+      recent_synthesis: '(TITLE:MASLD OR TITLE:NAFLD OR TITLE:"fatty liver" OR TITLE:steatotic) AND TITLE:diabetes AND (PUB_TYPE:"Systematic Review" OR PUB_TYPE:"Meta-Analysis" OR PUB_TYPE:"Review" OR PUB_TYPE:"Practice Guideline")'
+      landmark_or_mechanism: '(NAFLD OR MASLD OR NASH OR MASH) AND "type 2 diabetes" AND ("insulin resistance" OR fibrosis OR hepatokine)'
+    contrasting_evidence_note: "Trace bidirectional causality: hepatic steatosis driving peripheral insulin resistance and hyperinsulinemia accelerating liver fibrogenesis."
+
+  - id: "diabetic-foot-ulcers-wound-healing"
+    title: "Diabetic Foot Ulceration, Impaired Angiogenesis, and Wound Healing Biology"
+    category: "comorbidities"
+    priority: "P1"
+    diabetes_subtypes: ["Type 1", "Type 2"]
+    affected_systems: ["Integumentary", "Nervous", "Cardiovascular", "Immune"]
+    target_wiki_slugs:
+      - "/comorbidities/diabetic-foot-wound-healing/"
+    min_sources: 2
+    allow_preclinical: false
+    required_study_types:
+      - "Systematic Review / Meta-Analysis"
+      - "Pathophysiology Review"
+      - "Clinical Consensus Statement"
+    queries:
+      recent_synthesis: '(TITLE:"diabetic foot" OR TITLE:"diabetic wound") AND (PUB_TYPE:"Systematic Review" OR PUB_TYPE:"Meta-Analysis" OR PUB_TYPE:"Review" OR PUB_TYPE:"Practice Guideline")'
+      landmark_or_mechanism: '("diabetic foot ulcer" OR "diabetic wound healing") AND (angiogenesis OR macrophage OR neuropathy OR ischemia OR biofilm)'
+    contrasting_evidence_note: "Separate pure neuropathic foot biomechanics from neuro-ischemic microvascular/macrovascular wound failure."
+
+  - id: "sleep-apnea-neurocognitive-depression"
+    title: "Obstructive Sleep Apnea, Cognitive Decline, and Depression in Diabetes"
+    category: "comorbidities"
+    priority: "P2"
+    diabetes_subtypes: ["Type 2", "Type 1", "General"]
+    affected_systems: ["Nervous", "Metabolic", "Cardiovascular"]
+    target_wiki_slugs:
+      - "/comorbidities/sleep-apnea-neurocognitive-depression/"
+    min_sources: 2
+    allow_preclinical: false
+    required_study_types:
+      - "Systematic Review / Meta-Analysis"
+      - "Pathophysiology Review"
+    queries:
+      recent_synthesis: '((TITLE:"sleep apnea" OR TITLE:dementia OR TITLE:cognitive OR TITLE:depression) AND TITLE:diabetes) AND (PUB_TYPE:"Systematic Review" OR PUB_TYPE:"Meta-Analysis" OR PUB_TYPE:"Review")'
+      landmark_or_mechanism: '("obstructive sleep apnea" "insulin resistance") OR ("diabetic encephalopathy" OR "brain insulin resistance" dementia)'
+    contrasting_evidence_note: "Examine intermittent hypoxia sympathetic activation in OSA and shared HPA-axis/neurovascular mechanisms in depression and cognitive decline."
+
+  - id: "bone-fragility-periodontal-cancer-risk"
+    title: "Diabetic Bone Fragility, Periodontitis, and Epidemiological Cancer Associations"
+    category: "comorbidities"
+    priority: "P2"
+    diabetes_subtypes: ["Type 1", "Type 2"]
+    affected_systems: ["Musculoskeletal", "Oral", "Immune", "Metabolic"]
+    target_wiki_slugs:
+      - "/comorbidities/bone-periodontal-systemic-risk/"
+    min_sources: 2
+    allow_preclinical: false
+    required_study_types:
+      - "Systematic Review / Meta-Analysis"
+      - "Pathophysiology Review"
+    queries:
+      recent_synthesis: '((TITLE:"bone" OR TITLE:osteoporosis OR TITLE:fracture OR TITLE:periodontitis OR TITLE:"cancer risk") AND TITLE:diabetes) AND (PUB_TYPE:"Systematic Review" OR PUB_TYPE:"Meta-Analysis" OR PUB_TYPE:"Review")'
+      landmark_or_mechanism: '(("bone fragility" OR "bone quality") diabetes) OR (periodontitis diabetes bidirectional) OR (hyperinsulinemia IGF-1 cancer diabetes)'
+    contrasting_evidence_note: "Explain the T2D 'bone paradox' (normal/elevated BMD yet higher fracture risk via cortical porosity and AGE collagen cross-linking)."

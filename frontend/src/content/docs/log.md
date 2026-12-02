@@ -29,3 +29,42 @@ This document records chronological curation events, including `INGEST`, `LINT`,
   - Verified bidirectional links across all 3 seed articles.
   - Frontmatter populated with strict Zod schema matching `sources`, `diabetes_subtypes`, and `affected_systems`.
   - Master catalog populated with slugs and 1-sentence machine-readable summaries.
+
+---
+
+### [2026-11-03 01:05] MAINTENANCE: Markdown to MDX Migration & KaTeX Math Pipeline Configuration
+- **Operation:** Rendering Engine & Math Pipeline Fix
+- **Curator:** Antigravity AI Curator
+- **Files Modified:**
+  - `frontend/astro.config.mjs` (configured unified processor with `remark-math` and `rehype-katex`, added KaTeX styles)
+  - `frontend/src/styles/katex.css` (imported `katex/dist/katex.min.css` with layout overrides)
+  - `frontend/package.json` (added `remark-math`, `rehype-katex`, `katex`, and `@astrojs/markdown-remark`)
+  - `frontend/src/content/docs/comorbidities/autoimmune-thyroid-celiac-overlap.mdx` (migrated to MDX for component execution)
+  - `frontend/src/content/docs/subtypes/lada-pathophysiology.mdx` (migrated to MDX for component execution)
+  - `frontend/src/content/docs/mechanisms/glycemic-variability-endothelium.mdx` (migrated to MDX for component execution)
+- **Fix Summary:**
+  - Replaced raw text component imports with native MDX rendering so `<DisclaimerBanner />` and `<SourceCard />` render as functional interactive components.
+  - Enabled KaTeX rendering through Astro's unified pipeline to process inline and display LaTeX math across all documentation pages.
+- **Audit Checks:**
+  - Passed `scripts/validate_wiki.py` with zero schema and link errors.
+  - Passed all 19 backend routing and safety tests.
+  - Verified live deployment rendering on Cloudflare.
+
+---
+
+### [2026-11-03 01:18] FEATURE: Cloudflare Worker Edge AI Librarian Implementation (Option 2)
+- **Operation:** Cloudflare Edge API Integration
+- **Curator:** Antigravity AI Curator
+- **Files Created / Modified:**
+  - `frontend/src/worker.ts` (Edge worker handling `/api/ask` and `/api/health` with static asset fallback)
+  - `frontend/scripts/build-corpus.mjs` (Pre-compilation build step bundling catalog and articles into JSON)
+  - `frontend/src/data/corpus.json` (Pre-compiled literature knowledge corpus for zero-latency edge access)
+  - `frontend/src/components/LibrarianChat.astro` (Updated default API endpoint to relative `/api/ask`)
+  - `frontend/wrangler.jsonc` (Configured Worker entrypoint `src/worker.ts` with `env.ASSETS` binding)
+  - `frontend/package.json` (Automated corpus build before Astro static build)
+- **Feature Summary:**
+  - Implemented the full Karpathy two-step routing and safety pipeline directly on Cloudflare Workers edge.
+  - Resolved Mixed Content and cross-origin CORS barriers by serving both frontend and API on the same domain.
+  - Implemented deterministic safety interceptors (acute emergencies, prescriptive dosing refusal, GDPR Article 9 scrubber) and Gemini 2.5 Flash synthesis with grounded fallback.
+- **Audit Checks:**
+  - Validated live edge health check (`/api/health`), query response, emergency refusal, and dosing blocks on Cloudflare Workers.
