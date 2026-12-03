@@ -7,7 +7,7 @@ import time
 import uuid
 from collections import OrderedDict
 from pathlib import Path
-from typing import Any, Dict, List, Optional
+from typing import Any
 
 from fastapi import FastAPI, HTTPException, Request, Response, status
 from fastapi.middleware.cors import CORSMiddleware
@@ -16,7 +16,11 @@ from pydantic import BaseModel, Field
 from starlette.middleware.base import BaseHTTPMiddleware
 
 from backend.app.config import settings
-from backend.app.librarian import get_catalog_content, parse_catalog_slugs, query_librarian
+from backend.app.librarian import (
+    get_catalog_content,
+    parse_catalog_slugs,
+    query_librarian,
+)
 from backend.app.safety import evaluate_safety
 
 logger = logging.getLogger(__name__)
@@ -89,7 +93,7 @@ class RateLimitMiddleware(BaseHTTPMiddleware):
         super().__init__(app)
         self.max_requests = max_requests_per_minute
         self.max_tracked_ips = max_tracked_ips
-        self.request_records: OrderedDict[str, List[float]] = OrderedDict()
+        self.request_records: OrderedDict[str, list[float]] = OrderedDict()
 
     async def dispatch(self, request: Request, call_next):
         if request.url.path.startswith("/api/ask"):
@@ -130,9 +134,9 @@ class QueryCache:
     def __init__(self, ttl_seconds: int = 3600, max_entries: int = 512):
         self.ttl = ttl_seconds
         self.max_entries = max_entries
-        self.cache: OrderedDict[str, tuple[float, Dict[str, Any]]] = OrderedDict()
+        self.cache: OrderedDict[str, tuple[float, dict[str, Any]]] = OrderedDict()
 
-    def get(self, key: str) -> Optional[Dict[str, Any]]:
+    def get(self, key: str) -> dict[str, Any] | None:
         if key in self.cache:
             timestamp, data = self.cache[key]
             if time.time() - timestamp < self.ttl:
@@ -141,7 +145,7 @@ class QueryCache:
             del self.cache[key]
         return None
 
-    def set(self, key: str, data: Dict[str, Any]) -> None:
+    def set(self, key: str, data: dict[str, Any]) -> None:
         self.cache[key] = (time.time(), {**data})
         self.cache.move_to_end(key)
         while len(self.cache) > self.max_entries:
@@ -161,8 +165,8 @@ class AskRequest(BaseModel):
 
 class AskResponse(BaseModel):
     answer_markdown: str
-    internal_wiki_links: List[str] = Field(default_factory=list)
-    external_sources: List[Dict[str, Any]] = Field(default_factory=list)
+    internal_wiki_links: list[str] = Field(default_factory=list)
+    external_sources: list[dict[str, Any]] = Field(default_factory=list)
     disclaimer: str
     is_blocked: bool = False
     cached: bool = False
@@ -186,7 +190,7 @@ def health_check():
         readable = len(content) > 0
         if readable:
             articles_count = len(parse_catalog_slugs(content))
-    except Exception:
+    except (OSError, ValueError):
         readable = False
 
     return HealthResponse(

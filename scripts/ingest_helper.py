@@ -9,9 +9,8 @@ from __future__ import annotations
 
 import argparse
 import datetime
-from pathlib import Path
 import sys
-from typing import List, Optional
+from pathlib import Path
 
 import yaml
 
@@ -19,7 +18,7 @@ _SCRIPTS_DIR = Path(__file__).resolve().parent
 if str(_SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(_SCRIPTS_DIR))
 
-from fetch_sources import (  # noqa: E402
+from fetch_sources import (
     compute_sha256,
     load_manifest,
     normalize_doi,
@@ -44,7 +43,7 @@ def render_manual_extract(
     """Render a manual raw extract with standardized YAML frontmatter."""
     norm_doi = normalize_doi(doi)
     url_or_doi = f"https://doi.org/{norm_doi}" if norm_doi else doi.strip()
-    cat_list: List[str] = [c.strip() for c in categories.split(",") if c.strip()]
+    cat_list: list[str] = [c.strip() for c in categories.split(",") if c.strip()]
     primary_cat = cat_list[0] if cat_list else "mechanisms"
 
     frontmatter = {
@@ -83,11 +82,11 @@ def create_raw_extract(
     source_type: str = "Pathophysiology Review",
     categories: str = "mechanisms,subtypes",
     content: str = "(Paste raw excerpts, study methods, or extracted text here)",
-    slug: Optional[str] = None,
+    slug: str | None = None,
     topic_id: str = "",
-    year: Optional[int] = None,
-    raw_dir: Optional[Path] = None,
-    manifest_path: Optional[Path] = None,
+    year: int | None = None,
+    raw_dir: Path | None = None,
+    manifest_path: Path | None = None,
 ) -> Path:
     """Write a standardized manual raw extract and register it in manifest.json."""
     repo_root = Path(__file__).resolve().parent.parent

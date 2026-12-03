@@ -1,7 +1,7 @@
 """Configuration settings for the Diabetes AI Librarian service."""
 
 from pathlib import Path
-from typing import List
+
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -35,12 +35,12 @@ class Settings(BaseSettings):
     MAX_CACHE_ENTRIES: int = 512
     MAX_REQUEST_BODY_BYTES: int = 8192
     ENABLE_API_DOCS: bool = False
-    ALLOWED_HOSTS: List[str] = [
+    ALLOWED_HOSTS: list[str] = [
         "localhost",
         "127.0.0.1",
         "testserver",
     ]
-    CORS_ORIGINS: List[str] = [
+    CORS_ORIGINS: list[str] = [
         "http://localhost:4321",
         "http://127.0.0.1:4321",
         "http://localhost:3000",

@@ -13,7 +13,8 @@ import logging
 import re
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Set
+from typing import Any
+
 import yaml
 
 from backend.app.config import settings
@@ -36,8 +37,8 @@ class SourceCitation:
 @dataclass
 class LibrarianResponse:
     answer_markdown: str
-    internal_wiki_links: List[str] = field(default_factory=list)
-    external_sources: List[Dict[str, Any]] = field(default_factory=list)
+    internal_wiki_links: list[str] = field(default_factory=list)
+    external_sources: list[dict[str, Any]] = field(default_factory=list)
     disclaimer: str = (
         "Curated scientific literature archive — not medically reviewed. "
         "Does not constitute medical advice or treatment directives."
@@ -75,7 +76,7 @@ def get_catalog_content() -> str:
     return _cached_catalog_content
 
 
-def extract_frontmatter_and_body(content: str) -> tuple[Dict[str, Any], str]:
+def extract_frontmatter_and_body(content: str) -> tuple[dict[str, Any], str]:
     """Extract YAML frontmatter and body from markdown content."""
     pattern = re.compile(r"^---\s*\n(.*?)\n---\s*\n(.*)$", re.DOTALL)
     match = pattern.match(content)
@@ -84,18 +85,18 @@ def extract_frontmatter_and_body(content: str) -> tuple[Dict[str, Any], str]:
 
     try:
         frontmatter = yaml.safe_load(match.group(1)) or {}
-    except Exception:
+    except yaml.YAMLError:
         frontmatter = {}
     body = match.group(2)
     return frontmatter, body
 
 
-def parse_catalog_slugs(catalog_text: str) -> List[str]:
+def parse_catalog_slugs(catalog_text: str) -> list[str]:
     """Deterministic extractor for all page slugs listed in catalog.md."""
     slug_pattern = re.compile(r"(/(?:subtypes|mechanisms|comorbidities)/[a-z0-9\-]+(?:/)?)", re.IGNORECASE)
     matches = slug_pattern.findall(catalog_text)
-    seen: Set[str] = set()
-    slugs: List[str] = []
+    seen: set[str] = set()
+    slugs: list[str] = []
     for s in matches:
         normalized = (s if s.endswith("/") else f"{s}/").lower()
         if VALID_SLUG_RE.match(normalized) and normalized not in seen:
@@ -106,8 +107,8 @@ def parse_catalog_slugs(catalog_text: str) -> List[str]:
 
 def resolve_slug_to_file(
     slug: str,
-    allowed_slugs: Optional[Set[str]] = None,
-) -> Optional[Path]:
+    allowed_slugs: set[str] | None = None,
+) -> Path | None:
     """Resolve a validated wiki slug strictly within DOCS_DIR and catalog allowlist."""
     if not isinstance(slug, str):
         return None
@@ -158,7 +159,7 @@ STRICT INSTRUCTIONS:
 6. Emphasize mechanisms, biomarkers, and clinical observations documented in the text."""
 
 
-async def route_catalog_with_llm(query: str, catalog_content: str) -> List[str]:
+async def route_catalog_with_llm(query: str, catalog_content: str) -> list[str]:
     """Step 1: Prompt LLM via LiteLLM to select relevant slugs from catalog.md."""
     try:
         from litellm import acompletion
@@ -185,12 +186,12 @@ async def route_catalog_with_llm(query: str, catalog_content: str) -> List[str]:
         if isinstance(slugs, list):
             return [s for s in slugs if isinstance(s, str)][:3]
         return []
-    except Exception as exc:
+    except Exception as exc:  # noqa: BLE001
         logger.warning("LLM routing failed or not configured (%s); falling back to keyword heuristic", type(exc).__name__)
         return fallback_keyword_routing(query, catalog_content)
 
 
-def fallback_keyword_routing(query: str, catalog_content: str) -> List[str]:
+def fallback_keyword_routing(query: str, catalog_content: str) -> list[str]:
     """Dynamic deterministic fallback router indexing all rows in catalog.md."""
     query_tokens = {
         tok for tok in re.findall(r"[a-z0-9\-]{2,}", query.lower())
@@ -199,8 +200,8 @@ def fallback_keyword_routing(query: str, catalog_content: str) -> List[str]:
     if not query_tokens:
         return []
 
-    scored: List[tuple[int, str]] = []
-    seen_slugs: Set[str] = set()
+    scored: list[tuple[int, str]] = []
+    seen_slugs: set[str] = set()
 
     for line in catalog_content.splitlines():
         if not line.strip().startswith("|"):
@@ -244,9 +245,9 @@ async def query_librarian(query: str) -> LibrarianResponse:
         )
 
     # Step 2: Read validated catalog pages from disk with UTF-8 containment
-    articles_context_blocks: List[str] = []
-    collected_sources: List[Dict[str, Any]] = []
-    valid_slugs: List[str] = []
+    articles_context_blocks: list[str] = []
+    collected_sources: list[dict[str, Any]] = []
+    valid_slugs: list[str] = []
 
     for raw_slug in selected_slugs:
         file_path = resolve_slug_to_file(raw_slug, allowed_slugs=allowed_slugs)
@@ -266,7 +267,7 @@ async def query_librarian(query: str) -> LibrarianResponse:
         frontmatter, body = extract_frontmatter_and_body(file_text)
 
         sources = frontmatter.get("sources", [])
-        safe_sources: List[Dict[str, Any]] = []
+        safe_sources: list[dict[str, Any]] = []
         if isinstance(sources, list):
             for src in sources:
                 if isinstance(src, dict) and is_safe_https_url(src.get("url_or_doi")):
@@ -307,7 +308,7 @@ async def query_librarian(query: str) -> LibrarianResponse:
             timeout=settings.LLM_TIMEOUT_SECONDS,
         )
         answer = response.choices[0].message.content.strip()
-    except Exception as exc:
+    except Exception as exc:  # noqa: BLE001
         logger.warning("LLM synthesis unavailable (%s); generating structured summary from curated text", type(exc).__name__)
         first_titles = [slug.strip("/").split("/")[-1].replace("-", " ").title() for slug in valid_slugs]
         answer = (

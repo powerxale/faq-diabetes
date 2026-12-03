@@ -20,4 +20,4 @@ Render dynamic links in Astro components using `document.createElement` and `tex
 
 ## Bound Runtime Resources and Harden Supply Chain
 
-Enforce payload byte caps (`<= 4096` bytes on Edge `/api/ask`, `<= 8192` bytes on FastAPI), `2 <= query.length <= 1000`, Cloudflare `ASK_RATE_LIMITER` binding, and bounded `OrderedDict` LRU maps in FastAPI. Parse external JATS XML exclusively via `defusedxml`, pin GitHub Actions to full commit SHAs with minimal permissions, and keep `npm audit`, `pip-audit`, `bandit`, and `zizmor` passing.
+Enforce payload byte caps (`<= 4096` bytes on Edge `/api/ask`, `<= 8192` bytes on FastAPI), `2 <= query.length <= 1000`, Cloudflare `ASK_RATE_LIMITER` binding, and bounded `OrderedDict` LRU maps in FastAPI. Parse external JATS XML exclusively via `defusedxml`, pin GitHub Actions to full commit SHAs with minimal permissions, and keep `npm audit`, `pip-audit`, `bandit`, and `zizmor` passing. Ensure GitHub **Dependency Graph** is enabled in repository Settings → Code security so `actions/dependency-review-action` succeeds on pull requests.
