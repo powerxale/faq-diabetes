@@ -20,4 +20,8 @@ Run `open()`, `read_text()`, and `write_text()` in Python with explicit `encodin
 
 ## Keep the Frontend Canonical in `frontend/`
 
-Install npm packages and run Astro/Wrangler builds exclusively inside `frontend/` (`npm ci`, `npm run typecheck`, `npm run build`, `npm test`) rather than the repository root.
+Install npm packages and run Astro/Wrangler builds exclusively inside `frontend/` (`npm ci`, `npm run typecheck`, `npm run build`, `npm test`) rather than the repository root. Keep `npm run typecheck` running `astro sync && tsc --noEmit` so `.astro/types.d.ts` (`astro:content`) is generated before TypeScript checks on fresh checkouts.
+
+## Keep Python Lint & Test Suites Clean
+
+Before committing Python changes in `backend/` or `scripts/`, run `python -m ruff check backend scripts`, `python scripts/validate_wiki.py --coverage`, and `python -m pytest backend/tests scripts/tests`. Use Python 3.11+ PEP 585/604 annotations (`list[...]`, `dict[...]`, `X | None`, `Self`, `datetime.UTC`) and catch specific exceptions rather than blind `except Exception:` (mark intentional LLM fallback catches with `# noqa: BLE001`).
