@@ -19,12 +19,13 @@ import re
 import sys
 import time
 import xml.etree.ElementTree as ET
+from collections.abc import Iterable
 from pathlib import Path
-from typing import Any, Dict, Iterable, List, Optional, Tuple
+from typing import Any, Self
 
-from defusedxml import ElementTree as SafeET
 import httpx
 import yaml
+from defusedxml import ElementTree as SafeET
 
 logger = logging.getLogger("fetch_sources")
 
@@ -98,7 +99,7 @@ VALID_STUDY_TYPES: set[str] = {
 PRIORITY_ORDER: dict[str, int] = {"P0": 0, "P1": 1, "P2": 2}
 
 
-def normalize_doi(doi: Optional[str]) -> str:
+def normalize_doi(doi: str | None) -> str:
     """Normalize a DOI string into canonical lowercase 10.xxxx/... form."""
     if not doi:
         return ""
@@ -126,21 +127,21 @@ def compute_sha256(text: str) -> str:
 
 def utc_now_iso() -> str:
     """Return current UTC timestamp in ISO-8601 format."""
-    return datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    return datetime.datetime.now(datetime.UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
-def load_taxonomy(taxonomy_path: Path = TAXONOMY_PATH) -> List[Dict[str, Any]]:
+def load_taxonomy(taxonomy_path: Path = TAXONOMY_PATH) -> list[dict[str, Any]]:
     """Load topic definitions from scripts/taxonomy.yaml."""
     if not taxonomy_path.exists():
         raise FileNotFoundError(f"Taxonomy file not found: {taxonomy_path}")
     data = yaml.safe_load(taxonomy_path.read_text(encoding="utf-8")) or {}
     topics = data.get("topics", [])
     if not isinstance(topics, list):
-        raise ValueError("taxonomy.yaml 'topics' field must be a list")
+        raise TypeError("taxonomy.yaml 'topics' field must be a list")
     return topics
 
 
-def load_manifest(manifest_path: Path = MANIFEST_PATH) -> Dict[str, Any]:
+def load_manifest(manifest_path: Path = MANIFEST_PATH) -> dict[str, Any]:
     """Load raw/manifest.json or return an initialized empty ledger."""
     if not manifest_path.exists():
         return {"version": 1, "updated_at": utc_now_iso(), "entries": {}}
@@ -150,7 +151,7 @@ def load_manifest(manifest_path: Path = MANIFEST_PATH) -> Dict[str, Any]:
     return data
 
 
-def save_manifest(manifest_path: Path, data: Dict[str, Any]) -> None:
+def save_manifest(manifest_path: Path, data: dict[str, Any]) -> None:
     """Persist raw/manifest.json with UTF-8 encoding."""
     manifest_path.parent.mkdir(parents=True, exist_ok=True)
     data["version"] = data.get("version", 1)
@@ -162,11 +163,11 @@ def save_manifest(manifest_path: Path, data: Dict[str, Any]) -> None:
 
 
 def upsert_manifest_entry(
-    manifest: Dict[str, Any],
+    manifest: dict[str, Any],
     key: str,
-    entry_data: Dict[str, Any],
+    entry_data: dict[str, Any],
     topic_id: str = "",
-) -> Dict[str, Any]:
+) -> dict[str, Any]:
     """Insert or merge a manifest entry, preserving existing ingest_status."""
     entries = manifest.setdefault("entries", {})
     existing = entries.get(key)
@@ -221,14 +222,14 @@ class RateLimitedClient:
     def close(self) -> None:
         self._client.close()
 
-    def __enter__(self) -> "RateLimitedClient":
+    def __enter__(self) -> Self:
         return self
 
-    def __exit__(self, *_: Any) -> None:
+    def __exit__(self, *_: object) -> None:
         self.close()
 
-    def get(self, url: str, params: Optional[Dict[str, Any]] = None) -> httpx.Response:
-        last_exc: Optional[Exception] = None
+    def get(self, url: str, params: dict[str, Any] | None = None) -> httpx.Response:
+        last_exc: Exception | None = None
         for attempt in range(self.max_retries):
             elapsed = time.monotonic() - self._last_request_ts
             if elapsed < self.min_interval:
@@ -266,8 +267,8 @@ class EuropePMCClient:
         page_size: int = 25,
         sort: str = "CITED desc",
         open_access_only: bool = True,
-        min_year: Optional[int] = None,
-    ) -> List[Dict[str, Any]]:
+        min_year: int | None = None,
+    ) -> list[dict[str, Any]]:
         effective_query = f"({query})"
         if min_year is not None:
             current_year = datetime.datetime.now().year + 1
@@ -287,7 +288,7 @@ class EuropePMCClient:
         payload = resp.json()
         return payload.get("resultList", {}).get("result", []) or []
 
-    def fetch_by_doi(self, doi: str) -> Optional[Dict[str, Any]]:
+    def fetch_by_doi(self, doi: str) -> dict[str, Any] | None:
         norm = normalize_doi(doi)
         if not norm:
             return None
@@ -297,7 +298,7 @@ class EuropePMCClient:
                 return rec
         return results[0] if results else None
 
-    def fetch_fulltext_xml(self, pmcid: str) -> Optional[str]:
+    def fetch_fulltext_xml(self, pmcid: str) -> str | None:
         clean_pmcid = pmcid.strip().upper()
         if not clean_pmcid:
             return None
@@ -318,14 +319,14 @@ class OpenAlexClient:
     def __init__(self, http: RateLimitedClient) -> None:
         self.http = http
 
-    def enrich_dois(self, dois: Iterable[str]) -> Dict[str, Dict[str, Any]]:
+    def enrich_dois(self, dois: Iterable[str]) -> dict[str, dict[str, Any]]:
         unique_dois = sorted({normalize_doi(d) for d in dois if normalize_doi(d)})
-        enriched: Dict[str, Dict[str, Any]] = {}
+        enriched: dict[str, dict[str, Any]] = {}
         chunk_size = 25
         for i in range(0, len(unique_dois), chunk_size):
             chunk = unique_dois[i : i + chunk_size]
             filter_val = "|".join(f"https://doi.org/{d}" for d in chunk)
-            params: Dict[str, Any] = {
+            params: dict[str, Any] = {
                 "filter": f"doi:{filter_val}",
                 "per-page": len(chunk),
                 "select": "doi,cited_by_count,is_retracted,fwci,open_access,primary_location",
@@ -341,7 +342,7 @@ class OpenAlexClient:
                     norm = normalize_doi(work.get("doi"))
                     if norm:
                         enriched[norm] = work
-            except Exception as exc:
+            except (httpx.HTTPError, ValueError, KeyError, RuntimeError) as exc:
                 logger.warning("OpenAlex enrichment failed (%s); continuing", exc)
         return enriched
 
@@ -354,11 +355,11 @@ class CrossrefClient:
     def __init__(self, http: RateLimitedClient) -> None:
         self.http = http
 
-    def verify_doi(self, doi: str) -> Optional[Dict[str, Any]]:
+    def verify_doi(self, doi: str) -> dict[str, Any] | None:
         norm = normalize_doi(doi)
         if not norm:
             return None
-        params: Dict[str, Any] = {}
+        params: dict[str, Any] = {}
         if self.http.contact_email:
             params["mailto"] = self.http.contact_email
         try:
@@ -366,24 +367,22 @@ class CrossrefClient:
             if resp.status_code != 200:
                 return None
             return resp.json().get("message")
-        except Exception as exc:
+        except (httpx.HTTPError, ValueError, KeyError, RuntimeError) as exc:
             logger.warning("Crossref check failed for %s (%s)", norm, exc)
             return None
 
     @staticmethod
-    def is_retracted(message: Optional[Dict[str, Any]]) -> bool:
+    def is_retracted(message: dict[str, Any] | None) -> bool:
         if not message:
             return False
         for upd in message.get("update-to", []) or []:
             if "retract" in str(upd.get("type", "")).lower():
                 return True
         relation = message.get("relation", {}) or {}
-        if "is-retracted-by" in relation:
-            return True
-        return False
+        return "is-retracted-by" in relation
 
 
-def _extract_pub_types(epmc_record: Dict[str, Any]) -> List[str]:
+def _extract_pub_types(epmc_record: dict[str, Any]) -> list[str]:
     pub_list = epmc_record.get("pubTypeList", {}) or {}
     raw = pub_list.get("pubType", []) or []
     if isinstance(raw, str):
@@ -391,7 +390,7 @@ def _extract_pub_types(epmc_record: Dict[str, Any]) -> List[str]:
     return [str(pt).strip().lower() for pt in raw if pt]
 
 
-def _extract_mesh_descriptors(epmc_record: Dict[str, Any]) -> set[str]:
+def _extract_mesh_descriptors(epmc_record: dict[str, Any]) -> set[str]:
     mesh_list = epmc_record.get("meshHeadingList", {}) or {}
     headings = mesh_list.get("meshHeading", []) or []
     descriptors: set[str] = set()
@@ -401,13 +400,13 @@ def _extract_mesh_descriptors(epmc_record: Dict[str, Any]) -> set[str]:
     return descriptors
 
 
-def _extract_journal_title(epmc_record: Dict[str, Any]) -> str:
+def _extract_journal_title(epmc_record: dict[str, Any]) -> str:
     journal_info = epmc_record.get("journalInfo", {}) or {}
     journal = journal_info.get("journal", {}) or {}
     return str(journal.get("title") or journal.get("medlineAbbreviation") or epmc_record.get("journalTitle") or "").strip()
 
 
-def classify_study_type(epmc_record: Dict[str, Any]) -> str:
+def classify_study_type(epmc_record: dict[str, Any]) -> str:
     """Map Europe PMC pubTypes and title signals onto the 6 canonical schema enums."""
     pub_types = set(_extract_pub_types(epmc_record))
     title = str(epmc_record.get("title") or "").lower()
@@ -444,14 +443,14 @@ def classify_study_type(epmc_record: Dict[str, Any]) -> str:
 
 
 def evaluate_candidate(
-    epmc_record: Dict[str, Any],
-    openalex_data: Optional[Dict[str, Any]],
-    crossref_data: Optional[Dict[str, Any]],
-    topic: Dict[str, Any],
+    epmc_record: dict[str, Any],
+    openalex_data: dict[str, Any] | None,
+    crossref_data: dict[str, Any] | None,
+    topic: dict[str, Any],
     *,
     open_access_only: bool = True,
     allow_preprints: bool = False,
-) -> Tuple[bool, float, str, str]:
+) -> tuple[bool, float, str, str]:
     """Apply deterministic quality, retraction, and OA gates.
 
     Returns (accepted, quality_score, study_type, reason).
@@ -472,7 +471,7 @@ def evaluate_candidate(
 
     excluded_hits = pub_type_set & EXCLUDED_PUB_TYPES
     if excluded_hits:
-        return False, 0.0, "", f"excluded_pub_type:{sorted(excluded_hits)[0]}"
+        return False, 0.0, "", f"excluded_pub_type:{min(excluded_hits)}"
 
     src = str(epmc_record.get("source") or "").upper()
     if (src == "PPR" or "preprint" in pub_type_set) and not allow_preprints:
@@ -537,11 +536,11 @@ def evaluate_candidate(
     return True, total_score, study_type, "accepted"
 
 
-def _clean_xml_text(elem: Optional[ET.Element]) -> str:
+def _clean_xml_text(elem: ET.Element | None) -> str:
     """Recursively extract readable text from a JATS XML element."""
     if elem is None:
         return ""
-    parts: List[str] = []
+    parts: list[str] = []
 
     def _walk(node: ET.Element) -> None:
         tag = node.tag.split("}")[-1].lower()
@@ -585,7 +584,7 @@ def _truncate_text(text: str, limit: int) -> str:
 MAX_XML_BYTES = 15 * 1024 * 1024
 
 
-def parse_jats_xml(xml_text: str, max_chars: int = 28000) -> Dict[str, str]:
+def parse_jats_xml(xml_text: str, max_chars: int = 28000) -> dict[str, str]:
     """Parse PMC JATS XML into structured Markdown sections using defusedxml."""
     if len(xml_text.encode("utf-8")) > MAX_XML_BYTES:
         raise ValueError("XML payload exceeds 15 MB safety limit")
@@ -595,10 +594,10 @@ def parse_jats_xml(xml_text: str, max_chars: int = 28000) -> Dict[str, str]:
     abstract_parts = [_clean_xml_text(ab) for ab in abstract_elems]
     abstract = "\n\n".join(p for p in abstract_parts if p)
 
-    methods_chunks: List[str] = []
-    results_chunks: List[str] = []
-    discussion_chunks: List[str] = []
-    other_chunks: List[str] = []
+    methods_chunks: list[str] = []
+    results_chunks: list[str] = []
+    discussion_chunks: list[str] = []
+    other_chunks: list[str] = []
 
     body = root.find(".//body")
     if body is not None:
@@ -609,7 +608,7 @@ def parse_jats_xml(xml_text: str, max_chars: int = 28000) -> Dict[str, str]:
             title_lower = sec_title.lower()
 
             # Remove top title from body extraction so we don't duplicate heading
-            sec_paragraphs: List[str] = []
+            sec_paragraphs: list[str] = []
             for child in sec:
                 if child is title_el:
                     continue
@@ -638,7 +637,7 @@ def parse_jats_xml(xml_text: str, max_chars: int = 28000) -> Dict[str, str]:
             if fallback:
                 other_chunks.append(fallback)
 
-    table_lines: List[str] = []
+    table_lines: list[str] = []
     for tw in root.findall(".//table-wrap"):
         label = _clean_xml_text(tw.find("./label"))
         caption = _clean_xml_text(tw.find("./caption"))
@@ -678,7 +677,7 @@ def _clean_html_tags(text: str) -> str:
     return re.sub(r"\s+", " ", cleaned).strip()
 
 
-def _format_authors(epmc_record: Dict[str, Any]) -> str:
+def _format_authors(epmc_record: dict[str, Any]) -> str:
     author_str = str(epmc_record.get("authorString") or "").strip()
     if not author_str:
         return "Unspecified Authors et al."
@@ -688,7 +687,7 @@ def _format_authors(epmc_record: Dict[str, Any]) -> str:
     return ", ".join(parts)
 
 
-def _extract_license(epmc_record: Dict[str, Any]) -> str:
+def _extract_license(epmc_record: dict[str, Any]) -> str:
     # Europe PMC sometimes includes license info or open access status
     if epmc_record.get("license"):
         return str(epmc_record["license"])
@@ -698,12 +697,12 @@ def _extract_license(epmc_record: Dict[str, Any]) -> str:
 
 
 def render_raw_markdown(
-    epmc_record: Dict[str, Any],
-    openalex_data: Optional[Dict[str, Any]],
+    epmc_record: dict[str, Any],
+    openalex_data: dict[str, Any] | None,
     study_type: str,
     quality_score: float,
-    sections: Dict[str, str],
-    topic: Dict[str, Any],
+    sections: dict[str, str],
+    topic: dict[str, Any],
     access_level: str,
 ) -> str:
     """Render standardized raw/<slug>.md with YAML frontmatter and extracted text."""
@@ -774,13 +773,13 @@ def render_raw_markdown(
 
 
 def _compute_topic_counts(
-    topics: List[Dict[str, Any]],
-    manifest: Dict[str, Any],
+    topics: list[dict[str, Any]],
+    manifest: dict[str, Any],
     catalog_text: str,
-) -> Dict[str, Dict[str, Any]]:
+) -> dict[str, dict[str, Any]]:
     """Compute raw source and published wiki counts per topic."""
     entries = manifest.get("entries", {})
-    counts: Dict[str, Dict[str, Any]] = {}
+    counts: dict[str, dict[str, Any]] = {}
     for topic in topics:
         tid = topic["id"]
         raw_entries = [e for e in entries.values() if tid in (e.get("topic_ids") or [])]
@@ -798,25 +797,25 @@ def _compute_topic_counts(
 
 
 def harvest_topic(
-    topic: Dict[str, Any],
+    topic: dict[str, Any],
     epmc: EuropePMCClient,
     openalex: OpenAlexClient,
     crossref: CrossrefClient,
-    manifest: Dict[str, Any],
+    manifest: dict[str, Any],
     raw_dir: Path,
     *,
     limit: int = 3,
     open_access_only: bool = True,
     allow_preprints: bool = False,
     dry_run: bool = False,
-) -> Dict[str, int]:
+) -> dict[str, int]:
     """Search, rank, verify, and save raw sources for one taxonomy topic."""
     tid = topic["id"]
     queries = topic.get("queries", {})
     recent_q = queries.get("recent_synthesis", "")
     landmark_q = queries.get("landmark_or_mechanism", "")
 
-    candidates_by_doi: Dict[str, Dict[str, Any]] = {}
+    candidates_by_doi: dict[str, dict[str, Any]] = {}
     recent_year_cutoff = datetime.datetime.now().year - 6
 
     if recent_q:
@@ -833,8 +832,8 @@ def harvest_topic(
 
     oa_map = openalex.enrich_dois(candidates_by_doi.keys())
 
-    ranked: List[Tuple[float, str, str, Dict[str, Any], Optional[Dict[str, Any]]]] = []
-    rejected_reasons: Dict[str, int] = {}
+    ranked: list[tuple[float, str, str, dict[str, Any], dict[str, Any] | None]] = []
+    rejected_reasons: dict[str, int] = {}
 
     for doi, rec in candidates_by_doi.items():
         oa = oa_map.get(doi)
@@ -946,7 +945,7 @@ def harvest_topic(
     return stats
 
 
-def print_topics_table(topics: List[Dict[str, Any]], manifest: Dict[str, Any], catalog_path: Path) -> None:
+def print_topics_table(topics: list[dict[str, Any]], manifest: dict[str, Any], catalog_path: Path) -> None:
     catalog_text = catalog_path.read_text(encoding="utf-8") if catalog_path.exists() else ""
     counts = _compute_topic_counts(topics, manifest, catalog_text)
     print(f"{'Topic ID':45} {'Cat':14} {'Pri':3} {'Raw/Min':8} {'Wiki'}")
@@ -1072,7 +1071,7 @@ def main() -> int:
             print(f"[SUCCESS] Saved {norm} to raw/{out_path.name}")
         return 0
 
-    selected_topics: List[Dict[str, Any]] = []
+    selected_topics: list[dict[str, Any]] = []
     if args.topic:
         for tid in args.topic:
             if tid not in topics_by_id:

@@ -8,7 +8,7 @@
     "build": "node scripts/build-corpus.mjs && astro build",
     "preview": "wrangler dev",
     "astro": "astro",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "astro sync && tsc --noEmit",
     "test": "node --test src/worker.test.ts",
     "deploy": "wrangler deploy"
   },

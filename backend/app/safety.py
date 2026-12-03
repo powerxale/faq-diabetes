@@ -8,7 +8,6 @@ metrics or contact PII (GDPR Article 9 compliance).
 import re
 import unicodedata
 from dataclasses import dataclass
-from typing import Optional
 
 
 @dataclass
@@ -16,8 +15,8 @@ class SafetyResult:
     """Result of pre-LLM safety evaluation."""
 
     is_blocked: bool
-    block_reason: Optional[str] = None
-    response_message: Optional[str] = None
+    block_reason: str | None = None
+    response_message: str | None = None
     sanitized_query: str = ""
 
 

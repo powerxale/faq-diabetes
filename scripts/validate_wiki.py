@@ -15,7 +15,8 @@ import json
 import re
 import sys
 from pathlib import Path
-from typing import Any, Dict, List, Set, Tuple
+from typing import Any
+
 import yaml
 
 # Required Frontmatter Fields
@@ -62,7 +63,7 @@ VALID_STUDY_TYPES = {
 TARGET_CATEGORIES = ["mechanisms", "subtypes", "comorbidities"]
 
 
-def extract_frontmatter(content: str) -> tuple[Dict[str, Any], str]:
+def extract_frontmatter(content: str) -> tuple[dict[str, Any], str]:
     """Parse YAML frontmatter and markdown body."""
     pattern = re.compile(r"^---\s*\n(.*?)\n---\s*\n(.*)$", re.DOTALL)
     match = pattern.match(content)
@@ -71,7 +72,7 @@ def extract_frontmatter(content: str) -> tuple[Dict[str, Any], str]:
     try:
         data = yaml.safe_load(match.group(1)) or {}
         return data, match.group(2)
-    except Exception as exc:
+    except yaml.YAMLError as exc:
         print(f"  [ERROR] YAML parsing error: {exc}")
         return {}, content
 
@@ -88,35 +89,35 @@ def _normalize_slug(raw_slug: str) -> str:
 def validate_wiki_corpus(
     docs_dir: Path,
     catalog_path: Path,
-) -> Tuple[List[str], List[str], Dict[str, Any]]:
+) -> tuple[list[str], list[str], dict[str, Any]]:
     """Validate frontmatter, catalog sync, internal links, and bidirectional graph."""
-    errors: List[str] = []
-    warnings: List[str] = []
+    errors: list[str] = []
+    warnings: list[str] = []
 
     catalog_text = catalog_path.read_text(encoding="utf-8")
     slug_pattern = re.compile(r"/(?:subtypes|mechanisms|comorbidities)/[a-z0-9\-]+(?:/)?")
-    catalog_slugs: Set[str] = {
+    catalog_slugs: set[str] = {
         s if s.endswith("/") else f"{s}/"
         for s in slug_pattern.findall(catalog_text)
     }
 
-    article_files: List[Path] = []
+    article_files: list[Path] = []
     for cat in TARGET_CATEGORIES:
         cat_dir = docs_dir / cat
         if cat_dir.exists():
             article_files.extend(sorted(cat_dir.glob("*.md")))
             article_files.extend(sorted(cat_dir.glob("*.mdx")))
 
-    disk_slugs: Set[str] = set()
-    all_known_paths: Set[str] = set()
+    disk_slugs: set[str] = set()
+    all_known_paths: set[str] = set()
     for f in docs_dir.rglob("*.*"):
         if f.suffix in [".md", ".mdx"]:
             rel = f.relative_to(docs_dir).as_posix()
             slug_form = "/" + rel.rsplit(".", 1)[0] + "/"
             all_known_paths.add(slug_form)
 
-    outgoing_links: Dict[str, Set[str]] = {}
-    incoming_links: Dict[str, Set[str]] = {}
+    outgoing_links: dict[str, set[str]] = {}
+    incoming_links: dict[str, set[str]] = {}
     link_pattern = re.compile(r"\[([^\]]+)\]\((/(?:subtypes|mechanisms|comorbidities)/[^\)]+)\)")
 
     for file_path in article_files:
@@ -223,21 +224,21 @@ def compute_coverage_report(
     taxonomy_path: Path,
     manifest_path: Path,
     catalog_path: Path,
-) -> Dict[str, Any]:
+) -> dict[str, Any]:
     """Cross-reference taxonomy.yaml against raw/manifest.json and catalog.md."""
     taxonomy_data = yaml.safe_load(taxonomy_path.read_text(encoding="utf-8")) or {}
     topics = taxonomy_data.get("topics", [])
 
-    manifest_entries: Dict[str, Any] = {}
+    manifest_entries: dict[str, Any] = {}
     if manifest_path.exists():
         manifest_data = json.loads(manifest_path.read_text(encoding="utf-8"))
         manifest_entries = manifest_data.get("entries", {}) or {}
 
     catalog_text = catalog_path.read_text(encoding="utf-8") if catalog_path.exists() else ""
 
-    by_category: Dict[str, Dict[str, int]] = {}
-    by_priority: Dict[str, Dict[str, int]] = {}
-    topic_rows: List[Dict[str, Any]] = []
+    by_category: dict[str, dict[str, int]] = {}
+    by_priority: dict[str, dict[str, int]] = {}
+    topic_rows: list[dict[str, Any]] = []
 
     for topic in topics:
         tid = topic["id"]
@@ -286,7 +287,7 @@ def compute_coverage_report(
     }
 
 
-def print_coverage_report(report: Dict[str, Any]) -> None:
+def print_coverage_report(report: dict[str, Any]) -> None:
     """Print human-readable coverage summary and next recommended commands."""
     print("\n==================================================")
     print(" Diabetes Literature Coverage Matrix Audit")
