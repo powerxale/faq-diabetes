@@ -68,3 +68,32 @@ This document records chronological curation events, including `INGEST`, `LINT`,
   - Implemented deterministic safety interceptors (acute emergencies, prescriptive dosing refusal, GDPR Article 9 scrubber) and Gemini 2.5 Flash synthesis with grounded fallback.
 - **Audit Checks:**
   - Validated live edge health check (`/api/health`), query response, emergency refusal, and dosing blocks on Cloudflare Workers.
+
+
+---
+
+### [2026-12-05 11:15] INGEST: 41 Pending Open Access Sources Across All 15 P0 Taxonomy Topics
+- **Operation:** Batch `OPERATION 1: INGEST` of all 41 harvested papers in `raw/` (`manifest.json`)
+- **Curator:** Antigravity AI Curator
+- **Files Created (12):**
+  - `frontend/src/content/docs/subtypes/type-1-autoimmune-staging.mdx`
+  - `frontend/src/content/docs/subtypes/type-2-phenotypes-heterogeneity.mdx`
+  - `frontend/src/content/docs/subtypes/gestational-diabetes-pathophysiology.mdx`
+  - `frontend/src/content/docs/subtypes/prediabetes-igt-ifg-progression.mdx`
+  - `frontend/src/content/docs/mechanisms/insulin-signaling-and-resistance.mdx`
+  - `frontend/src/content/docs/mechanisms/beta-cell-dysfunction-dedifferentiation.mdx`
+  - `frontend/src/content/docs/mechanisms/hba1c-cgm-biomarkers.mdx`
+  - `frontend/src/content/docs/comorbidities/diabetic-retinopathy.mdx`
+  - `frontend/src/content/docs/comorbidities/diabetic-kidney-disease.mdx`
+  - `frontend/src/content/docs/comorbidities/diabetic-peripheral-neuropathy.mdx`
+  - `frontend/src/content/docs/comorbidities/cardiovascular-atherosclerosis.mdx`
+  - `frontend/src/content/docs/comorbidities/acute-crises-dka-hhs.mdx`
+- **Files Modified (5):**
+  - `frontend/src/content/docs/subtypes/lada-pathophysiology.mdx` (enriched with Buzzetti 2020 DOI alignment `10.2337/dbi20-0017`, Action LADA 3 `10.2337/dc08-1419`, and Lin et al. 2022 `10.1111/jdi.13814`)
+  - `frontend/src/content/docs/mechanisms/glycemic-variability-endothelium.mdx` (enriched with Kohnert 2009, Mendez 2013, and Standl 2011)
+  - `frontend/src/content/docs/comorbidities/autoimmune-thyroid-celiac-overlap.mdx` (enriched with ADA 2009/2013 classification & polyautoimmunity reports)
+  - `frontend/src/content/docs/catalog.md` (expanded to all 15 curated articles)
+  - `raw/manifest.json` (all 41 DOIs marked `ingest_status: "ingested"`)
+- **Curator Notes:**
+  - Achieved 100% (15/15) P0 taxonomy coverage and cleared all 41 pending `raw/` ingest items.
+  - Preserved contrasting evidence across all 15 topics (e.g., IADPSG vs. two-step GDM criteria, DCCT vs. ACCORD neuropathy/CVD divergence, early retinopathy worsening vs. long-term protection, and GV clamp vs. prospective intervention trial gaps).

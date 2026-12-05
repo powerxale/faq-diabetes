@@ -25,3 +25,11 @@ Install npm packages and run Astro/Wrangler builds exclusively inside `frontend/
 ## Keep Python Lint & Test Suites Clean
 
 Before committing Python changes in `backend/` or `scripts/`, run `python -m ruff check backend scripts`, `python scripts/validate_wiki.py --coverage`, and `python -m pytest backend/tests scripts/tests`. Use Python 3.11+ PEP 585/604 annotations (`list[...]`, `dict[...]`, `X | None`, `Self`, `datetime.UTC`) and catch specific exceptions rather than blind `except Exception:` (mark intentional LLM fallback catches with `# noqa: BLE001`).
+
+## Karpathy Two-Stage Harvest vs. Ingest Workflow
+
+Running `scripts/fetch_sources.py` (including scheduled GitHub Actions harvests) only stages Open Access papers into `raw/` and `raw/manifest.json` with `ingest_status: "pending"`; it does **not** publish pages to the website. To surface harvested papers online, execute `OPERATION 1: INGEST` (create/update `.mdx` articles in `frontend/src/content/docs/`, update `catalog.md` and `log.md`, and run `python scripts/fetch_sources.py --mark-ingested <doi> --wiki-slug <slug>`), then rebuild and deploy from `frontend/` (`npm run build`—which runs `scripts/build-corpus.mjs` to refresh `frontend/src/data/corpus.json` before `astro build`—followed by `npm run deploy`).
+
+## Cloudflare Wrangler Account Binding
+
+`frontend/wrangler.jsonc` deploys `diabetes-llm-wiki-frontend` to the `Xalengineering@proton.me` Cloudflare account (`1bf678f9ef96737d23ef81837cebf302`). If a shell or `.env` has a mismatched `CLOUDFLARE_ACCOUNT_ID`, override `$env:CLOUDFLARE_ACCOUNT_ID = "1bf678f9ef96737d23ef81837cebf302"` before running `wrangler` commands (`npx wrangler deployments list`, `npm run deploy`).

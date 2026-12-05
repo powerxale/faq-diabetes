@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-02T23:14:10Z",
+  "updated_at": "2026-12-05T10:16:27Z",
   "entries": {
     "10.2337/dc21-1752": {
       "doi": "10.2337/dc21-1752",
@@ -19,8 +19,11 @@
       "topic_ids": [
         "type-1-autoimmune-staging"
       ],
-      "ingest_status": "pending",
-      "ingested_into_slugs": []
+      "ingest_status": "ingested",
+      "ingested_into_slugs": [
+        "/subtypes/type-1-autoimmune-staging/"
+      ],
+      "ingested_at": "2026-12-05T10:15:49Z"
     },
     "10.1007/s00125-021-05568-3": {
       "doi": "10.1007/s00125-021-05568-3",
@@ -39,8 +42,11 @@
       "topic_ids": [
         "type-1-autoimmune-staging"
       ],
-      "ingest_status": "pending",
-      "ingested_into_slugs": []
+      "ingest_status": "ingested",
+      "ingested_into_slugs": [
+        "/subtypes/type-1-autoimmune-staging/"
+      ],
+      "ingested_at": "2026-12-05T10:15:51Z"
     },
     "10.1007/s00125-019-4859-4": {
       "doi": "10.1007/s00125-019-4859-4",
@@ -59,8 +65,11 @@
       "topic_ids": [
         "diabetic-kidney-disease-nephropathy"
       ],
-      "ingest_status": "pending",
-      "ingested_into_slugs": []
+      "ingest_status": "ingested",
+      "ingested_into_slugs": [
+        "/comorbidities/diabetic-kidney-disease/"
+      ],
+      "ingested_at": "2026-12-05T10:15:51Z"
     },
     "10.2337/dc14-1296": {
       "doi": "10.2337/dc14-1296",
@@ -79,8 +88,11 @@
       "topic_ids": [
         "diabetic-kidney-disease-nephropathy"
       ],
-      "ingest_status": "pending",
-      "ingested_into_slugs": []
+      "ingest_status": "ingested",
+      "ingested_into_slugs": [
+        "/comorbidities/diabetic-kidney-disease/"
+      ],
+      "ingested_at": "2026-12-05T10:15:52Z"
     },
     "10.1007/s00125-021-05490-8": {
       "doi": "10.1007/s00125-021-05490-8",
@@ -99,8 +111,11 @@
       "topic_ids": [
         "type-2-phenotypes-heterogeneity"
       ],
-      "ingest_status": "pending",
-      "ingested_into_slugs": []
+      "ingest_status": "ingested",
+      "ingested_into_slugs": [
+        "/subtypes/type-2-phenotypes-heterogeneity/"
+      ],
+      "ingested_at": "2026-12-05T10:15:53Z"
     },
     "10.2337/db20-1281": {
       "doi": "10.2337/db20-1281",
@@ -119,8 +134,11 @@
       "topic_ids": [
         "type-2-phenotypes-heterogeneity"
       ],
-      "ingest_status": "pending",
-      "ingested_into_slugs": []
+      "ingest_status": "ingested",
+      "ingested_into_slugs": [
+        "/subtypes/type-2-phenotypes-heterogeneity/"
+      ],
+      "ingested_at": "2026-12-05T10:15:54Z"
     },
     "10.2337/dci23-0056": {
       "doi": "10.2337/dci23-0056",
@@ -139,8 +157,11 @@
       "topic_ids": [
         "type-2-phenotypes-heterogeneity"
       ],
-      "ingest_status": "pending",
-      "ingested_into_slugs": []
+      "ingest_status": "ingested",
+      "ingested_into_slugs": [
+        "/subtypes/type-2-phenotypes-heterogeneity/"
+      ],
+      "ingested_at": "2026-12-05T10:15:55Z"
     },
     "10.2337/dbi20-0017": {
       "doi": "10.2337/dbi20-0017",
@@ -159,8 +180,11 @@
       "topic_ids": [
         "lada-pathophysiology"
       ],
-      "ingest_status": "pending",
-      "ingested_into_slugs": []
+      "ingest_status": "ingested",
+      "ingested_into_slugs": [
+        "/subtypes/lada-pathophysiology/"
+      ],
+      "ingested_at": "2026-12-05T10:15:56Z"
     },
     "10.1111/jdi.13814": {
       "doi": "10.1111/jdi.13814",
@@ -179,8 +203,11 @@
       "topic_ids": [
         "lada-pathophysiology"
       ],
-      "ingest_status": "pending",
-      "ingested_into_slugs": []
+      "ingest_status": "ingested",
+      "ingested_into_slugs": [
+        "/subtypes/lada-pathophysiology/"
+      ],
+      "ingested_at": "2026-12-05T10:15:56Z"
     },
     "10.2337/dc08-1419": {
       "doi": "10.2337/dc08-1419",
@@ -199,8 +226,11 @@
       "topic_ids": [
         "lada-pathophysiology"
       ],
-      "ingest_status": "pending",
-      "ingested_into_slugs": []
+      "ingest_status": "ingested",
+      "ingested_into_slugs": [
+        "/subtypes/lada-pathophysiology/"
+      ],
+      "ingested_at": "2026-12-05T10:15:57Z"
     },
     "10.1210/endrev/bnac003": {
       "doi": "10.1210/endrev/bnac003",
@@ -219,8 +249,11 @@
       "topic_ids": [
         "gestational-diabetes-pathophysiology"
       ],
-      "ingest_status": "pending",
-      "ingested_into_slugs": []
+      "ingest_status": "ingested",
+      "ingested_into_slugs": [
+        "/subtypes/gestational-diabetes-pathophysiology/"
+      ],
+      "ingested_at": "2026-12-05T10:15:58Z"
     },
     "10.2337/dc11-1641": {
       "doi": "10.2337/dc11-1641",
@@ -239,8 +272,11 @@
       "topic_ids": [
         "gestational-diabetes-pathophysiology"
       ],
-      "ingest_status": "pending",
-      "ingested_into_slugs": []
+      "ingest_status": "ingested",
+      "ingested_into_slugs": [
+        "/subtypes/gestational-diabetes-pathophysiology/"
+      ],
+      "ingested_at": "2026-12-05T10:15:59Z"
     },
     "10.1007/s00125-017-4206-6": {
       "doi": "10.1007/s00125-017-4206-6",
@@ -259,8 +295,11 @@
       "topic_ids": [
         "gestational-diabetes-pathophysiology"
       ],
-      "ingest_status": "pending",
-      "ingested_into_slugs": []
+      "ingest_status": "ingested",
+      "ingested_into_slugs": [
+        "/subtypes/gestational-diabetes-pathophysiology/"
+      ],
+      "ingested_at": "2026-12-05T10:16:00Z"
     },
     "10.1007/s00125-021-05592-3": {
       "doi": "10.1007/s00125-021-05592-3",
@@ -279,8 +318,11 @@
       "topic_ids": [
         "prediabetes-igt-ifg-progression"
       ],
-      "ingest_status": "pending",
-      "ingested_into_slugs": []
+      "ingest_status": "ingested",
+      "ingested_into_slugs": [
+        "/subtypes/prediabetes-igt-ifg-progression/"
+      ],
+      "ingested_at": "2026-12-05T10:16:01Z"
     },
     "10.1161/circulationaha.120.052186": {
       "doi": "10.1161/circulationaha.120.052186",
@@ -299,8 +341,11 @@
       "topic_ids": [
         "prediabetes-igt-ifg-progression"
       ],
-      "ingest_status": "pending",
-      "ingested_into_slugs": []
+      "ingest_status": "ingested",
+      "ingested_into_slugs": [
+        "/subtypes/prediabetes-igt-ifg-progression/"
+      ],
+      "ingested_at": "2026-12-05T10:16:01Z"
     },
     "10.1210/clinem/dgac006": {
       "doi": "10.1210/clinem/dgac006",
@@ -319,8 +364,11 @@
       "topic_ids": [
         "prediabetes-igt-ifg-progression"
       ],
-      "ingest_status": "pending",
-      "ingested_into_slugs": []
+      "ingest_status": "ingested",
+      "ingested_into_slugs": [
+        "/subtypes/prediabetes-igt-ifg-progression/"
+      ],
+      "ingested_at": "2026-12-05T10:16:02Z"
     },
     "10.4093/dmj.2021.0280": {
       "doi": "10.4093/dmj.2021.0280",
@@ -339,8 +387,11 @@
       "topic_ids": [
         "insulin-signaling-and-resistance"
       ],
-      "ingest_status": "pending",
-      "ingested_into_slugs": []
+      "ingest_status": "ingested",
+      "ingested_into_slugs": [
+        "/mechanisms/insulin-signaling-and-resistance/"
+      ],
+      "ingested_at": "2026-12-05T10:16:03Z"
     },
     "10.2337/db09-1187": {
       "doi": "10.2337/db09-1187",
@@ -359,8 +410,11 @@
       "topic_ids": [
         "insulin-signaling-and-resistance"
       ],
-      "ingest_status": "pending",
-      "ingested_into_slugs": []
+      "ingest_status": "ingested",
+      "ingested_into_slugs": [
+        "/mechanisms/insulin-signaling-and-resistance/"
+      ],
+      "ingested_at": "2026-12-05T10:16:04Z"
     },
     "10.1038/s41392-022-01073-0": {
       "doi": "10.1038/s41392-022-01073-0",
@@ -379,8 +433,11 @@
       "topic_ids": [
         "insulin-signaling-and-resistance"
       ],
-      "ingest_status": "pending",
-      "ingested_into_slugs": []
+      "ingest_status": "ingested",
+      "ingested_into_slugs": [
+        "/mechanisms/insulin-signaling-and-resistance/"
+      ],
+      "ingested_at": "2026-12-05T10:16:05Z"
     },
     "10.1007/s00125-022-05787-2": {
       "doi": "10.1007/s00125-022-05787-2",
@@ -399,8 +456,11 @@
       "topic_ids": [
         "acute-crises-dka-hhs-pathophysiology"
       ],
-      "ingest_status": "pending",
-      "ingested_into_slugs": []
+      "ingest_status": "ingested",
+      "ingested_into_slugs": [
+        "/comorbidities/acute-crises-dka-hhs/"
+      ],
+      "ingested_at": "2026-12-05T10:16:06Z"
     },
     "10.2337/dci22-0027": {
       "doi": "10.2337/dci22-0027",
@@ -419,8 +479,11 @@
       "topic_ids": [
         "acute-crises-dka-hhs-pathophysiology"
       ],
-      "ingest_status": "pending",
-      "ingested_into_slugs": []
+      "ingest_status": "ingested",
+      "ingested_into_slugs": [
+        "/comorbidities/acute-crises-dka-hhs/"
+      ],
+      "ingested_at": "2026-12-05T10:16:07Z"
     },
     "10.2337/dc13-s011": {
       "doi": "10.2337/dc13-s011",
@@ -440,8 +503,12 @@
         "acute-crises-dka-hhs-pathophysiology",
         "autoimmune-thyroid-celiac-overlap"
       ],
-      "ingest_status": "pending",
-      "ingested_into_slugs": []
+      "ingest_status": "ingested",
+      "ingested_into_slugs": [
+        "/comorbidities/acute-crises-dka-hhs/",
+        "/comorbidities/autoimmune-thyroid-celiac-overlap/"
+      ],
+      "ingested_at": "2026-12-05T10:16:09Z"
     },
     "10.2337/dc13-s067": {
       "doi": "10.2337/dc13-s067",
@@ -460,8 +527,11 @@
       "topic_ids": [
         "autoimmune-thyroid-celiac-overlap"
       ],
-      "ingest_status": "pending",
-      "ingested_into_slugs": []
+      "ingest_status": "ingested",
+      "ingested_into_slugs": [
+        "/comorbidities/autoimmune-thyroid-celiac-overlap/"
+      ],
+      "ingested_at": "2026-12-05T10:16:10Z"
     },
     "10.2337/dc09-s062": {
       "doi": "10.2337/dc09-s062",
@@ -480,8 +550,11 @@
       "topic_ids": [
         "autoimmune-thyroid-celiac-overlap"
       ],
-      "ingest_status": "pending",
-      "ingested_into_slugs": []
+      "ingest_status": "ingested",
+      "ingested_into_slugs": [
+        "/comorbidities/autoimmune-thyroid-celiac-overlap/"
+      ],
+      "ingested_at": "2026-12-05T10:16:11Z"
     },
     "10.1038/s41586-022-05473-8": {
       "doi": "10.1038/s41586-022-05473-8",
@@ -501,8 +574,12 @@
         "beta-cell-dysfunction-dedifferentiation",
         "cardiovascular-atherosclerosis-cad-pad"
       ],
-      "ingest_status": "pending",
-      "ingested_into_slugs": []
+      "ingest_status": "ingested",
+      "ingested_into_slugs": [
+        "/mechanisms/beta-cell-dysfunction-dedifferentiation/",
+        "/comorbidities/cardiovascular-atherosclerosis/"
+      ],
+      "ingested_at": "2026-12-05T10:16:13Z"
     },
     "10.1007/s00204-023-03562-9": {
       "doi": "10.1007/s00204-023-03562-9",
@@ -521,8 +598,11 @@
       "topic_ids": [
         "beta-cell-dysfunction-dedifferentiation"
       ],
-      "ingest_status": "pending",
-      "ingested_into_slugs": []
+      "ingest_status": "ingested",
+      "ingested_into_slugs": [
+        "/mechanisms/beta-cell-dysfunction-dedifferentiation/"
+      ],
+      "ingested_at": "2026-12-05T10:16:14Z"
     },
     "10.1038/s41392-024-01757-9": {
       "doi": "10.1038/s41392-024-01757-9",
@@ -541,8 +621,11 @@
       "topic_ids": [
         "beta-cell-dysfunction-dedifferentiation"
       ],
-      "ingest_status": "pending",
-      "ingested_into_slugs": []
+      "ingest_status": "ingested",
+      "ingested_into_slugs": [
+        "/mechanisms/beta-cell-dysfunction-dedifferentiation/"
+      ],
+      "ingested_at": "2026-12-05T10:16:15Z"
     },
     "10.1038/nm.3145": {
       "doi": "10.1038/nm.3145",
@@ -561,8 +644,11 @@
       "topic_ids": [
         "cardiovascular-atherosclerosis-cad-pad"
       ],
-      "ingest_status": "pending",
-      "ingested_into_slugs": []
+      "ingest_status": "ingested",
+      "ingested_into_slugs": [
+        "/comorbidities/cardiovascular-atherosclerosis/"
+      ],
+      "ingested_at": "2026-12-05T10:16:15Z"
     },
     "10.2337/dbi20-0040": {
       "doi": "10.2337/dbi20-0040",
@@ -581,8 +667,11 @@
       "topic_ids": [
         "cardiovascular-atherosclerosis-cad-pad"
       ],
-      "ingest_status": "pending",
-      "ingested_into_slugs": []
+      "ingest_status": "ingested",
+      "ingested_into_slugs": [
+        "/comorbidities/cardiovascular-atherosclerosis/"
+      ],
+      "ingested_at": "2026-12-05T10:16:16Z"
     },
     "10.2337/dc16-2042": {
       "doi": "10.2337/dc16-2042",
@@ -601,8 +690,11 @@
       "topic_ids": [
         "diabetic-peripheral-neuropathy"
       ],
-      "ingest_status": "pending",
-      "ingested_into_slugs": []
+      "ingest_status": "ingested",
+      "ingested_into_slugs": [
+        "/comorbidities/diabetic-peripheral-neuropathy/"
+      ],
+      "ingested_at": "2026-12-05T10:16:17Z"
     },
     "10.2337/dc11-1108": {
       "doi": "10.2337/dc11-1108",
@@ -621,8 +713,11 @@
       "topic_ids": [
         "diabetic-peripheral-neuropathy"
       ],
-      "ingest_status": "pending",
-      "ingested_into_slugs": []
+      "ingest_status": "ingested",
+      "ingested_into_slugs": [
+        "/comorbidities/diabetic-peripheral-neuropathy/"
+      ],
+      "ingested_at": "2026-12-05T10:16:18Z"
     },
     "10.2337/db08-1771": {
       "doi": "10.2337/db08-1771",
@@ -641,8 +736,11 @@
       "topic_ids": [
         "diabetic-peripheral-neuropathy"
       ],
-      "ingest_status": "pending",
-      "ingested_into_slugs": []
+      "ingest_status": "ingested",
+      "ingested_into_slugs": [
+        "/comorbidities/diabetic-peripheral-neuropathy/"
+      ],
+      "ingested_at": "2026-12-05T10:16:19Z"
     },
     "10.2337/dc08-1956": {
       "doi": "10.2337/dc08-1956",
@@ -661,8 +759,11 @@
       "topic_ids": [
         "glycemic-variability-endothelium"
       ],
-      "ingest_status": "pending",
-      "ingested_into_slugs": []
+      "ingest_status": "ingested",
+      "ingested_into_slugs": [
+        "/mechanisms/glycemic-variability-endothelium/"
+      ],
+      "ingested_at": "2026-12-05T10:16:19Z"
     },
     "10.2337/dc12-2430": {
       "doi": "10.2337/dc12-2430",
@@ -681,8 +782,11 @@
       "topic_ids": [
         "glycemic-variability-endothelium"
       ],
-      "ingest_status": "pending",
-      "ingested_into_slugs": []
+      "ingest_status": "ingested",
+      "ingested_into_slugs": [
+        "/mechanisms/glycemic-variability-endothelium/"
+      ],
+      "ingested_at": "2026-12-05T10:16:20Z"
     },
     "10.2337/dc11-s206": {
       "doi": "10.2337/dc11-s206",
@@ -701,8 +805,11 @@
       "topic_ids": [
         "glycemic-variability-endothelium"
       ],
-      "ingest_status": "pending",
-      "ingested_into_slugs": []
+      "ingest_status": "ingested",
+      "ingested_into_slugs": [
+        "/mechanisms/glycemic-variability-endothelium/"
+      ],
+      "ingested_at": "2026-12-05T10:16:21Z"
     },
     "10.1210/clinem/dgac034": {
       "doi": "10.1210/clinem/dgac034",
@@ -721,8 +828,11 @@
       "topic_ids": [
         "hba1c-cgm-biomarkers-diagnostics"
       ],
-      "ingest_status": "pending",
-      "ingested_into_slugs": []
+      "ingest_status": "ingested",
+      "ingested_into_slugs": [
+        "/mechanisms/hba1c-cgm-biomarkers/"
+      ],
+      "ingested_at": "2026-12-05T10:16:22Z"
     },
     "10.2337/dc11-1909": {
       "doi": "10.2337/dc11-1909",
@@ -741,8 +851,11 @@
       "topic_ids": [
         "hba1c-cgm-biomarkers-diagnostics"
       ],
-      "ingest_status": "pending",
-      "ingested_into_slugs": []
+      "ingest_status": "ingested",
+      "ingested_into_slugs": [
+        "/mechanisms/hba1c-cgm-biomarkers/"
+      ],
+      "ingested_at": "2026-12-05T10:16:23Z"
     },
     "10.2337/dc12-0413": {
       "doi": "10.2337/dc12-0413",
@@ -761,8 +874,11 @@
       "topic_ids": [
         "hba1c-cgm-biomarkers-diagnostics"
       ],
-      "ingest_status": "pending",
-      "ingested_into_slugs": []
+      "ingest_status": "ingested",
+      "ingested_into_slugs": [
+        "/mechanisms/hba1c-cgm-biomarkers/"
+      ],
+      "ingested_at": "2026-12-05T10:16:24Z"
     },
     "10.2337/dc16-2641": {
       "doi": "10.2337/dc16-2641",
@@ -781,8 +897,11 @@
       "topic_ids": [
         "diabetic-retinopathy-macular-edema"
       ],
-      "ingest_status": "pending",
-      "ingested_into_slugs": []
+      "ingest_status": "ingested",
+      "ingested_into_slugs": [
+        "/comorbidities/diabetic-retinopathy/"
+      ],
+      "ingested_at": "2026-12-05T10:16:25Z"
     },
     "10.2337/dc20-1815": {
       "doi": "10.2337/dc20-1815",
@@ -801,8 +920,11 @@
       "topic_ids": [
         "diabetic-retinopathy-macular-edema"
       ],
-      "ingest_status": "pending",
-      "ingested_into_slugs": []
+      "ingest_status": "ingested",
+      "ingested_into_slugs": [
+        "/comorbidities/diabetic-retinopathy/"
+      ],
+      "ingested_at": "2026-12-05T10:16:26Z"
     },
     "10.1007/s00125-018-4692-1": {
       "doi": "10.1007/s00125-018-4692-1",
@@ -821,8 +943,11 @@
       "topic_ids": [
         "diabetic-retinopathy-macular-edema"
       ],
-      "ingest_status": "pending",
-      "ingested_into_slugs": []
+      "ingest_status": "ingested",
+      "ingested_into_slugs": [
+        "/comorbidities/diabetic-retinopathy/"
+      ],
+      "ingested_at": "2026-12-05T10:16:27Z"
     }
   }
 }
