@@ -28,7 +28,7 @@ Before committing Python changes in `backend/` or `scripts/`, run `python -m ruf
 
 ## Karpathy Two-Stage Harvest vs. Ingest Workflow
 
-Running `scripts/fetch_sources.py` (including scheduled GitHub Actions harvests) only stages Open Access papers into `raw/` and `raw/manifest.json` with `ingest_status: "pending"`; it does **not** publish pages to the website. To surface harvested papers online, execute `OPERATION 1: INGEST` (create/update `.mdx` articles in `frontend/src/content/docs/`, update `catalog.md` and `log.md`, and run `python scripts/fetch_sources.py --mark-ingested <doi> --wiki-slug <slug>`), then rebuild and deploy from `frontend/` (`npm run build`—which runs `scripts/build-corpus.mjs` to refresh `frontend/src/data/corpus.json` before `astro build`—followed by `npm run deploy`).
+Running `scripts/fetch_sources.py` (including scheduled GitHub Actions harvests) only stages Open Access papers into `raw/` and `raw/manifest.json` with `ingest_status: "pending"`; it does **not** publish pages to the website. Automated ingestion is provided by `scripts/auto_ingest.py` (`--dry-run`, `--no-llm`, `--build-corpus`) and `.github/workflows/auto-ingest.yml`: whenever changes under `raw/**` land on `main`, the workflow detects pending or newly dropped `raw/*.md` files, synthesizes or enriches `.mdx` articles in `frontend/src/content/docs/` (via Gemini 2.5 Flash when `GEMINI_API_KEY` is configured in GitHub Secrets, or deterministic fallback otherwise), updates `catalog.md`, `log.md`, `raw/manifest.json`, and `frontend/src/data/corpus.json`, runs all validation/build/test gates, and opens a PR. After merging, deploy from `frontend/` (`npm run build && npm run deploy`).
 
 ## Cloudflare Wrangler Account Binding
 
