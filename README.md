@@ -42,7 +42,7 @@ faq-diabetes/
 ├── .gitignore
 ├── .github/
 │   ├── instructions/                    # Persistent workspace & security memory instructions
-│   └── workflows/                       # CI tests, SAST audit, harvest, auto-ingest, Codeberg mirror
+│   └── workflows/                       # CI tests, SAST audit, Cloudflare deploy, harvest, auto-ingest, Codeberg mirror
 ├── raw/                                 # Immutable raw source documents & paper extracts
 │   ├── .gitkeep
 │   └── manifest.json                    # DOI-keyed ledger tracking raw files and ingest status
@@ -121,6 +121,8 @@ npm run build
 npx wrangler dev --port 8787 --persist-to .wrangler/state
 ```
 *(Note: Passing `--persist-to .wrangler/state` avoids Miniflare temp-directory errors on Windows; delete `frontend/.wrangler` before git operations.)*
+
+**Automated Production Deployment:** Pushing to `main` automatically runs [`.github/workflows/deploy-cloudflare.yml`](.github/workflows/deploy-cloudflare.yml) (also runnable via `workflow_dispatch`), which executes `npm run typecheck`, `npm run build`, and `npm test` before deploying the static site and Edge Worker (`diabetes-llm-wiki-frontend`) via `npm run deploy` using the `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` GitHub Secrets (with optional `PUBLIC_TURNSTILE_SITEKEY` repository variable). Runtime Worker secrets (`GEMINI_API_KEY`, `TURNSTILE_SECRET`) are configured separately on Cloudflare via `npx wrangler secret put`.
 
 ### 2. Backend (FastAPI Read-Only AI Librarian)
 
