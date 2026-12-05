@@ -1,11 +1,11 @@
 ---
 title: "Diabetes Literature Wiki & AI Librarian"
-description: "Open-access, machine-curated scientific research archive on diabetes mechanisms, subtypes, and comorbidities."
+description: "Clear, evidence-backed answers to everyday questions about diabetes types, how diabetes affects the body, and related health conditions."
 template: splash
 hero:
-  tagline: "A curated scientific literature repository on diabetes pathophysiology, organ system consequences, and cross-disease interactions."
+  tagline: "Plain-English answers to complex diabetes questions—grounded in peer-reviewed medical studies."
   actions:
-    - text: "Browse Master Catalog"
+    - text: "Browse All Topics"
       link: /catalog/
       icon: right-arrow
       variant: primary
@@ -23,31 +23,31 @@ import { Card, CardGrid } from '@astrojs/starlight/components';
 
 <LibrarianChat />
 
-## Core Knowledge Domains
+## Explore by Topic
 
 <CardGrid stagger>
-  <Card title="Diabetes Subtypes & Boundaries" icon="document">
-    Detailed molecular and clinical classifications from classic T1D and T2D to LADA, MODY, and gestational diabetes.
+  <Card title="Types of Diabetes" icon="document">
+    Clear guides explaining Type 1, Type 2, prediabetes, gestational diabetes, and adult-onset Type 1.5 (LADA)—including why they behave differently.
     <br/>
-    👉 **Explore:** [LADA Pathophysiology](/subtypes/lada-pathophysiology/)
+    👉 **Start here:** [What is Type 1.5 (LADA)?](/subtypes/lada-pathophysiology/)
   </Card>
 
-  <Card title="Physiological Mechanisms" icon="puzzle">
-    Cellular and biochemical cascades of glucose toxicity, mitochondrial superoxide overproduction, and vascular injury.
+  <Card title="How Blood Sugar & Insulin Work" icon="puzzle">
+    Everyday explanations of insulin resistance, overworked beta cells, A1c vs. continuous glucose monitors, and why daily blood sugar swings matter.
     <br/>
-    👉 **Explore:** [Glycemic Variability & Endothelium](/mechanisms/glycemic-variability-endothelium/)
+    👉 **Start here:** [Why Blood Sugar Swings Matter](/mechanisms/glycemic-variability-endothelium/)
   </Card>
 
-  <Card title="Comorbidities & Cross-Conditions" icon="random">
-    Shared genetic architecture (HLA haplotypes) and physiological interactions with autoimmune thyroiditis, celiac enteropathy, and more.
+  <Card title="Eyes, Kidneys, Nerves & Related Conditions" icon="random">
+    How diabetes interacts with the eyes, kidneys, heart, nerves, thyroid, and celiac disease—plus what studies show about reducing long-term strain.
     <br/>
-    👉 **Explore:** [Thyroid & Celiac Overlap](/comorbidities/autoimmune-thyroid-celiac-overlap/)
+    👉 **Start here:** [Thyroid & Celiac Overlap](/comorbidities/autoimmune-thyroid-celiac-overlap/)
   </Card>
 
-  <Card title="Deterministic Master Catalog" icon="list-format">
-    Machine-readable catalog powering Karpathy two-step retrieval for the AI Librarian and local CLI curators.
+  <Card title="Complete Topic Directory" icon="list-format">
+    Browse every curated article in one place, complete with plain-language summaries and direct links to the underlying clinical studies.
     <br/>
-    👉 **Explore:** [Master Catalog Index](/catalog/)
+    👉 **Browse:** [Master Catalog Index](/catalog/)
   </Card>
 </CardGrid>
 

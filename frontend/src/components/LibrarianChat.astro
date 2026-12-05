@@ -2,67 +2,123 @@
 // LibrarianChat.astro
 interface Props {
   apiEndpoint?: string;
+  articleSlug?: string;
+  articleTitle?: string;
+  compact?: boolean;
 }
 
-const { apiEndpoint = '/api/ask' } = Astro.props;
+const {
+  apiEndpoint = '/api/ask',
+  articleSlug = '',
+  articleTitle = '',
+  compact = false,
+} = Astro.props;
+const turnstileSitekey = import.meta.env.PUBLIC_TURNSTILE_SITEKEY || '';
+const isScoped = Boolean(articleSlug);
+
+const starterQuestions = isScoped
+  ? [
+      'Break down the medical terms on this page',
+      'Explain this topic with an everyday analogy',
+      'Summarize the key studies on this page',
+    ]
+  : [
+      'What is Type 1.5 diabetes (LADA)?',
+      'Why do blood sugar spikes matter if A1c looks fine?',
+      'How does diabetes affect the eyes or kidneys?',
+      'What is prediabetes and how is it different from Type 2?',
+    ];
+
+const headingText = isScoped ? 'Ask About This Article' : 'Ask the Diabetes Guide';
+const badgeText = isScoped ? 'Page-Scoped' : 'Evidence-Backed AI';
+const descriptionText = isScoped
+  ? `Ask anything about ${articleTitle || 'this article'} in everyday language. Answers come strictly from this page's cited research and never give personal medical advice.`
+  : 'Ask questions in everyday language. Answers are synthesized strictly from our curated research archive—never personal medical advice or dosing.';
+const placeholderText = isScoped
+  ? 'Ask anything about this page in plain English...'
+  : 'Ask a question in everyday language (e.g., What is Type 1.5 diabetes?)...';
 ---
 
-<div class="librarian-chat-card" data-api-endpoint={apiEndpoint}>
+<div
+  class={`librarian-chat-card not-content ${compact ? 'is-compact' : ''}`}
+  data-api-endpoint={apiEndpoint}
+  data-turnstile-sitekey={turnstileSitekey}
+  data-article-slug={articleSlug}
+  data-compact={compact ? 'true' : 'false'}
+>
   <div class="chat-header">
     <div class="chat-title">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/>
         <path d="M6 6h10"/>
         <path d="M6 10h10"/>
       </svg>
-      <span>AI Literature Librarian</span>
+      <span>{headingText}</span>
     </div>
-    <span class="chat-badge">Read-Only Archive Lookup</span>
+    <div class="chat-header-controls">
+      <div class="mode-toggle" role="group" aria-label="Explanation level">
+        <button type="button" class="mode-btn is-active" data-mode="simple" aria-pressed="true">
+          Plain Language
+        </button>
+        <button type="button" class="mode-btn" data-mode="research" aria-pressed="false">
+          Research Detail
+        </button>
+      </div>
+      <span class="chat-badge">{badgeText}</span>
+    </div>
   </div>
 
-  <p class="chat-description">
-    Ask questions strictly answered by the curated research articles in this repository. Dosing requests and acute clinical queries are automatically rejected.
-  </p>
+  <p class="chat-description">{descriptionText}</p>
 
-  <form class="chat-form" id="librarian-chat-form">
+  <div class="starter-chips" aria-label="Suggested questions">
+    {starterQuestions.map((question) => (
+      <button type="button" class="starter-chip" data-question={question}>
+        {question}
+      </button>
+    ))}
+  </div>
+
+  <form class="chat-form" data-role="form">
     <div class="chat-input-wrapper">
       <input
         type="text"
-        id="librarian-input"
-        placeholder="e.g., How does glycemic variability trigger endothelial oxidative stress?"
+        data-role="input"
+        placeholder={placeholderText}
         minlength="2"
         maxlength="1000"
         required
         autocomplete="off"
       />
-      <button type="submit" id="librarian-submit">
-        <span>Query</span>
+      <button type="submit" data-role="submit">
+        <span>Ask</span>
       </button>
     </div>
+    <div data-role="turnstile" class="turnstile-container"></div>
   </form>
 
-  <div id="librarian-loading" class="chat-loading is-hidden">
+  <div data-role="loading" class="chat-loading is-hidden">
     <div class="spinner"></div>
-    <span>Consulting master catalog and synthesizing research...</span>
+    <span>Looking up curated research and writing a clear explanation...</span>
   </div>
 
-  <div id="librarian-error" class="chat-error is-hidden"></div>
+  <div data-role="error" class="chat-error is-hidden"></div>
 
-  <div id="librarian-response" class="chat-response is-hidden">
-    <div id="librarian-alert" class="response-alert is-hidden"></div>
-    <div id="librarian-answer" class="response-text"></div>
+  <div data-role="response" class="chat-response is-hidden">
+    <div data-role="alert" class="response-alert is-hidden"></div>
+    <div data-role="safety-notice" class="response-safety-notice is-hidden" role="alert"></div>
+    <div data-role="answer" class="response-text"></div>
 
-    <div id="librarian-internal-links-box" class="response-section is-hidden">
+    <div data-role="internal-box" class="response-section is-hidden">
       <h4>Archived Wiki Pages Cited</h4>
-      <ul id="librarian-internal-links" class="wiki-link-list"></ul>
+      <ul data-role="internal-list" class="wiki-link-list"></ul>
     </div>
 
-    <div id="librarian-external-sources-box" class="response-section is-hidden">
+    <div data-role="external-box" class="response-section is-hidden">
       <h4>Primary Literature & DOIs</h4>
-      <ul id="librarian-external-sources" class="external-source-list"></ul>
+      <ul data-role="external-list" class="external-source-list"></ul>
     </div>
 
-    <div id="librarian-disclaimer" class="response-disclaimer"></div>
+    <div data-role="disclaimer" class="response-disclaimer"></div>
   </div>
 </div>
 
@@ -77,25 +133,79 @@ const { apiEndpoint = '/api/ask' } = Astro.props;
     if (typeof rawUrl !== 'string') return null;
     try {
       const parsed = new URL(rawUrl.trim());
-      return parsed.protocol === 'https:' ? parsed.href : null;
+      return parsed.protocol === 'https:' && !parsed.username && !parsed.password ? parsed.href : null;
     } catch {
       return null;
     }
   }
 
-  function escapeHtml(str: string): string {
-    const p = document.createElement('p');
-    p.appendChild(document.createTextNode(str));
-    return p.innerHTML;
+  function appendInlineMarkdown(parent: HTMLElement, text: string): void {
+    const tokenRe = /(\*\*[^*]+\*\*|\*[^*]+\*)/g;
+    let lastIndex = 0;
+    let match: RegExpExecArray | null;
+    while ((match = tokenRe.exec(text)) !== null) {
+      if (match.index > lastIndex) {
+        parent.appendChild(document.createTextNode(text.slice(lastIndex, match.index)));
+      }
+      const token = match[0];
+      if (token.startsWith('**') && token.endsWith('**')) {
+        const strong = document.createElement('strong');
+        strong.textContent = token.slice(2, -2);
+        parent.appendChild(strong);
+      } else if (token.startsWith('*') && token.endsWith('*')) {
+        const em = document.createElement('em');
+        em.textContent = token.slice(1, -1);
+        parent.appendChild(em);
+      }
+      lastIndex = tokenRe.lastIndex;
+    }
+    if (lastIndex < text.length) {
+      parent.appendChild(document.createTextNode(text.slice(lastIndex)));
+    }
   }
 
-  function formatMarkdown(md: string): string {
-    const escaped = escapeHtml(md || '');
-    return escaped
-      .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
-      .replace(/\*(.*?)\*/g, '<em>$1</em>')
-      .replace(/\n\n/g, '<br/><br/>')
-      .replace(/\n- /g, '<br/>• ');
+  function renderFormattedAnswer(container: HTMLElement, md: string): void {
+    container.textContent = '';
+    const fragment = document.createDocumentFragment();
+    const blocks = (md || '').split(/\n{2,}/);
+
+    for (const block of blocks) {
+      const lines = block.split(/\r?\n/).filter((l) => l.trim().length > 0);
+      if (lines.length === 0) continue;
+
+      if (lines.length === 1 && /^#{2,4}\s+/.test(lines[0])) {
+        const level = lines[0].startsWith('###') ? 'h4' : 'h3';
+        const heading = document.createElement(level);
+        heading.className = 'answer-subheading';
+        appendInlineMarkdown(heading, lines[0].replace(/^#{2,4}\s+/, ''));
+        fragment.appendChild(heading);
+      } else if (lines.every((l) => /^\s*[-*•]\s+/.test(l))) {
+        const ul = document.createElement('ul');
+        for (const line of lines) {
+          const li = document.createElement('li');
+          appendInlineMarkdown(li, line.replace(/^\s*[-*•]\s+/, ''));
+          ul.appendChild(li);
+        }
+        fragment.appendChild(ul);
+      } else if (lines.every((l) => /^\s*\d+\.\s+/.test(l))) {
+        const ol = document.createElement('ol');
+        for (const line of lines) {
+          const li = document.createElement('li');
+          appendInlineMarkdown(li, line.replace(/^\s*\d+\.\s+/, ''));
+          ol.appendChild(li);
+        }
+        fragment.appendChild(ol);
+      } else {
+        const p = document.createElement('p');
+        lines.forEach((line, idx) => {
+          if (idx > 0) p.appendChild(document.createElement('br'));
+          appendInlineMarkdown(p, line);
+        });
+        fragment.appendChild(p);
+      }
+    }
+
+    container.appendChild(fragment);
   }
 
   function setVisible(el: HTMLElement | null, visible: boolean): void {
@@ -103,27 +213,117 @@ const { apiEndpoint = '/api/ask' } = Astro.props;
     el.classList.toggle('is-hidden', !visible);
   }
 
-  function setupLibrarian() {
-    const container = document.querySelector('.librarian-chat-card') as HTMLElement | null;
-    if (!container || container.getAttribute('data-initialized') === 'true') return;
+  type TurnstileApi = {
+    render: (
+      container: HTMLElement,
+      options: {
+        sitekey: string;
+        action: string;
+        callback?: (token: string) => void;
+        'expired-callback'?: () => void;
+        'error-callback'?: () => void;
+      }
+    ) => string;
+    reset: (widgetId: string) => void;
+  };
+
+  function setupCard(container: HTMLElement): void {
+    if (container.getAttribute('data-initialized') === 'true') return;
     container.setAttribute('data-initialized', 'true');
 
     const endpoint = container.getAttribute('data-api-endpoint') || '/api/ask';
-    const form = document.getElementById('librarian-chat-form') as HTMLFormElement | null;
-    const input = document.getElementById('librarian-input') as HTMLInputElement | null;
-    const submitBtn = document.getElementById('librarian-submit') as HTMLButtonElement | null;
-    const loading = document.getElementById('librarian-loading') as HTMLElement | null;
-    const errorDiv = document.getElementById('librarian-error') as HTMLElement | null;
-    const responseDiv = document.getElementById('librarian-response') as HTMLElement | null;
-    const alertBox = document.getElementById('librarian-alert') as HTMLElement | null;
-    const answerBox = document.getElementById('librarian-answer') as HTMLElement | null;
-    const internalBox = document.getElementById('librarian-internal-links-box') as HTMLElement | null;
-    const internalList = document.getElementById('librarian-internal-links') as HTMLUListElement | null;
-    const externalBox = document.getElementById('librarian-external-sources-box') as HTMLElement | null;
-    const externalList = document.getElementById('librarian-external-sources') as HTMLUListElement | null;
-    const disclaimerBox = document.getElementById('librarian-disclaimer') as HTMLElement | null;
+    const turnstileSitekey = (container.getAttribute('data-turnstile-sitekey') || '').trim();
+    const articleSlug = (container.getAttribute('data-article-slug') || '').trim();
+
+    const turnstileContainer = container.querySelector('[data-role="turnstile"]') as HTMLElement | null;
+    const form = container.querySelector('[data-role="form"]') as HTMLFormElement | null;
+    const input = container.querySelector('[data-role="input"]') as HTMLInputElement | null;
+    const submitBtn = container.querySelector('[data-role="submit"]') as HTMLButtonElement | null;
+    const loading = container.querySelector('[data-role="loading"]') as HTMLElement | null;
+    const errorDiv = container.querySelector('[data-role="error"]') as HTMLElement | null;
+    const responseDiv = container.querySelector('[data-role="response"]') as HTMLElement | null;
+    const alertBox = container.querySelector('[data-role="alert"]') as HTMLElement | null;
+    const safetyNoticeBox = container.querySelector('[data-role="safety-notice"]') as HTMLElement | null;
+    const answerBox = container.querySelector('[data-role="answer"]') as HTMLElement | null;
+    const internalBox = container.querySelector('[data-role="internal-box"]') as HTMLElement | null;
+    const internalList = container.querySelector('[data-role="internal-list"]') as HTMLUListElement | null;
+    const externalBox = container.querySelector('[data-role="external-box"]') as HTMLElement | null;
+    const externalList = container.querySelector('[data-role="external-list"]') as HTMLUListElement | null;
+    const disclaimerBox = container.querySelector('[data-role="disclaimer"]') as HTMLElement | null;
+    const modeButtons = container.querySelectorAll('.mode-btn');
+    const starterChips = container.querySelectorAll('.starter-chip');
 
     if (!form || !input || !submitBtn) return;
+
+    let currentMode: 'simple' | 'research' = 'simple';
+
+    modeButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const nextMode = btn.getAttribute('data-mode') === 'research' ? 'research' : 'simple';
+        currentMode = nextMode;
+        modeButtons.forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle('is-active', active);
+          b.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+      });
+    });
+
+    const turnstileWindow = window as Window & { turnstile?: TurnstileApi };
+    let turnstileWidgetId: string | undefined;
+    let turnstileToken = '';
+
+    const renderTurnstileWidget = () => {
+      if (!turnstileSitekey || !turnstileContainer || !turnstileWindow.turnstile) return;
+      if (turnstileWidgetId !== undefined) return;
+      turnstileWidgetId = turnstileWindow.turnstile.render(turnstileContainer, {
+        sitekey: turnstileSitekey,
+        action: 'ask',
+        callback: (token: string) => {
+          turnstileToken = token;
+        },
+        'expired-callback': () => {
+          turnstileToken = '';
+        },
+        'error-callback': () => {
+          turnstileToken = '';
+        },
+      });
+    };
+
+    if (turnstileSitekey && turnstileContainer) {
+      if (turnstileWindow.turnstile) {
+        renderTurnstileWidget();
+      } else {
+        const existingScript = document.querySelector(
+          'script[src^="https://challenges.cloudflare.com/turnstile/v0/api.js"]'
+        ) as HTMLScriptElement | null;
+        if (existingScript) {
+          existingScript.addEventListener('load', renderTurnstileWidget, { once: true });
+        } else {
+          const script = document.createElement('script');
+          script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+          script.async = true;
+          script.defer = true;
+          script.addEventListener('load', renderTurnstileWidget, { once: true });
+          document.head.appendChild(script);
+        }
+      }
+    }
+
+    starterChips.forEach((chip) => {
+      chip.addEventListener('click', () => {
+        const question = (chip.getAttribute('data-question') || '').trim();
+        if (!question) return;
+        input.value = question;
+        if (turnstileSitekey && !turnstileToken) {
+          input.focus();
+          submitBtn.focus();
+          return;
+        }
+        form.requestSubmit();
+      });
+    });
 
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
@@ -134,15 +334,27 @@ const { apiEndpoint = '/api/ask' } = Astro.props;
       setVisible(errorDiv, false);
       setVisible(responseDiv, false);
       setVisible(alertBox, false);
+      setVisible(safetyNoticeBox, false);
       setVisible(internalBox, false);
       setVisible(externalBox, false);
       submitBtn.disabled = true;
 
       try {
+        const payload: Record<string, string> = {
+          query,
+          mode: currentMode,
+        };
+        if (articleSlug) {
+          payload.article_slug = articleSlug;
+        }
+        if (turnstileToken) {
+          payload.cf_turnstile_response = turnstileToken;
+        }
+
         const res = await fetch(endpoint, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ query }),
+          body: JSON.stringify(payload),
           signal: AbortSignal.timeout(20_000),
         });
 
@@ -166,8 +378,18 @@ const { apiEndpoint = '/api/ask' } = Astro.props;
             alertBox.appendChild(document.createTextNode(String(data.answer_markdown || '')));
           }
           if (answerBox) answerBox.textContent = '';
-        } else if (answerBox) {
-          answerBox.innerHTML = formatMarkdown(String(data.answer_markdown || ''));
+        } else {
+          if (safetyNoticeBox && data.safety_notice) {
+            setVisible(safetyNoticeBox, true);
+            safetyNoticeBox.textContent = '';
+            const noticeStrong = document.createElement('strong');
+            noticeStrong.textContent = 'Medical Safety Reminder: ';
+            safetyNoticeBox.appendChild(noticeStrong);
+            safetyNoticeBox.appendChild(document.createTextNode(String(data.safety_notice)));
+          }
+          if (answerBox) {
+            renderFormattedAnswer(answerBox, String(data.answer_markdown || ''));
+          }
         }
 
         // Render Internal Links via safe DOM construction
@@ -240,12 +462,24 @@ const { apiEndpoint = '/api/ask' } = Astro.props;
       } finally {
         setVisible(loading, false);
         submitBtn.disabled = false;
+        turnstileToken = '';
+        if (turnstileWidgetId !== undefined) {
+          turnstileWindow.turnstile?.reset(turnstileWidgetId);
+        }
       }
     });
   }
 
-  setupLibrarian();
-  document.addEventListener('astro:page-load', setupLibrarian);
+  function setupLibrarians(): void {
+    document.querySelectorAll('.librarian-chat-card').forEach((el) => {
+      if (el instanceof HTMLElement) {
+        setupCard(el);
+      }
+    });
+  }
+
+  setupLibrarians();
+  document.addEventListener('astro:page-load', setupLibrarians);
 </script>
 
 <style>
@@ -254,22 +488,31 @@ const { apiEndpoint = '/api/ask' } = Astro.props;
   }
 
   .librarian-chat-card {
-    border: 1px solid var(--sl-color-accent, #3b82f6);
-    background: var(--sl-color-gray-6, #f8fafc);
+    border: 1px solid #93c5fd;
+    background: #f8fafc;
+    color: #0f172a;
     border-radius: 12px;
     padding: 1.5rem;
     margin: 2rem 0;
   }
 
+  .librarian-chat-card.is-compact {
+    padding: 1.1rem 1.25rem;
+    margin: 1.25rem 0 1.75rem;
+  }
+
   :global([data-theme='dark']) .librarian-chat-card {
-    background: var(--sl-color-gray-6, #0f172a);
-    border-color: var(--sl-color-accent-high, #2563eb);
+    background: #0f172a;
+    border-color: #2563eb;
+    color: #f1f5f9;
   }
 
   .chat-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
     margin-bottom: 0.5rem;
   }
 
@@ -277,25 +520,124 @@ const { apiEndpoint = '/api/ask' } = Astro.props;
     display: flex;
     align-items: center;
     gap: 0.5rem;
-    font-size: 1.15rem;
+    font-size: 1.1rem;
     font-weight: 700;
-    color: var(--sl-color-accent-high, #1e40af);
+    color: #1e40af;
+  }
+
+  :global([data-theme='dark']) .chat-title {
+    color: #93c5fd;
+  }
+
+  .chat-header-controls {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+
+  .mode-toggle {
+    display: inline-flex;
+    border: 1px solid #cbd5e1;
+    border-radius: 999px;
+    overflow: hidden;
+    background: #ffffff;
+  }
+
+  :global([data-theme='dark']) .mode-toggle {
+    background: #1e293b;
+    border-color: #475569;
+  }
+
+  .mode-btn {
+    border: none;
+    background: transparent;
+    margin: 0;
+    padding: 0.25rem 0.65rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #334155;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease;
+  }
+
+  .mode-btn:hover {
+    background: #f1f5f9;
+  }
+
+  :global([data-theme='dark']) .mode-btn {
+    color: #cbd5e1;
+  }
+
+  :global([data-theme='dark']) .mode-btn:hover {
+    background: #334155;
+  }
+
+  .mode-btn.is-active,
+  .mode-btn.is-active:hover {
+    background: #2563eb;
+    color: #ffffff;
   }
 
   .chat-badge {
     font-size: 0.75rem;
-    padding: 0.2rem 0.5rem;
+    padding: 0.2rem 0.55rem;
     border-radius: 999px;
-    background: var(--sl-color-accent-low, #dbeafe);
-    color: var(--sl-color-accent-high, #1e40af);
+    background: #dbeafe;
+    color: #1e40af;
     font-weight: 600;
+  }
+
+  :global([data-theme='dark']) .chat-badge {
+    background: rgba(37, 99, 235, 0.25);
+    color: #bfdbfe;
   }
 
   .chat-description {
     font-size: 0.875rem;
-    color: var(--sl-color-gray-3, #64748b);
-    margin-bottom: 1rem;
-    line-height: 1.4;
+    color: #475569;
+    margin: 0 0 0.85rem;
+    line-height: 1.45;
+  }
+
+  :global([data-theme='dark']) .chat-description {
+    color: #94a3b8;
+  }
+
+  .starter-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-bottom: 0.85rem;
+  }
+
+  .starter-chip {
+    border: 1px solid #93c5fd;
+    background: #ffffff;
+    color: #1e40af;
+    border-radius: 999px;
+    margin: 0;
+    padding: 0.3rem 0.75rem;
+    font-size: 0.8rem;
+    font-weight: 500;
+    cursor: pointer;
+    text-align: left;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+  }
+
+  .starter-chip:hover {
+    background: #dbeafe;
+    border-color: #3b82f6;
+  }
+
+  :global([data-theme='dark']) .starter-chip {
+    background: #1e293b;
+    color: #93c5fd;
+    border-color: #3b82f6;
+  }
+
+  :global([data-theme='dark']) .starter-chip:hover {
+    background: rgba(59, 130, 246, 0.25);
   }
 
   .chat-input-wrapper {
@@ -305,28 +647,51 @@ const { apiEndpoint = '/api/ask' } = Astro.props;
 
   .chat-input-wrapper input {
     flex: 1;
+    min-width: 0;
     padding: 0.65rem 1rem;
-    border: 1px solid var(--sl-color-gray-5, #cbd5e1);
+    border: 1px solid #cbd5e1;
     border-radius: 6px;
     font-size: 0.95rem;
-    background: var(--sl-color-white, #ffffff);
-    color: var(--sl-color-text, #0f172a);
+    background: #ffffff;
+    color: #0f172a;
+  }
+
+  .chat-input-wrapper input::placeholder {
+    color: #64748b;
+  }
+
+  :global([data-theme='dark']) .chat-input-wrapper input {
+    background: #1e293b;
+    border-color: #475569;
+    color: #f8fafc;
+  }
+
+  :global([data-theme='dark']) .chat-input-wrapper input::placeholder {
+    color: #94a3b8;
   }
 
   .chat-input-wrapper button {
     padding: 0.65rem 1.25rem;
-    background: var(--sl-color-accent, #2563eb);
+    background: #2563eb;
     color: #ffffff;
     font-weight: 600;
     border: none;
     border-radius: 6px;
     cursor: pointer;
-    transition: opacity 0.2s ease;
+    transition: opacity 0.2s ease, background-color 0.15s ease;
+  }
+
+  .chat-input-wrapper button:hover:not(:disabled) {
+    background: #1d4ed8;
   }
 
   .chat-input-wrapper button:disabled {
     opacity: 0.5;
     cursor: not-allowed;
+  }
+
+  .turnstile-container {
+    margin-top: 0.75rem;
   }
 
   .chat-loading {
@@ -335,14 +700,18 @@ const { apiEndpoint = '/api/ask' } = Astro.props;
     gap: 0.75rem;
     margin-top: 1rem;
     font-size: 0.875rem;
-    color: var(--sl-color-gray-3, #64748b);
+    color: #475569;
+  }
+
+  :global([data-theme='dark']) .chat-loading {
+    color: #94a3b8;
   }
 
   .spinner {
     width: 18px;
     height: 18px;
-    border: 2px solid var(--sl-color-gray-4, #cbd5e1);
-    border-top-color: var(--sl-color-accent, #2563eb);
+    border: 2px solid #cbd5e1;
+    border-top-color: #2563eb;
     border-radius: 50%;
     animation: spin 0.8s linear infinite;
   }
@@ -364,7 +733,11 @@ const { apiEndpoint = '/api/ask' } = Astro.props;
   .chat-response {
     margin-top: 1.25rem;
     padding-top: 1.25rem;
-    border-top: 1px solid var(--sl-color-gray-5, #e2e8f0);
+    border-top: 1px solid #cbd5e1;
+  }
+
+  :global([data-theme='dark']) .chat-response {
+    border-top-color: #334155;
   }
 
   .response-alert.alert-blocked {
@@ -377,29 +750,68 @@ const { apiEndpoint = '/api/ask' } = Astro.props;
     line-height: 1.45;
   }
 
+  :global([data-theme='dark']) .response-alert.alert-blocked {
+    background: rgba(220, 38, 38, 0.16);
+    border-color: #f87171;
+    color: #fecaca;
+  }
+
+  .response-safety-notice {
+    margin-bottom: 0.9rem;
+    padding: 0.8rem 1rem;
+    border-radius: 8px;
+    background: #fef2f2;
+    border: 1px solid #dc2626;
+    color: #991b1b;
+    font-size: 0.88rem;
+    line-height: 1.45;
+  }
+
+  :global([data-theme='dark']) .response-safety-notice {
+    background: rgba(220, 38, 38, 0.16);
+    border-color: #f87171;
+    color: #fecaca;
+  }
+
   .response-text {
     font-size: 0.95rem;
     line-height: 1.6;
-    color: var(--sl-color-text, #1e293b);
+    color: #1e293b;
+  }
+
+  :global([data-theme='dark']) .response-text {
+    color: #e2e8f0;
+  }
+
+  .response-text :global(.answer-subheading) {
+    margin: 0.85rem 0 0.35rem;
+    font-size: 1rem;
+    font-weight: 700;
   }
 
   .response-section {
     margin-top: 1rem;
     padding: 0.75rem 1rem;
     border-radius: 6px;
-    background: var(--sl-color-gray-5, #f1f5f9);
+    background: #f1f5f9;
+    border: 1px solid #e2e8f0;
   }
 
   :global([data-theme='dark']) .response-section {
-    background: var(--sl-color-gray-5, #1e293b);
+    background: #1e293b;
+    border-color: #334155;
   }
 
   .response-section h4 {
     margin: 0 0 0.5rem;
-    font-size: 0.85rem;
+    font-size: 0.82rem;
     text-transform: uppercase;
     letter-spacing: 0.05em;
-    color: var(--sl-color-gray-2, #94a3b8);
+    color: #475569;
+  }
+
+  :global([data-theme='dark']) .response-section h4 {
+    color: #94a3b8;
   }
 
   .wiki-link-list,
@@ -417,7 +829,11 @@ const { apiEndpoint = '/api/ask' } = Astro.props;
   .response-disclaimer {
     margin-top: 1rem;
     font-size: 0.75rem;
-    color: var(--sl-color-gray-3, #94a3b8);
+    color: #64748b;
     font-style: italic;
+  }
+
+  :global([data-theme='dark']) .response-disclaimer {
+    color: #94a3b8;
   }
 </style>

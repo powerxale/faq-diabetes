@@ -62,6 +62,30 @@ VALID_STUDY_TYPES = {
 
 TARGET_CATEGORIES = ["mechanisms", "subtypes", "comorbidities"]
 
+_UNSAFE_HTML_RE = re.compile(
+    r"</?(?:script|iframe|object|embed|svg|style|form|input|button|textarea|select|meta|link|base)\b",
+    re.IGNORECASE,
+)
+_INLINE_EVENT_RE = re.compile(r"\bon[a-z]+\s*=", re.IGNORECASE)
+_UNSAFE_LINK_SCHEME_RE = re.compile(
+    r"\]\(\s*(?:javascript|data|vbscript|http):",
+    re.IGNORECASE,
+)
+
+
+def _strip_code_spans(markdown_body: str) -> str:
+    """Remove fenced code blocks and inline code spans before security scanning."""
+    out: list[str] = []
+    in_fence = False
+    for line in markdown_body.splitlines():
+        if line.lstrip().startswith("```"):
+            in_fence = not in_fence
+            continue
+        if in_fence:
+            continue
+        out.append(re.sub(r"`[^`]+`", "", line))
+    return "\n".join(out)
+
 
 def extract_frontmatter(content: str) -> tuple[dict[str, Any], str]:
     """Parse YAML frontmatter and markdown body."""
@@ -122,6 +146,10 @@ def validate_wiki_corpus(
 
     for file_path in article_files:
         rel_path = file_path.relative_to(docs_dir).as_posix()
+        if file_path.suffix.lower() == ".mdx":
+            errors.append(
+                f"{rel_path}: Pure .md policy violation — curated category articles must use .md (not .mdx)"
+            )
         slug = "/" + rel_path.rsplit(".", 1)[0] + "/"
         disk_slugs.add(slug)
         outgoing_links.setdefault(slug, set())
@@ -129,6 +157,12 @@ def validate_wiki_corpus(
 
         text = file_path.read_text(encoding="utf-8")
         fm, body = extract_frontmatter(text)
+
+        scannable_body = _strip_code_spans(body)
+        if _UNSAFE_HTML_RE.search(scannable_body) or _INLINE_EVENT_RE.search(scannable_body):
+            errors.append(f"{rel_path}: Unsafe raw HTML or inline event handler detected in markdown body")
+        if _UNSAFE_LINK_SCHEME_RE.search(scannable_body):
+            errors.append(f"{rel_path}: Non-HTTPS or unsafe markdown link scheme detected in body")
 
         for field in REQUIRED_FIELDS:
             if field not in fm:
@@ -193,6 +227,39 @@ def validate_wiki_corpus(
                     elif clean_rel != slug:
                         outgoing_links[slug].add(clean_rel)
                         incoming_links.setdefault(clean_rel, set()).add(slug)
+
+        # Check optional plain_summary frontmatter block
+        if "plain_summary" in fm and fm["plain_summary"] is not None:
+            ps = fm["plain_summary"]
+            if not isinstance(ps, dict):
+                errors.append(f"{rel_path}: 'plain_summary' must be a mapping")
+            else:
+                overview = ps.get("overview")
+                if not isinstance(overview, str) or not overview.strip():
+                    errors.append(f"{rel_path}: 'plain_summary.overview' must be a non-empty string")
+                elif _UNSAFE_HTML_RE.search(overview) or _INLINE_EVENT_RE.search(overview):
+                    errors.append(f"{rel_path}: Unsafe HTML or inline event handler in 'plain_summary.overview'")
+
+                takeaways = ps.get("key_takeaways")
+                if not isinstance(takeaways, list) or not (1 <= len(takeaways) <= 6):
+                    errors.append(f"{rel_path}: 'plain_summary.key_takeaways' must be a list of 1 to 6 strings")
+                else:
+                    for idx, item in enumerate(takeaways):
+                        if not isinstance(item, str) or not item.strip():
+                            errors.append(f"{rel_path}: 'plain_summary.key_takeaways[{idx}]' must be a non-empty string")
+                        elif _UNSAFE_HTML_RE.search(item) or _INLINE_EVENT_RE.search(item):
+                            errors.append(f"{rel_path}: Unsafe HTML or inline event handler in 'plain_summary.key_takeaways[{idx}]'")
+
+                if "everyday_terms" in ps and ps["everyday_terms"] is not None:
+                    terms = ps["everyday_terms"]
+                    if not isinstance(terms, list):
+                        errors.append(f"{rel_path}: 'plain_summary.everyday_terms' must be a list of strings")
+                    else:
+                        for idx, term in enumerate(terms):
+                            if not isinstance(term, str) or not term.strip():
+                                errors.append(f"{rel_path}: 'plain_summary.everyday_terms[{idx}]' must be a non-empty string")
+                            elif _UNSAFE_HTML_RE.search(term) or _INLINE_EVENT_RE.search(term):
+                                errors.append(f"{rel_path}: Unsafe HTML or inline event handler in 'plain_summary.everyday_terms[{idx}]'")
 
     # Catalog synchronization
     for orphan in sorted(disk_slugs - catalog_slugs):

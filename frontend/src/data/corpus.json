@@ -1,9 +1,26 @@
 {
-  "catalog": "---\ntitle: \"Master Literature Catalog\"\ndescription: \"Deterministic master index of curated literature articles in the diabetes archive.\"\n---\n\n# Master Literature Catalog\n\nThis catalog is the central machine-readable and human-navigable registry of all curated literature reviews and syntheses contained in this archive. It is utilized by local curation tools and the AI Librarian engine for deterministic routing.\n\n| Slug | Title | Subtypes | Conditions | Systems | Summary |\n|---|---|---|---|---|---|\n| /subtypes/type-1-autoimmune-staging/ | Type 1 Diabetes Autoimmune Staging, Insulitis, and Endotypes | Type 1 | Hashimoto's Thyroiditis, Celiac Disease, Diabetic Ketoacidosis (DKA), Diabetic Retinopathy | Endocrine, Immune, Metabolic | Synthesizes global adult-onset T1D epidemiology across 32 countries, pediatric versus adult endotypes, and high adult misclassification rates. |\n| /subtypes/type-2-phenotypes-heterogeneity/ | Type 2 Diabetes Phenotypic Clusters and Pathophysiological Heterogeneity | Type 2 | Diabetic Kidney Disease, MASLD / Hepatic Steatosis, Diabetic Retinopathy, Atherosclerosis | Endocrine, Metabolic, Cardiovascular, Hepatic | Cross-validates five clinical T2D clusters (SIDD, SIRD, MOD, MD, MDH), multi-omic signatures, and disaggregated demographic risk profiles. |\n| /subtypes/lada-pathophysiology/ | Latent Autoimmune Diabetes in Adults (LADA) Pathophysiology | LADA | Hashimoto's Thyroiditis, Celiac Disease, Autoimmune Polyglandular Syndrome, Metabolic Syndrome | Endocrine, Immune, Metabolic | Characterizes adult-onset autoimmune beta-cell loss with GAD65 autoantibodies, slower C-peptide decline, and lower metabolic syndrome prevalence than T2D. |\n| /subtypes/gestational-diabetes-pathophysiology/ | Gestational Diabetes Mellitus (GDM) Placental Physiology and Outcomes | Gestational, Type 2 | Fetal Macrosomia, Preeclampsia, Type 2 Diabetes, Cardiovascular Disease | Endocrine, Metabolic, Reproductive, Cardiovascular | Examines placental insulin resistance, continuous HAPO glycemic risk gradients, IADPSG diagnostic variation, perinatal outcomes, and intergenerational cardiometabolic programming. |\n| /subtypes/prediabetes-igt-ifg-progression/ | Prediabetes (IFG, IGT) Pathophysiology and Progression Trajectories | Prediabetes, Type 2 | Cardiovascular Disease, Chronic Kidney Disease, Heart Failure, Hypothyroidism | Endocrine, Metabolic, Cardiovascular | Compares IFG, IGT, and HbA1c prediabetes definitions, excess cardiorenal and cancer risks, SGLT2 cardiac remodeling, and thyroid progression associations. |\n| /mechanisms/insulin-signaling-and-resistance/ | Insulin Receptor Signaling, PI3K/Akt, and Tissue-Specific Resistance | Type 2, Prediabetes, General | Metabolic Syndrome, MASLD / Hepatic Steatosis, Atherosclerosis, Gestational Diabetes | Endocrine, Metabolic, Hepatic, Musculoskeletal | Details IRTK/IRS/PI3K/Akt signaling, DAG-nPKC ectopic lipotoxicity, SIRT1 downregulation, and pathway-selective hepatic insulin resistance. |\n| /mechanisms/beta-cell-dysfunction-dedifferentiation/ | Pancreatic Beta-Cell Dysfunction, ER Stress, and Dedifferentiation | Type 1, Type 2, LADA | Metabolic Syndrome, Atherosclerosis, Autoimmune Insulitis | Endocrine, Metabolic, Immune | Connects biobank coding genetics, mitochondrial oxidative distress, NF-κB inflammatory signaling, and beta-cell apoptosis versus reversible dedifferentiation. |\n| /mechanisms/glycemic-variability-endothelium/ | Glycemic Variability and Endothelial Dysfunction | Type 1, Type 2, LADA | Diabetic Retinopathy, Diabetic Nephropathy, Atherosclerosis, Diabetic Neuropathy | Cardiovascular, Renal, Ocular, Endocrine | Delineates oscillating glucose cascades driving Complex III superoxide overproduction, eNOS uncoupling, postprandial beta-cell correlates, and inpatient morbidity. |\n| /mechanisms/hba1c-cgm-biomarkers/ | Glycemic Biomarkers (HbA1c Kinetics, Fructosamine) and CGM Metrics | Type 1, Type 2, General | Diabetic Retinopathy, Diabetic Kidney Disease, Diabetic Neuropathy, Cardiovascular Disease | Endocrine, Metabolic, Renal | Evaluates HbA1c glycation kinetics and confounders alongside CGM-derived Time in Range (TIR) and variability links to microvascular and macrovascular complications. |\n| /comorbidities/diabetic-retinopathy/ | Diabetic Retinopathy and Diabetic Macular Edema Pathophysiology | Type 1, Type 2 | Diabetic Macular Edema, Diabetic Kidney Disease, Cardiovascular Disease, Cognitive Decline | Ocular, Cardiovascular, Nervous | Explains retinal neurovascular unit degeneration preceding microvascular lesions, VEGF neovascularization, and paradoxical early worsening after rapid HbA1c drops. |\n| /comorbidities/diabetic-kidney-disease/ | Diabetic Kidney Disease (Nephropathy) Pathophysiology and Progression | Type 1, Type 2 | Cardiovascular Disease, End-Stage Renal Disease, Diabetic Retinopathy, Acute Hyperglycemic Crises | Renal, Cardiovascular, Metabolic | Covers albuminuric versus non-albuminuric DKD trajectories, eGFR/HbA1c monitoring biases, and SGLT2 attenuation of TNFR1, IL-6, MMP7, and FN1 biomarkers. |\n| /comorbidities/diabetic-peripheral-neuropathy/ | Diabetic Peripheral Neuropathy (DPN): Axonal, Schwann Cell, and Microvascular Injury | Type 1, Type 2 | Painful Diabetic Neuropathy, Peripheral Arterial Disease, Diabetic Foot Ulceration, Hypertriglyceridemia | Nervous, Cardiovascular, Metabolic | Contrasts T1D versus T2D glycemic trial outcomes, community painful neuropathy sign-symptom discordance, and triglyceride-linked sural nerve fiber loss. |\n| /comorbidities/cardiovascular-atherosclerosis/ | Diabetic Macrovascular Disease: Accelerated Atherosclerosis, CAD, and PAD | Type 1, Type 2 | Atherosclerotic Cardiovascular Disease, Heart Failure, Diabetic Kidney Disease, Peripheral Arterial Disease | Cardiovascular, Metabolic, Immune | Synthesizes cardiorenal mortality, non-glycemic SGLT2 hemodynamic protection, biobank genetics, and gut microbiota L-carnitine/TMAO atherogenesis. |\n| /comorbidities/autoimmune-thyroid-celiac-overlap/ | Autoimmune Thyroid and Celiac Disease Overlap in Diabetes | Type 1, LADA | Hashimoto's Thyroiditis, Graves' Disease, Celiac Disease, Autoimmune Polyglandular Syndrome | Endocrine, Immune, Metabolic, Gastrointestinal | Evaluates shared HLA-DR3/DQ2 genetic risk, polyautoimmunity prevalence, ADA classification consensus, and gut-driven glycemic instability. |\n| /comorbidities/acute-crises-dka-hhs/ | Acute Hyperglycemic Crises: DKA and HHS Pathophysiology | Type 1, Type 2 | Diabetic Ketoacidosis (DKA), Hyperosmolar Hyperglycemic State (HHS), Diabetic Kidney Disease, Ketosis-Prone Diabetes | Metabolic, Endocrine, Renal, Nervous | Contrasts insulinopenic ketogenesis in DKA, hyperosmolar HHS, SGLT2-associated euglycemic DKA, and CKD/endocrine metabolic amplifiers. |\n\n---\n\n## Detailed Index Entries\n\n### 1. [Type 1 Diabetes Autoimmune Staging, Insulitis, and Endotypes](/subtypes/type-1-autoimmune-staging/)\n- **Slug:** `/subtypes/type-1-autoimmune-staging/`\n- **Subtypes:** `Type 1`\n- **Correlated Conditions:** `Hashimoto's Thyroiditis`, `Celiac Disease`, `Diabetic Ketoacidosis (DKA)`, `Diabetic Retinopathy`\n- **Affected Systems:** `Endocrine`, `Immune`, `Metabolic`\n- **Key Concepts:** Adult-onset T1D incidence across 32 countries, T1DE1 vs. T1DE2 endotypes, $>40\\%$ adult misclassification as T2D, residual C-peptide persistence.\n- **Sources Cited:** Harding et al. (2022), Holt et al. (2021).\n\n### 2. [Type 2 Diabetes Phenotypic Clusters and Pathophysiological Heterogeneity](/subtypes/type-2-phenotypes-heterogeneity/)\n- **Slug:** `/subtypes/type-2-phenotypes-heterogeneity/`\n- **Subtypes:** `Type 2`\n- **Correlated Conditions:** `Diabetic Kidney Disease`, `MASLD / Hepatic Steatosis`, `Diabetic Retinopathy`, `Atherosclerosis`\n- **Affected Systems:** `Endocrine`, `Metabolic`, `Cardiovascular`, `Hepatic`\n- **Key Concepts:** IMI-RHAPSODY clusters (SIDD, SIRD, MOD, MD, MDH), PI3K/Akt & BCAA/DAG signatures, BRFSS disaggregated subgroup risk heterogeneity.\n- **Sources Cited:** Slieker et al. (2021a), Slieker et al. (2021b), Koyama et al. (2023).\n\n### 3. [Latent Autoimmune Diabetes in Adults (LADA) Pathophysiology](/subtypes/lada-pathophysiology/)\n- **Slug:** `/subtypes/lada-pathophysiology/`\n- **Subtypes:** `LADA`\n- **Correlated Conditions:** `Hashimoto's Thyroiditis`, `Celiac Disease`, `Autoimmune Polyglandular Syndrome`, `Metabolic Syndrome`\n- **Affected Systems:** `Endocrine`, `Immune`, `Metabolic`\n- **Key Concepts:** GAD65 autoantibody titers, C-peptide staging zones, Action LADA 3 metabolic syndrome exclusion of glucose, sitagliptin + insulin RCT meta-analysis.\n- **Sources Cited:** Buzzetti et al. (2020), Thunander et al. (2022), Hawa et al. (2009), Lin et al. (2022).\n\n### 4. [Gestational Diabetes Mellitus (GDM) Placental Physiology and Outcomes](/subtypes/gestational-diabetes-pathophysiology/)\n- **Slug:** `/subtypes/gestational-diabetes-pathophysiology/`\n- **Subtypes:** `Gestational`, `Type 2`\n- **Correlated Conditions:** `Fetal Macrosomia`, `Preeclampsia`, `Type 2 Diabetes`, `Cardiovascular Disease`\n- **Affected Systems:** `Endocrine`, `Metabolic`, `Reproductive`, `Cardiovascular`\n- **Key Concepts:** HAPO continuous risk gradient, IADPSG vs. two-step diagnostic criteria, French national perinatal outcomes ($n=796,346$), offspring adiposity programming.\n- **Sources Cited:** Sweeting et al. (2022), Sacks et al. (2012), Billionnet et al. (2017).\n\n### 5. [Prediabetes (IFG, IGT) Pathophysiology and Progression Trajectories](/subtypes/prediabetes-igt-ifg-progression/)\n- **Slug:** `/subtypes/prediabetes-igt-ifg-progression/`\n- **Subtypes:** `Prediabetes`, `Type 2`\n- **Correlated Conditions:** `Cardiovascular Disease`, `Chronic Kidney Disease`, `Heart Failure`, `Hypothyroidism`\n- **Affected Systems:** `Endocrine`, `Metabolic`, `Cardiovascular`\n- **Key Concepts:** IFG vs. IGT vs. HbA1c risk gradients, umbrella review mortality/complication SHRs, SUGAR-DM-HF reverse LV remodeling, thyroid-T2D prospective risk.\n- **Sources Cited:** Schlesinger et al. (2022), Lee et al. (2021), Roa Dueñas et al. (2022).\n\n### 6. [Insulin Receptor Signaling, PI3K/Akt, and Tissue-Specific Resistance](/mechanisms/insulin-signaling-and-resistance/)\n- **Slug:** `/mechanisms/insulin-signaling-and-resistance/`\n- **Subtypes:** `Type 2`, `Prediabetes`, `General`\n- **Correlated Conditions:** `Metabolic Syndrome`, `MASLD / Hepatic Steatosis`, `Atherosclerosis`, `Gestational Diabetes`\n- **Affected Systems:** `Endocrine`, `Metabolic`, `Hepatic`, `Musculoskeletal`\n- **Key Concepts:** IRTK/IRS/PI3K/Akt/GLUT4 cascade, DAG-nPKC inhibitory phosphorylation, pathway-selective hepatic insulin resistance, PBMC SIRT1 downregulation.\n- **Sources Cited:** Lee et al. (2022), Li et al. (2022), de Kreutzenberg et al. (2010).\n\n### 7. [Pancreatic Beta-Cell Dysfunction, ER Stress, and Dedifferentiation](/mechanisms/beta-cell-dysfunction-dedifferentiation/)\n- **Slug:** `/mechanisms/beta-cell-dysfunction-dedifferentiation/`\n- **Subtypes:** `Type 1`, `Type 2`, `LADA`\n- **Correlated Conditions:** `Metabolic Syndrome`, `Atherosclerosis`, `Autoimmune Insulitis`\n- **Affected Systems:** `Endocrine`, `Metabolic`, `Immune`\n- **Key Concepts:** FinnGen bottleneck coding variants, oxidative eustress vs. distress, canonical/non-canonical NF-κB signaling, apoptosis vs. reversible dedifferentiation.\n- **Sources Cited:** Kurki et al. (2023), Jomova et al. (2023), Guo et al. (2024).\n\n### 8. [Glycemic Variability and Endothelial Dysfunction](/mechanisms/glycemic-variability-endothelium/)\n- **Slug:** `/mechanisms/glycemic-variability-endothelium/`\n- **Subtypes:** `Type 1`, `Type 2`, `LADA`\n- **Correlated Conditions:** `Diabetic Retinopathy`, `Diabetic Nephropathy`, `Atherosclerosis`, `Diabetic Neuropathy`\n- **Affected Systems:** `Cardiovascular`, `Renal`, `Ocular`, `Endocrine`\n- **Key Concepts:** Mitochondrial Complex III superoxide, eNOS uncoupling, postprandial beta-cell dysfunction and MAGE, inpatient SD/CV mortality, GV intervention trial debate.\n- **Sources Cited:** Ceriello et al. (2008), Monnier et al. (2006), Kohnert et al. (2009), Mendez et al. (2013), Standl et al. (2011).\n\n### 9. [Glycemic Biomarkers (HbA1c Kinetics, Fructosamine) and CGM Metrics](/mechanisms/hba1c-cgm-biomarkers/)\n- **Slug:** `/mechanisms/hba1c-cgm-biomarkers/`\n- **Subtypes:** `Type 1`, `Type 2`, `General`\n- **Correlated Conditions:** `Diabetic Retinopathy`, `Diabetic Kidney Disease`, `Diabetic Neuropathy`, `Cardiovascular Disease`\n- **Affected Systems:** `Endocrine`, `Metabolic`, `Renal`\n- **Key Concepts:** HbA1c erythrocyte/hemoglobinopathy confounders, UKPDS vs. ACCORD/ADVANCE/VADT, CGM Time in Range (TIR) & SD links to microvascular/macrovascular endpoints.\n- **Sources Cited:** Yapanis et al. (2022), Yau et al. (2012), Inzucchi et al. (2012).\n\n### 10. [Diabetic Retinopathy and Diabetic Macular Edema Pathophysiology](/comorbidities/diabetic-retinopathy/)\n- **Slug:** `/comorbidities/diabetic-retinopathy/`\n- **Subtypes:** `Type 1`, `Type 2`\n- **Correlated Conditions:** `Diabetic Macular Edema`, `Diabetic Kidney Disease`, `Cardiovascular Disease`, `Cognitive Decline`\n- **Affected Systems:** `Ocular`, `Cardiovascular`, `Nervous`\n- **Key Concepts:** Retinal neurovascular unit (NVU) neurodegeneration, NPDR/PDR/DME progression, VEGF hyperpermeability, early worsening with rapid HbA1c drops in GLP-1RA CVOTs.\n- **Sources Cited:** Solomon et al. (2017), Bethel et al. (2021), Simó et al. (2018).\n\n### 11. [Diabetic Kidney Disease (Nephropathy) Pathophysiology and Progression](/comorbidities/diabetic-kidney-disease/)\n- **Slug:** `/comorbidities/diabetic-kidney-disease/`\n- **Subtypes:** `Type 1`, `Type 2`\n- **Correlated Conditions:** `Cardiovascular Disease`, `End-Stage Renal Disease`, `Diabetic Retinopathy`, `Acute Hyperglycemic Crises`\n- **Affected Systems:** `Renal`, `Cardiovascular`, `Metabolic`\n- **Key Concepts:** Albuminuric vs. non-albuminuric DKD, eGFR P30 & CKD HbA1c bias, canagliflozin reduction of TNFR1, IL-6, MMP7, and FN1 biomarkers.\n- **Sources Cited:** Tuttle et al. (2014), Heerspink et al. (2019).\n\n### 12. [Diabetic Peripheral Neuropathy (DPN): Axonal, Schwann Cell, and Microvascular Injury](/comorbidities/diabetic-peripheral-neuropathy/)\n- **Slug:** `/comorbidities/diabetic-peripheral-neuropathy/`\n- **Subtypes:** `Type 1`, `Type 2`\n- **Correlated Conditions:** `Painful Diabetic Neuropathy`, `Peripheral Arterial Disease`, `Diabetic Foot Ulceration`, `Hypertriglyceridemia`\n- **Affected Systems:** `Nervous`, `Cardiovascular`, `Metabolic`\n- **Key Concepts:** DSPN & CAN classification, T1D vs. T2D glycemic trial divergence, NWDFCS painful neuropathy sign-symptom discordance, triglycerides & sural nerve MFD loss.\n- **Sources Cited:** Pop-Busui et al. (2017), Abbott et al. (2011), Wiggin et al. (2009).\n\n### 13. [Diabetic Macrovascular Disease: Accelerated Atherosclerosis, CAD, and PAD](/comorbidities/cardiovascular-atherosclerosis/)\n- **Slug:** `/comorbidities/cardiovascular-atherosclerosis/`\n- **Subtypes:** `Type 1`, `Type 2`\n- **Correlated Conditions:** `Atherosclerotic Cardiovascular Disease`, `Heart Failure`, `Diabetic Kidney Disease`, `Peripheral Arterial Disease`\n- **Affected Systems:** `Cardiovascular`, `Metabolic`, `Immune`\n- **Key Concepts:** Cardiorenal mortality nexus, non-glycemic SGLT2 tubuloglomerular/hypoxia protection, gut microbiota L-carnitine/TMAO reverse cholesterol transport impairment, FinnGen genetics.\n- **Sources Cited:** Tuttle et al. (2021), Koeth et al. (2013), Kurki et al. (2023).\n\n### 14. [Autoimmune Thyroid and Celiac Disease Overlap in Diabetes](/comorbidities/autoimmune-thyroid-celiac-overlap/)\n- **Slug:** `/comorbidities/autoimmune-thyroid-celiac-overlap/`\n- **Subtypes:** `Type 1`, `LADA`\n- **Correlated Conditions:** `Hashimoto's Thyroiditis`, `Graves' Disease`, `Celiac Disease`, `Autoimmune Polyglandular Syndrome`\n- **Affected Systems:** `Endocrine`, `Immune`, `Metabolic`, `Gastrointestinal`\n- **Key Concepts:** Shared MHC Class II HLA-DR3/DQ2 alleles, ADA classification consensus, intestinal villous atrophy, carbohydrate absorption kinetics, thyroid glycemic flux.\n- **Sources Cited:** Roy et al. (2021), Pham-Short et al. (2023), ADA (2013a, 2013b, 2009).\n\n### 15. [Acute Hyperglycemic Crises: DKA and HHS Pathophysiology](/comorbidities/acute-crises-dka-hhs/)\n- **Slug:** `/comorbidities/acute-crises-dka-hhs/`\n- **Subtypes:** `Type 1`, `Type 2`\n- **Correlated Conditions:** `Diabetic Ketoacidosis (DKA)`, `Hyperosmolar Hyperglycemic State (HHS)`, `Diabetic Kidney Disease`, `Ketosis-Prone Diabetes`\n- **Affected Systems:** `Metabolic`, `Endocrine`, `Renal`, `Nervous`\n- **Key Concepts:** Insulinopenic ketogenesis in DKA, hyperosmolar non-ketotic HHS, SGLT2-associated euglycemic DKA, CKD/endocrine metabolic decompensation amplifiers.\n- **Sources Cited:** Davies et al. (2022), de Boer et al. (2022), ADA (2013).\n",
+  "catalog": "---\ntitle: \"Master Literature Catalog\"\ndescription: \"Deterministic master index of curated literature articles in the diabetes archive.\"\n---\n\n# Master Literature Catalog\n\nThis catalog is the central machine-readable and human-navigable registry of all curated literature reviews and syntheses contained in this archive. It is utilized by local curation tools and the AI Librarian engine for deterministic routing.\n\n| Slug | Title | Subtypes | Conditions | Systems | Summary |\n|---|---|---|---|---|---|\n| /subtypes/type-1-autoimmune-staging/ | Type 1 Diabetes Autoimmune Staging, Insulitis, and Endotypes | Type 1 | Hashimoto's Thyroiditis, Celiac Disease, Diabetic Ketoacidosis (DKA), Diabetic Retinopathy | Endocrine, Immune, Metabolic | Synthesizes global adult-onset T1D epidemiology across 32 countries, pediatric versus adult endotypes, and high adult misclassification rates. |\n| /subtypes/type-2-phenotypes-heterogeneity/ | Type 2 Diabetes Phenotypic Clusters and Pathophysiological Heterogeneity | Type 2 | Diabetic Kidney Disease, MASLD / Hepatic Steatosis, Diabetic Retinopathy, Atherosclerosis | Endocrine, Metabolic, Cardiovascular, Hepatic | Cross-validates five clinical T2D clusters (SIDD, SIRD, MOD, MD, MDH), multi-omic signatures, and disaggregated demographic risk profiles. |\n| /subtypes/lada-pathophysiology/ | Latent Autoimmune Diabetes in Adults (LADA) Pathophysiology | LADA | Hashimoto's Thyroiditis, Celiac Disease, Autoimmune Polyglandular Syndrome, Metabolic Syndrome | Endocrine, Immune, Metabolic | Characterizes adult-onset autoimmune beta-cell loss with GAD65 autoantibodies, slower C-peptide decline, and lower metabolic syndrome prevalence than T2D. |\n| /subtypes/gestational-diabetes-pathophysiology/ | Gestational Diabetes Mellitus (GDM) Placental Physiology and Outcomes | Gestational, Type 2 | Fetal Macrosomia, Preeclampsia, Type 2 Diabetes, Cardiovascular Disease | Endocrine, Metabolic, Reproductive, Cardiovascular | Examines placental insulin resistance, continuous HAPO glycemic risk gradients, IADPSG diagnostic variation, perinatal outcomes, and intergenerational cardiometabolic programming. |\n| /subtypes/prediabetes-igt-ifg-progression/ | Prediabetes (IFG, IGT) Pathophysiology and Progression Trajectories | Prediabetes, Type 2 | Cardiovascular Disease, Chronic Kidney Disease, Heart Failure, Hypothyroidism | Endocrine, Metabolic, Cardiovascular | Compares IFG, IGT, and HbA1c prediabetes definitions, excess cardiorenal and cancer risks, SGLT2 cardiac remodeling, and thyroid progression associations. |\n| /mechanisms/insulin-signaling-and-resistance/ | Insulin Receptor Signaling, PI3K/Akt, and Tissue-Specific Resistance | Type 2, Prediabetes, General | Metabolic Syndrome, MASLD / Hepatic Steatosis, Atherosclerosis, Gestational Diabetes | Endocrine, Metabolic, Hepatic, Musculoskeletal | Details IRTK/IRS/PI3K/Akt signaling, DAG-nPKC ectopic lipotoxicity, SIRT1 downregulation, and pathway-selective hepatic insulin resistance. |\n| /mechanisms/beta-cell-dysfunction-dedifferentiation/ | Pancreatic Beta-Cell Dysfunction, ER Stress, and Dedifferentiation | Type 1, Type 2, LADA | Metabolic Syndrome, Atherosclerosis, Autoimmune Insulitis | Endocrine, Metabolic, Immune | Connects biobank coding genetics, mitochondrial oxidative distress, NF-κB inflammatory signaling, and beta-cell apoptosis versus reversible dedifferentiation. |\n| /mechanisms/glycemic-variability-endothelium/ | Glycemic Variability and Endothelial Dysfunction | Type 1, Type 2, LADA | Diabetic Retinopathy, Diabetic Nephropathy, Atherosclerosis, Diabetic Neuropathy | Cardiovascular, Renal, Ocular, Endocrine | Delineates oscillating glucose cascades driving Complex III superoxide overproduction, eNOS uncoupling, postprandial beta-cell correlates, and inpatient morbidity. |\n| /mechanisms/hba1c-cgm-biomarkers/ | Glycemic Biomarkers (HbA1c Kinetics, Fructosamine) and CGM Metrics | Type 1, Type 2, General | Diabetic Retinopathy, Diabetic Kidney Disease, Diabetic Neuropathy, Cardiovascular Disease | Endocrine, Metabolic, Renal | Evaluates HbA1c glycation kinetics and confounders alongside CGM-derived Time in Range (TIR) and variability links to microvascular and macrovascular complications. |\n| /comorbidities/diabetic-retinopathy/ | Diabetic Retinopathy and Diabetic Macular Edema Pathophysiology | Type 1, Type 2 | Diabetic Macular Edema, Diabetic Kidney Disease, Cardiovascular Disease, Cognitive Decline | Ocular, Cardiovascular, Nervous | Explains retinal neurovascular unit degeneration preceding microvascular lesions, VEGF neovascularization, and paradoxical early worsening after rapid HbA1c drops. |\n| /comorbidities/diabetic-kidney-disease/ | Diabetic Kidney Disease (Nephropathy) Pathophysiology and Progression | Type 1, Type 2 | Cardiovascular Disease, End-Stage Renal Disease, Diabetic Retinopathy, Acute Hyperglycemic Crises | Renal, Cardiovascular, Metabolic | Covers albuminuric versus non-albuminuric DKD trajectories, eGFR/HbA1c monitoring biases, and SGLT2 attenuation of TNFR1, IL-6, MMP7, and FN1 biomarkers. |\n| /comorbidities/diabetic-peripheral-neuropathy/ | Diabetic Peripheral Neuropathy (DPN): Axonal, Schwann Cell, and Microvascular Injury | Type 1, Type 2 | Painful Diabetic Neuropathy, Peripheral Arterial Disease, Diabetic Foot Ulceration, Hypertriglyceridemia | Nervous, Cardiovascular, Metabolic | Contrasts T1D versus T2D glycemic trial outcomes, community painful neuropathy sign-symptom discordance, and triglyceride-linked sural nerve fiber loss. |\n| /comorbidities/cardiovascular-atherosclerosis/ | Diabetic Macrovascular Disease: Accelerated Atherosclerosis, CAD, and PAD | Type 1, Type 2 | Atherosclerotic Cardiovascular Disease, Heart Failure, Diabetic Kidney Disease, Peripheral Arterial Disease | Cardiovascular, Metabolic, Immune | Synthesizes cardiorenal mortality, non-glycemic SGLT2 hemodynamic protection, biobank genetics, and gut microbiota L-carnitine/TMAO atherogenesis. |\n| /comorbidities/autoimmune-thyroid-celiac-overlap/ | Autoimmune Thyroid and Celiac Disease Overlap in Diabetes | Type 1, LADA | Hashimoto's Thyroiditis, Graves' Disease, Celiac Disease, Autoimmune Polyglandular Syndrome | Endocrine, Immune, Metabolic, Gastrointestinal | Evaluates shared HLA-DR3/DQ2 genetic risk, polyautoimmunity prevalence, ADA classification consensus, and gut-driven glycemic instability. |\n| /comorbidities/acute-crises-dka-hhs/ | Acute Hyperglycemic Crises: DKA and HHS Pathophysiology | Type 1, Type 2 | Diabetic Ketoacidosis (DKA), Hyperosmolar Hyperglycemic State (HHS), Diabetic Kidney Disease, Ketosis-Prone Diabetes | Metabolic, Endocrine, Renal, Nervous | Contrasts insulinopenic ketogenesis in DKA, hyperosmolar HHS, SGLT2-associated euglycemic DKA, and CKD/endocrine metabolic amplifiers. |\n\n---\n\n## Detailed Index Entries\n\n### 1. [Type 1 Diabetes Autoimmune Staging, Insulitis, and Endotypes](/subtypes/type-1-autoimmune-staging/)\n- **Slug:** `/subtypes/type-1-autoimmune-staging/`\n- **Subtypes:** `Type 1`\n- **Correlated Conditions:** `Hashimoto's Thyroiditis`, `Celiac Disease`, `Diabetic Ketoacidosis (DKA)`, `Diabetic Retinopathy`\n- **Affected Systems:** `Endocrine`, `Immune`, `Metabolic`\n- **Key Concepts:** Adult-onset T1D incidence across 32 countries, T1DE1 vs. T1DE2 endotypes, $>40\\%$ adult misclassification as T2D, residual C-peptide persistence.\n- **Everyday Search Terms:** Type 1 diabetes in adults, misdiagnosed as Type 2, autoimmune diabetes stages, immune system attacking pancreas, C-peptide blood test, juvenile vs adult Type 1.\n- **Sources Cited:** Harding et al. (2022), Holt et al. (2021).\n\n### 2. [Type 2 Diabetes Phenotypic Clusters and Pathophysiological Heterogeneity](/subtypes/type-2-phenotypes-heterogeneity/)\n- **Slug:** `/subtypes/type-2-phenotypes-heterogeneity/`\n- **Subtypes:** `Type 2`\n- **Correlated Conditions:** `Diabetic Kidney Disease`, `MASLD / Hepatic Steatosis`, `Diabetic Retinopathy`, `Atherosclerosis`\n- **Affected Systems:** `Endocrine`, `Metabolic`, `Cardiovascular`, `Hepatic`\n- **Key Concepts:** IMI-RHAPSODY clusters (SIDD, SIRD, MOD, MD, MDH), PI3K/Akt & BCAA/DAG signatures, BRFSS disaggregated subgroup risk heterogeneity.\n- **Everyday Search Terms:** types of Type 2 diabetes, why Type 2 diabetes is different for everyone, insulin resistant vs low insulin Type 2, fatty liver and Type 2 diabetes, diabetes subgroups.\n- **Sources Cited:** Slieker et al. (2021a), Slieker et al. (2021b), Koyama et al. (2023).\n\n### 3. [Latent Autoimmune Diabetes in Adults (LADA) Pathophysiology](/subtypes/lada-pathophysiology/)\n- **Slug:** `/subtypes/lada-pathophysiology/`\n- **Subtypes:** `LADA`\n- **Correlated Conditions:** `Hashimoto's Thyroiditis`, `Celiac Disease`, `Autoimmune Polyglandular Syndrome`, `Metabolic Syndrome`\n- **Affected Systems:** `Endocrine`, `Immune`, `Metabolic`\n- **Key Concepts:** GAD65 autoantibody titers, C-peptide staging zones, Action LADA 3 metabolic syndrome exclusion of glucose, sitagliptin + insulin RCT meta-analysis.\n- **Everyday Search Terms:** Type 1.5 diabetes, LADA diabetes, adult onset Type 1 misdiagnosed as Type 2, GAD65 antibody test, slowly developing autoimmune diabetes, when do LADA patients need insulin.\n- **Sources Cited:** Buzzetti et al. (2020), Thunander et al. (2022), Hawa et al. (2009), Lin et al. (2022).\n\n### 4. [Gestational Diabetes Mellitus (GDM) Placental Physiology and Outcomes](/subtypes/gestational-diabetes-pathophysiology/)\n- **Slug:** `/subtypes/gestational-diabetes-pathophysiology/`\n- **Subtypes:** `Gestational`, `Type 2`\n- **Correlated Conditions:** `Fetal Macrosomia`, `Preeclampsia`, `Type 2 Diabetes`, `Cardiovascular Disease`\n- **Affected Systems:** `Endocrine`, `Metabolic`, `Reproductive`, `Cardiovascular`\n- **Key Concepts:** HAPO continuous risk gradient, IADPSG vs. two-step diagnostic criteria, French national perinatal outcomes ($n=796,346$), offspring adiposity programming.\n- **Everyday Search Terms:** diabetes during pregnancy, gestational diabetes, high blood sugar while pregnant, placenta insulin resistance, pregnancy glucose test, Type 2 risk after pregnancy.\n- **Sources Cited:** Sweeting et al. (2022), Sacks et al. (2012), Billionnet et al. (2017).\n\n### 5. [Prediabetes (IFG, IGT) Pathophysiology and Progression Trajectories](/subtypes/prediabetes-igt-ifg-progression/)\n- **Slug:** `/subtypes/prediabetes-igt-ifg-progression/`\n- **Subtypes:** `Prediabetes`, `Type 2`\n- **Correlated Conditions:** `Cardiovascular Disease`, `Chronic Kidney Disease`, `Heart Failure`, `Hypothyroidism`\n- **Affected Systems:** `Endocrine`, `Metabolic`, `Cardiovascular`\n- **Key Concepts:** IFG vs. IGT vs. HbA1c risk gradients, umbrella review mortality/complication SHRs, SUGAR-DM-HF reverse LV remodeling, thyroid-T2D prospective risk.\n- **Everyday Search Terms:** prediabetes, borderline diabetes, high fasting blood sugar, blood sugar spike after meals, does prediabetes turn into Type 2, heart risk with prediabetes.\n- **Sources Cited:** Schlesinger et al. (2022), Lee et al. (2021), Roa Dueñas et al. (2022).\n\n### 6. [Insulin Receptor Signaling, PI3K/Akt, and Tissue-Specific Resistance](/mechanisms/insulin-signaling-and-resistance/)\n- **Slug:** `/mechanisms/insulin-signaling-and-resistance/`\n- **Subtypes:** `Type 2`, `Prediabetes`, `General`\n- **Correlated Conditions:** `Metabolic Syndrome`, `MASLD / Hepatic Steatosis`, `Atherosclerosis`, `Gestational Diabetes`\n- **Affected Systems:** `Endocrine`, `Metabolic`, `Hepatic`, `Musculoskeletal`\n- **Key Concepts:** IRTK/IRS/PI3K/Akt/GLUT4 cascade, DAG-nPKC inhibitory phosphorylation, pathway-selective hepatic insulin resistance, PBMC SIRT1 downregulation.\n- **Everyday Search Terms:** what is insulin resistance, why cells stop responding to insulin, fat in liver and muscles, insulin signaling explained, metabolic syndrome, how insulin unlocks cells for sugar.\n- **Sources Cited:** Lee et al. (2022), Li et al. (2022), de Kreutzenberg et al. (2010).\n\n### 7. [Pancreatic Beta-Cell Dysfunction, ER Stress, and Dedifferentiation](/mechanisms/beta-cell-dysfunction-dedifferentiation/)\n- **Slug:** `/mechanisms/beta-cell-dysfunction-dedifferentiation/`\n- **Subtypes:** `Type 1`, `Type 2`, `LADA`\n- **Correlated Conditions:** `Metabolic Syndrome`, `Atherosclerosis`, `Autoimmune Insulitis`\n- **Affected Systems:** `Endocrine`, `Metabolic`, `Immune`\n- **Key Concepts:** FinnGen bottleneck coding variants, oxidative eustress vs. distress, canonical/non-canonical NF-κB signaling, apoptosis vs. reversible dedifferentiation.\n- **Everyday Search Terms:** pancreas beta cells, why the pancreas stops making insulin, beta cell burnout, can beta cells recover, pancreas inflammation and oxidative stress.\n- **Sources Cited:** Kurki et al. (2023), Jomova et al. (2023), Guo et al. (2024).\n\n### 8. [Glycemic Variability and Endothelial Dysfunction](/mechanisms/glycemic-variability-endothelium/)\n- **Slug:** `/mechanisms/glycemic-variability-endothelium/`\n- **Subtypes:** `Type 1`, `Type 2`, `LADA`\n- **Correlated Conditions:** `Diabetic Retinopathy`, `Diabetic Nephropathy`, `Atherosclerosis`, `Diabetic Neuropathy`\n- **Affected Systems:** `Cardiovascular`, `Renal`, `Ocular`, `Endocrine`\n- **Key Concepts:** Mitochondrial Complex III superoxide, eNOS uncoupling, postprandial beta-cell dysfunction and MAGE, inpatient SD/CV mortality, GV intervention trial debate.\n- **Everyday Search Terms:** blood sugar spikes and crashes, blood sugar roller coaster, glucose swings and blood vessels, why spikes matter even with good A1c, endothelial damage from sugar swings.\n- **Sources Cited:** Ceriello et al. (2008), Monnier et al. (2006), Kohnert et al. (2009), Mendez et al. (2013), Standl et al. (2011).\n\n### 9. [Glycemic Biomarkers (HbA1c Kinetics, Fructosamine) and CGM Metrics](/mechanisms/hba1c-cgm-biomarkers/)\n- **Slug:** `/mechanisms/hba1c-cgm-biomarkers/`\n- **Subtypes:** `Type 1`, `Type 2`, `General`\n- **Correlated Conditions:** `Diabetic Retinopathy`, `Diabetic Kidney Disease`, `Diabetic Neuropathy`, `Cardiovascular Disease`\n- **Affected Systems:** `Endocrine`, `Metabolic`, `Renal`\n- **Key Concepts:** HbA1c erythrocyte/hemoglobinopathy confounders, UKPDS vs. ACCORD/ADVANCE/VADT, CGM Time in Range (TIR) & SD links to microvascular/macrovascular endpoints.\n- **Everyday Search Terms:** what is A1c, HbA1c blood test explained, continuous glucose monitor CGM, Time in Range TIR, when is A1c inaccurate, anemia and A1c, fructosamine test.\n- **Sources Cited:** Yapanis et al. (2022), Yau et al. (2012), Inzucchi et al. (2012).\n\n### 10. [Diabetic Retinopathy and Diabetic Macular Edema Pathophysiology](/comorbidities/diabetic-retinopathy/)\n- **Slug:** `/comorbidities/diabetic-retinopathy/`\n- **Subtypes:** `Type 1`, `Type 2`\n- **Correlated Conditions:** `Diabetic Macular Edema`, `Diabetic Kidney Disease`, `Cardiovascular Disease`, `Cognitive Decline`\n- **Affected Systems:** `Ocular`, `Cardiovascular`, `Nervous`\n- **Key Concepts:** Retinal neurovascular unit (NVU) neurodegeneration, NPDR/PDR/DME progression, VEGF hyperpermeability, early worsening with rapid HbA1c drops in GLP-1RA CVOTs.\n- **Everyday Search Terms:** diabetes eye damage, blurry vision from diabetes, diabetic retinopathy, macular edema swelling in eye, vision changes when lowering A1c fast, diabetes and blindness.\n- **Sources Cited:** Solomon et al. (2017), Bethel et al. (2021), Simó et al. (2018).\n\n### 11. [Diabetic Kidney Disease (Nephropathy) Pathophysiology and Progression](/comorbidities/diabetic-kidney-disease/)\n- **Slug:** `/comorbidities/diabetic-kidney-disease/`\n- **Subtypes:** `Type 1`, `Type 2`\n- **Correlated Conditions:** `Cardiovascular Disease`, `End-Stage Renal Disease`, `Diabetic Retinopathy`, `Acute Hyperglycemic Crises`\n- **Affected Systems:** `Renal`, `Cardiovascular`, `Metabolic`\n- **Key Concepts:** Albuminuric vs. non-albuminuric DKD, eGFR P30 & CKD HbA1c bias, canagliflozin reduction of TNFR1, IL-6, MMP7, and FN1 biomarkers.\n- **Everyday Search Terms:** diabetes kidney damage, protein in urine albumin, diabetic nephropathy, eGFR kidney function test, kidney failure from diabetes, how SGLT2 protects kidneys.\n- **Sources Cited:** Tuttle et al. (2014), Heerspink et al. (2019).\n\n### 12. [Diabetic Peripheral Neuropathy (DPN): Axonal, Schwann Cell, and Microvascular Injury](/comorbidities/diabetic-peripheral-neuropathy/)\n- **Slug:** `/comorbidities/diabetic-peripheral-neuropathy/`\n- **Subtypes:** `Type 1`, `Type 2`\n- **Correlated Conditions:** `Painful Diabetic Neuropathy`, `Peripheral Arterial Disease`, `Diabetic Foot Ulceration`, `Hypertriglyceridemia`\n- **Affected Systems:** `Nervous`, `Cardiovascular`, `Metabolic`\n- **Key Concepts:** DSPN & CAN classification, T1D vs. T2D glycemic trial divergence, NWDFCS painful neuropathy sign-symptom discordance, triglycerides & sural nerve MFD loss.\n- **Everyday Search Terms:** tingling feet diabetes, numb toes and nerve pain, diabetic neuropathy, burning feet at night, foot ulcers and nerve damage, triglycerides and nerve loss.\n- **Sources Cited:** Pop-Busui et al. (2017), Abbott et al. (2011), Wiggin et al. (2009).\n\n### 13. [Diabetic Macrovascular Disease: Accelerated Atherosclerosis, CAD, and PAD](/comorbidities/cardiovascular-atherosclerosis/)\n- **Slug:** `/comorbidities/cardiovascular-atherosclerosis/`\n- **Subtypes:** `Type 1`, `Type 2`\n- **Correlated Conditions:** `Atherosclerotic Cardiovascular Disease`, `Heart Failure`, `Diabetic Kidney Disease`, `Peripheral Arterial Disease`\n- **Affected Systems:** `Cardiovascular`, `Metabolic`, `Immune`\n- **Key Concepts:** Cardiorenal mortality nexus, non-glycemic SGLT2 tubuloglomerular/hypoxia protection, gut microbiota L-carnitine/TMAO reverse cholesterol transport impairment, FinnGen genetics.\n- **Everyday Search Terms:** diabetes heart disease, clogged arteries and diabetes, heart failure and diabetes, poor circulation in legs PAD, gut bacteria TMAO and heart risk.\n- **Sources Cited:** Tuttle et al. (2021), Koeth et al. (2013), Kurki et al. (2023).\n\n### 14. [Autoimmune Thyroid and Celiac Disease Overlap in Diabetes](/comorbidities/autoimmune-thyroid-celiac-overlap/)\n- **Slug:** `/comorbidities/autoimmune-thyroid-celiac-overlap/`\n- **Subtypes:** `Type 1`, `LADA`\n- **Correlated Conditions:** `Hashimoto's Thyroiditis`, `Graves' Disease`, `Celiac Disease`, `Autoimmune Polyglandular Syndrome`\n- **Affected Systems:** `Endocrine`, `Immune`, `Metabolic`, `Gastrointestinal`\n- **Key Concepts:** Shared MHC Class II HLA-DR3/DQ2 alleles, ADA classification consensus, intestinal villous atrophy, carbohydrate absorption kinetics, thyroid glycemic flux.\n- **Everyday Search Terms:** thyroid disease and Type 1 diabetes, Hashimoto thyroiditis and diabetes, celiac disease gluten and diabetes, autoimmune diseases that happen together, unexplained low blood sugar with celiac.\n- **Sources Cited:** Roy et al. (2021), Pham-Short et al. (2023), ADA (2013a, 2013b, 2009).\n\n### 15. [Acute Hyperglycemic Crises: DKA and HHS Pathophysiology](/comorbidities/acute-crises-dka-hhs/)\n- **Slug:** `/comorbidities/acute-crises-dka-hhs/`\n- **Subtypes:** `Type 1`, `Type 2`\n- **Correlated Conditions:** `Diabetic Ketoacidosis (DKA)`, `Hyperosmolar Hyperglycemic State (HHS)`, `Diabetic Kidney Disease`, `Ketosis-Prone Diabetes`\n- **Affected Systems:** `Metabolic`, `Endocrine`, `Renal`, `Nervous`\n- **Key Concepts:** Insulinopenic ketogenesis in DKA, hyperosmolar non-ketotic HHS, SGLT2-associated euglycemic DKA, CKD/endocrine metabolic decompensation amplifiers.\n- **Everyday Search Terms:** what is DKA, diabetic ketoacidosis explained, what are ketones, difference between DKA and HHS, hyperosmolar crisis, euglycemic DKA with SGLT2, acid in the blood from diabetes.\n- **Sources Cited:** Davies et al. (2022), de Boer et al. (2022), ADA (2013).\n",
   "articles": {
     "/subtypes/gestational-diabetes-pathophysiology/": {
       "slug": "/subtypes/gestational-diabetes-pathophysiology/",
       "title": "Gestational Diabetes Mellitus (GDM) Placental Physiology and Outcomes",
+      "plain_summary": {
+        "overview": "Gestational diabetes is high blood sugar that first appears during pregnancy. Hormones from the placenta naturally make the body more resistant to insulin so the baby gets enough fuel, and gestational diabetes develops when the pancreas cannot keep up with that extra demand.",
+        "key_takeaways": [
+          "A large multinational study (HAPO) showed pregnancy blood sugar risk rises smoothly on a continuous scale rather than at one sharp cutoff.",
+          "Different regions use either a one-step or two-step sugar drink test, which changes how many mild cases are diagnosed.",
+          "Data from nearly 800,000 births in France linked gestational diabetes to higher odds of larger newborns, C-sections, and high blood pressure during pregnancy.",
+          "Blood sugar usually returns to normal after delivery, but gestational diabetes signals a higher long-term chance of developing Type 2 diabetes later in life."
+        ],
+        "everyday_terms": [
+          "diabetes during pregnancy",
+          "gestational diabetes",
+          "high blood sugar while pregnant",
+          "placenta insulin resistance",
+          "pregnancy glucose test",
+          "Type 2 risk after pregnancy"
+        ]
+      },
       "sources": [
         {
           "title": "A Clinical Update on Gestational Diabetes Mellitus",
@@ -35,6 +52,23 @@
     "/subtypes/lada-pathophysiology/": {
       "slug": "/subtypes/lada-pathophysiology/",
       "title": "Latent Autoimmune Diabetes in Adults (LADA) Pathophysiology",
+      "plain_summary": {
+        "overview": "LADA (often called Type 1.5 diabetes) is a slower-moving form of autoimmune diabetes that starts in adulthood. Because it develops gradually without needing insulin right away, it is commonly mistaken for Type 2 diabetes early on.",
+        "key_takeaways": [
+          "LADA accounts for roughly 2% to 12% of adult-onset diabetes cases and is most often identified by GAD65 immune antibodies in the blood.",
+          "Natural insulin output (measured by C-peptide) declines slowly over years (median ~5.4 years in a 10-year study), rather than within months like classic childhood Type 1.",
+          "Higher GAD65 antibody levels are linked to a faster drop in insulin production, while lower levels can resemble Type 2 diabetes.",
+          "People with LADA share genetic markers with autoimmune thyroid and celiac disease."
+        ],
+        "everyday_terms": [
+          "Type 1.5 diabetes",
+          "LADA diabetes",
+          "adult onset Type 1 misdiagnosed as Type 2",
+          "GAD65 antibody test",
+          "slowly developing autoimmune diabetes",
+          "when do LADA patients need insulin"
+        ]
+      },
       "sources": [
         {
           "title": "Management of Latent Autoimmune Diabetes in Adults: A Consensus Statement From an International Expert Panel",
@@ -74,6 +108,23 @@
     "/subtypes/prediabetes-igt-ifg-progression/": {
       "slug": "/subtypes/prediabetes-igt-ifg-progression/",
       "title": "Prediabetes (IFG, IGT) Pathophysiology and Progression Trajectories",
+      "plain_summary": {
+        "overview": "Prediabetes means blood sugar is higher than normal but not yet high enough to be diagnosed as Type 2 diabetes. Research shows it is not just a harmless waiting room—subtle blood vessel and kidney stress can already begin at this stage.",
+        "key_takeaways": [
+          "Prediabetes can show up as high fasting morning sugar (impaired fasting glucose), high sugar 2 hours after a sweet drink (impaired glucose tolerance), or an A1c between 5.7% and 6.4%.",
+          "A major review of 95 meta-analyses linked prediabetes—especially high post-meal sugar—to higher risks of heart disease, stroke, and chronic kidney disease.",
+          "In a 36-week clinical trial of patients with heart failure (including 22% with prediabetes), empagliflozin helped shrink enlarged heart chambers.",
+          "An underactive thyroid (hypothyroidism) was linked to a higher chance of progressing to Type 2 diabetes across 176,788 study participants."
+        ],
+        "everyday_terms": [
+          "prediabetes",
+          "borderline diabetes",
+          "high fasting blood sugar",
+          "blood sugar spike after meals",
+          "does prediabetes turn into Type 2",
+          "heart risk with prediabetes"
+        ]
+      },
       "sources": [
         {
           "title": "Prediabetes and risk of mortality, diabetes-related complications and comorbidities: umbrella review of meta-analyses of prospective studies",
@@ -105,6 +156,23 @@
     "/subtypes/type-1-autoimmune-staging/": {
       "slug": "/subtypes/type-1-autoimmune-staging/",
       "title": "Type 1 Diabetes Autoimmune Staging, Insulitis, and Endotypes",
+      "plain_summary": {
+        "overview": "Type 1 diabetes happens when the body's immune system mistakenly attacks the pancreas cells that make insulin. Although often thought of as a childhood condition, new cases happen throughout adulthood and are frequently misidentified as Type 2 diabetes at first.",
+        "key_takeaways": [
+          "Autoimmune changes begin silently in stages (antibodies first, then mild blood sugar shifts) before high blood sugar symptoms appear.",
+          "More than 40% of adults who develop Type 1 diabetes after age 30 are initially misdiagnosed with Type 2 diabetes.",
+          "Adults often experience a slower loss of natural insulin production (measured by C-peptide) than young children.",
+          "Having Type 1 diabetes raises the chance of other immune conditions, especially thyroid and celiac disease."
+        ],
+        "everyday_terms": [
+          "Type 1 diabetes in adults",
+          "misdiagnosed as Type 2",
+          "autoimmune diabetes stages",
+          "immune system attacking pancreas",
+          "C-peptide blood test",
+          "juvenile vs adult Type 1"
+        ]
+      },
       "sources": [
         {
           "title": "The Incidence of Adult-Onset Type 1 Diabetes: A Systematic Review From 32 Countries and Regions",
@@ -128,6 +196,22 @@
     "/subtypes/type-2-phenotypes-heterogeneity/": {
       "slug": "/subtypes/type-2-phenotypes-heterogeneity/",
       "title": "Type 2 Diabetes Phenotypic Clusters and Pathophysiological Heterogeneity",
+      "plain_summary": {
+        "overview": "Type 2 diabetes is not a single identical condition for everyone. Large research studies show people fall into distinct patterns—some mainly struggle to make enough insulin, while others mainly struggle with how strongly their body resists insulin.",
+        "key_takeaways": [
+          "European studies of 15,940 adults grouped Type 2 diabetes into five clusters, including insulin-deficient (SIDD), insulin-resistant (SIRD), obesity-related (MOD), and milder age-related forms.",
+          "People in the insulin-resistant group face higher rates of fatty liver and faster kidney strain, even if their A1c starts lower.",
+          "People in the insulin-deficient group tend to need insulin sooner despite lower body weight.",
+          "U.S. survey data across 3.4 million adults show risk factors like weight thresholds and blood pressure differ widely across specific ethnic subgroups."
+        ],
+        "everyday_terms": [
+          "types of Type 2 diabetes",
+          "why Type 2 diabetes is different for everyone",
+          "insulin resistant vs low insulin Type 2",
+          "fatty liver and Type 2 diabetes",
+          "diabetes subgroups"
+        ]
+      },
       "sources": [
         {
           "title": "Replication and cross-validation of type 2 diabetes subtypes based on clinical variables: an IMI-RHAPSODY study",
@@ -159,6 +243,22 @@
     "/mechanisms/beta-cell-dysfunction-dedifferentiation/": {
       "slug": "/mechanisms/beta-cell-dysfunction-dedifferentiation/",
       "title": "Pancreatic Beta-Cell Dysfunction, ER Stress, and Dedifferentiation",
+      "plain_summary": {
+        "overview": "Pancreatic beta cells are the tiny hormone factories in the pancreas that sense blood sugar and release insulin. Overwork, immune attack, and chemical stress inside these cells can cause them to wear down, lose their specialized identity, or die off.",
+        "key_takeaways": [
+          "Large genetic studies (such as FinnGen with 224,737 participants) show inherited gene differences influence how well beta cells handle long-term metabolic stress.",
+          "Beta cells naturally have low levels of internal antioxidant defenses, making them vulnerable when high sugar and fats overload their energy-making mitochondria.",
+          "Inflammatory signals (especially the NF-κB pathway) link immune attacks in Type 1 diabetes and metabolic stress in Type 2 diabetes.",
+          "Not all lost insulin production means dead cells: some stressed beta cells enter a reversible 'dedifferentiated' standby state early on."
+        ],
+        "everyday_terms": [
+          "pancreas beta cells",
+          "why the pancreas stops making insulin",
+          "beta cell burnout",
+          "can beta cells recover",
+          "pancreas inflammation and oxidative stress"
+        ]
+      },
       "sources": [
         {
           "title": "FinnGen provides genetic insights from a well-phenotyped isolated population",
@@ -190,6 +290,22 @@
     "/mechanisms/glycemic-variability-endothelium/": {
       "slug": "/mechanisms/glycemic-variability-endothelium/",
       "title": "Glycemic Variability and Endothelial Dysfunction",
+      "plain_summary": {
+        "overview": "Two people can have the same 3-month average blood sugar (A1c), yet one may experience big daily roller-coaster spikes and crashes. Lab and clinical studies show sharp blood sugar swings generate extra stress inside the delicate inner lining of blood vessels.",
+        "key_takeaways": [
+          "In controlled human clamp experiments, swinging blood sugar triggered more blood vessel stress and free-radical byproducts than steady high sugar at the same average.",
+          "Glucose swings overwork cell power plants (mitochondria), reducing nitric oxide—the signal blood vessels need to relax smoothly.",
+          "In hospitalized non-ICU patients, wider daily blood sugar swings were linked to longer hospital stays and higher low-blood-sugar risk.",
+          "Scientists still debate how much targeting swings alone—beyond lowering overall A1c—reduces long-term heart events in clinical trials."
+        ],
+        "everyday_terms": [
+          "blood sugar spikes and crashes",
+          "blood sugar roller coaster",
+          "glucose swings and blood vessels",
+          "why spikes matter even with good A1c",
+          "endothelial damage from sugar swings"
+        ]
+      },
       "sources": [
         {
           "title": "Oscillating glucose is more deleterious to endothelial function and oxidative stress than mean glucose in humans",
@@ -237,6 +353,24 @@
     "/mechanisms/hba1c-cgm-biomarkers/": {
       "slug": "/mechanisms/hba1c-cgm-biomarkers/",
       "title": "Glycemic Biomarkers (HbA1c Kinetics, Fructosamine) and CGM Metrics",
+      "plain_summary": {
+        "overview": "HbA1c measures how much sugar has stuck to red blood cells over roughly 3 months, while continuous glucose monitors (CGMs) track sugar every few minutes day and night. Together they reveal both the long-term average and how smoothly blood sugar stays in a healthy range.",
+        "key_takeaways": [
+          "Higher A1c strongly predicts long-term eye and kidney risk, though very aggressive lowering below 6%–6.5% raised severe low-blood-sugar risk in older high-risk trials.",
+          "Conditions that change red blood cell lifespan—such as iron-deficiency anemia, kidney disease, pregnancy, or blood variants—can make A1c read higher or lower than true blood sugar.",
+          "CGM 'Time in Range' (70–180 mg/dL or 3.9–10.0 mmol/L) captures daily highs and lows that A1c misses; higher Time in Range is linked with lower retinopathy and kidney albumin rates.",
+          "Fructosamine and glycated albumin offer shorter 2- to 3-week snapshots when A1c is unreliable."
+        ],
+        "everyday_terms": [
+          "what is A1c",
+          "HbA1c blood test explained",
+          "continuous glucose monitor CGM",
+          "Time in Range TIR",
+          "when is A1c inaccurate",
+          "anemia and A1c",
+          "fructosamine test"
+        ]
+      },
       "sources": [
         {
           "title": "Complications of Diabetes and Metrics of Glycemic Management Derived From Continuous Glucose Monitoring",
@@ -268,6 +402,23 @@
     "/mechanisms/insulin-signaling-and-resistance/": {
       "slug": "/mechanisms/insulin-signaling-and-resistance/",
       "title": "Insulin Receptor Signaling, PI3K/Akt, and Tissue-Specific Resistance",
+      "plain_summary": {
+        "overview": "Insulin acts like a chemical key that tells muscle, liver, and fat cells to absorb sugar from the blood and store energy. Insulin resistance happens when those cells stop responding strongly to the key, forcing the pancreas to make extra insulin to keep blood sugar down.",
+        "key_takeaways": [
+          "Inside healthy muscle cells, insulin triggers a chain reaction (PI3K/Akt) that moves GLUT4 sugar doors to the cell surface.",
+          "Research points to tiny fat buildup inside muscle and liver cells (specifically lipid molecules called DAGs) as a major blocker of insulin's signal.",
+          "In the liver, insulin resistance is selective: insulin stops turning off overnight sugar release, yet still tells the liver to make extra fat.",
+          "Lower levels of a cell-maintenance protein called SIRT1 are linked with insulin resistance and early blood vessel thickening."
+        ],
+        "everyday_terms": [
+          "what is insulin resistance",
+          "why cells stop responding to insulin",
+          "fat in liver and muscles",
+          "insulin signaling explained",
+          "metabolic syndrome",
+          "how insulin unlocks cells for sugar"
+        ]
+      },
       "sources": [
         {
           "title": "Insulin Resistance: From Mechanisms to Therapeutic Strategies",
@@ -299,6 +450,24 @@
     "/comorbidities/acute-crises-dka-hhs/": {
       "slug": "/comorbidities/acute-crises-dka-hhs/",
       "title": "Acute Hyperglycemic Crises: DKA and HHS Pathophysiology",
+      "plain_summary": {
+        "overview": "DKA (diabetic ketoacidosis) and HHS (hyperosmolar hyperglycemic state) are sudden, life-threatening diabetes emergencies caused by severe lack of effective insulin. In DKA, the body breaks down fat so fast that acidic ketones build up in the blood; in HHS, extreme dehydration and very high blood sugar develop without major acid buildup.",
+        "key_takeaways": [
+          "Classic DKA happens when insulin drops critically low (often in Type 1 diabetes or severe stress), turning on rapid fat breakdown and toxic blood acidity.",
+          "HHS occurs mostly in older adults with Type 2 diabetes who still have just enough insulin to block ketones, leading instead to extreme blood sugar (often over 600 mg/dL) and severe dehydration.",
+          "People taking SGLT2 inhibitor medications can rarely develop 'euglycemic DKA'—acidic ketones even when blood sugar readings look normal or only mildly high.",
+          "Kidney disease and overactive thyroid hormone surges can amplify the risk of sudden metabolic crises."
+        ],
+        "everyday_terms": [
+          "what is DKA",
+          "diabetic ketoacidosis explained",
+          "what are ketones",
+          "difference between DKA and HHS",
+          "hyperosmolar crisis",
+          "euglycemic DKA with SGLT2",
+          "acid in the blood from diabetes"
+        ]
+      },
       "sources": [
         {
           "title": "Management of hyperglycaemia in type 2 diabetes, 2022. A consensus report by the American Diabetes Association (ADA) and the European Association for the Study of Diabetes (EASD)",
@@ -330,6 +499,22 @@
     "/comorbidities/autoimmune-thyroid-celiac-overlap/": {
       "slug": "/comorbidities/autoimmune-thyroid-celiac-overlap/",
       "title": "Autoimmune Thyroid and Celiac Disease Overlap in Diabetes",
+      "plain_summary": {
+        "overview": "Because Type 1 diabetes and LADA are caused by an overactive immune system, people with these conditions are more likely to develop other autoimmune conditions—most commonly thyroid disorders and celiac disease (gluten sensitivity affecting the small intestine).",
+        "key_takeaways": [
+          "A 2021 meta-analysis of 84,210 individuals found autoimmune thyroid disease in 17.8% and celiac disease in 5.1% of people with Type 1 diabetes.",
+          "Shared immune genes—especially HLA-DR3 and HLA-DQ2—make the immune system more likely to react to pancreas, thyroid, and gut tissues together.",
+          "Untreated celiac disease flattens the gut's nutrient-absorbing lining, making mealtime carbohydrate absorption unpredictable and causing unexpected low blood sugars.",
+          "An underactive thyroid slows insulin breakdown (raising low-blood-sugar risk), while an overactive thyroid speeds sugar release and can trigger high blood sugar."
+        ],
+        "everyday_terms": [
+          "thyroid disease and Type 1 diabetes",
+          "Hashimoto thyroiditis and diabetes",
+          "celiac disease gluten and diabetes",
+          "autoimmune diseases that happen together",
+          "unexplained low blood sugar with celiac"
+        ]
+      },
       "sources": [
         {
           "title": "Co-occurrence of autoimmune thyroid disease and celiac disease in children and adults with type 1 diabetes: A systematic review and meta-analysis",
@@ -377,6 +562,22 @@
     "/comorbidities/cardiovascular-atherosclerosis/": {
       "slug": "/comorbidities/cardiovascular-atherosclerosis/",
       "title": "Diabetic Macrovascular Disease: Accelerated Atherosclerosis, CAD, and PAD",
+      "plain_summary": {
+        "overview": "Diabetes speeds up plaque buildup in large arteries (atherosclerosis) and strains the heart muscle, raising risks of heart attack, stroke, heart failure, and poor leg circulation. Heart and kidney health are closely tied together—protecting one helps protect the other.",
+        "key_takeaways": [
+          "People with both Type 2 diabetes and kidney disease face higher risk from heart disease and heart failure than from reaching dialysis.",
+          "Clinical trials show SGLT2 inhibitors protect the heart and kidneys largely through pressure, oxygen, and fluid effects rather than blood sugar lowering alone.",
+          "Research in 2,595 cardiac patients showed gut bacteria convert red-meat L-carnitine into TMAO, a compound linked to clogged arteries when elevated.",
+          "Large biobank genetics (FinnGen, n=224,737) are pinpointing inherited variants that influence heart and metabolic risk."
+        ],
+        "everyday_terms": [
+          "diabetes heart disease",
+          "clogged arteries and diabetes",
+          "heart failure and diabetes",
+          "poor circulation in legs PAD",
+          "gut bacteria TMAO and heart risk"
+        ]
+      },
       "sources": [
         {
           "title": "SGLT2 Inhibition for CKD and Cardiovascular Disease in Type 2 Diabetes: Report of a Scientific Workshop Sponsored by the National Kidney Foundation",
@@ -408,6 +609,23 @@
     "/comorbidities/diabetic-kidney-disease/": {
       "slug": "/comorbidities/diabetic-kidney-disease/",
       "title": "Diabetic Kidney Disease (Nephropathy) Pathophysiology and Progression",
+      "plain_summary": {
+        "overview": "Diabetic kidney disease happens when long-term blood sugar stress, blood pressure, and inflammation wear down the kidneys' tiny filtering units. Roughly 30% of people with Type 1 and 40% with Type 2 diabetes develop some kidney involvement, though modern therapies have shifted how it progresses.",
+        "key_takeaways": [
+          "Doctors check kidney health using two main measures: eGFR (filtering speed) and urine albumin (protein leakage).",
+          "In Type 2 diabetes, kidney filtering can sometimes decline even without protein leaking into the urine (51% of progressors in the UKPDS study stayed albumin-negative).",
+          "Advanced kidney disease shortens red blood cell lifespan, which can make A1c tests read artificially low.",
+          "In a 2-year randomized trial (CANTATA-SU, n=296), the SGLT2 inhibitor canagliflozin lowered blood inflammation and scarring markers (TNFR1, IL-6, MMP7) independently of blood sugar lowering."
+        ],
+        "everyday_terms": [
+          "diabetes kidney damage",
+          "protein in urine albumin",
+          "diabetic nephropathy",
+          "eGFR kidney function test",
+          "kidney failure from diabetes",
+          "how SGLT2 protects kidneys"
+        ]
+      },
       "sources": [
         {
           "title": "Diabetic kidney disease: a report from an ADA Consensus Conference",
@@ -431,6 +649,23 @@
     "/comorbidities/diabetic-peripheral-neuropathy/": {
       "slug": "/comorbidities/diabetic-peripheral-neuropathy/",
       "title": "Diabetic Peripheral Neuropathy (DPN): Axonal, Schwann Cell, and Microvascular Injury",
+      "plain_summary": {
+        "overview": "Diabetic peripheral neuropathy is damage to the nerves outside the brain and spinal cord—most often affecting the feet and legs. It can cause tingling, burning pain, or quiet numbness that raises the risk of unnoticed foot injuries.",
+        "key_takeaways": [
+          "Up to half of people with diabetic nerve damage feel no pain at all, making numbness easy to miss without foot checks.",
+          "In a U.K. study of 15,692 adults, 26% of people with normal basic reflex/vibration exams still reported painful small-fiber nerve symptoms.",
+          "Tight blood sugar control dramatically cut nerve damage by 78% in Type 1 diabetes (DCCT/EDIC), but reduced it by only 5%–9% in Type 2 trials.",
+          "A biopsy study of 427 participants found high blood triglycerides—not A1c alone—predicted faster loss of nerve fibers in Type 2 diabetes."
+        ],
+        "everyday_terms": [
+          "tingling feet diabetes",
+          "numb toes and nerve pain",
+          "diabetic neuropathy",
+          "burning feet at night",
+          "foot ulcers and nerve damage",
+          "triglycerides and nerve loss"
+        ]
+      },
       "sources": [
         {
           "title": "Diabetic Neuropathy: A Position Statement by the American Diabetes Association",
@@ -462,6 +697,23 @@
     "/comorbidities/diabetic-retinopathy/": {
       "slug": "/comorbidities/diabetic-retinopathy/",
       "title": "Diabetic Retinopathy and Diabetic Macular Edema Pathophysiology",
+      "plain_summary": {
+        "overview": "Diabetic retinopathy affects the light-sensing tissue at the back of the eye (the retina). Scientists now view it as both a tiny blood vessel problem and a nerve-support problem, which is why subtle retinal changes can begin even before standard eye exam spots appear.",
+        "key_takeaways": [
+          "Healthy eye blood vessels rely on supportive nerve and glial cells; high blood sugar stresses both, eventually causing tiny leaks or abnormal new blood vessels (driven by VEGF).",
+          "Fluid swelling in the center of the retina (macular edema) is a major cause of blurry central vision.",
+          "Modern blood sugar and blood pressure care has reduced 4-year progression rates compared with older 1970s studies.",
+          "Paradoxically, dropping A1c very rapidly over a few months can temporarily trigger short-term retinopathy worsening before long-term protection kicks in."
+        ],
+        "everyday_terms": [
+          "diabetes eye damage",
+          "blurry vision from diabetes",
+          "diabetic retinopathy",
+          "macular edema swelling in eye",
+          "vision changes when lowering A1c fast",
+          "diabetes and blindness"
+        ]
+      },
       "sources": [
         {
           "title": "Diabetic Retinopathy: A Position Statement by the American Diabetes Association",
@@ -491,5 +743,5 @@
       "body": "## Neurovascular Unit (NVU) Pathophysiology\n\nDiabetic retinopathy (DR) is the leading cause of preventable blindness among working-age adults in developed countries, affecting roughly one-third of individuals with diabetes worldwide—with approximately one-tenth developing vision-threatening proliferative diabetic retinopathy (PDR) or diabetic macular edema (DME) (Solomon et al., 2017; Simó et al., 2018). Rather than a purely microvascular disorder, the American Diabetes Association defines DR as a **tissue-specific neurovascular complication** involving progressive disruption of the **retinal neurovascular unit (NVU)** (Solomon et al., 2017; Simó et al., 2018).\n\nThe retinal NVU integrates retinal neurons (ganglion, amacrine, horizontal, and bipolar cells), glia (Müller cells and astrocytes), resident microglia, pericytes, and endothelial cells to maintain inner blood–retinal barrier (iBRB) integrity and autoregulate blood flow (which lacks autonomic innervation) in response to metabolic demand:\n- **Early Neurodegeneration & Impaired Functional Hyperemia:** Reactive glial activation, glutamate excitotoxicity, and inner-retinal neuronal apoptosis (measurable by multifocal electroretinography and spectral-domain OCT thinning) impair flicker-evoked vasodilation **before clinically visible microvascular lesions appear** (Simó et al., 2018).\n- **Microvascular Progression:** Loss of intramural pericytes, basement membrane thickening, and endothelial barrier breakdown generate microaneurysms and capillary leakage (mild-to-moderate nonproliferative DR [NPDR]). Progressive capillary nonperfusion and retinal ischemia trigger hypoxia-driven **vascular endothelial growth factor (VEGF)** release (severe NPDR), culminating in fragile preretinal neovascularization, vitreous hemorrhage, and tractional retinal detachment (PDR), while central macular hyperpermeability produces DME (Solomon et al., 2017).\n\n## Systemic Risk Drivers & Multi-Organ Comorbidity\n\nLonger diabetes duration, chronic hyperglycemia ($\\text{HbA}_{1\\text{c}}$), hypertension, dyslipidemia, and concurrent [Diabetic Kidney Disease](/comorbidities/diabetic-kidney-disease/) strongly accelerate DR progression (Solomon et al., 2017; see also global prevalence metrics in [Glycemic Biomarkers and CGM Metrics](/mechanisms/hba1c-cgm-biomarkers/)). Notably:\n- Modern multifactorial care has lowered progression rates compared with historical cohorts (e.g., $10\\%$ 4-year progression in ACCORD vs. $\\sim 40\\%$ predicted by WESDR 1979 baselines), and systolic blood pressure targets $< 120\\text{ mmHg}$ showed no additional retinal benefit over $< 140\\text{ mmHg}$ (Solomon et al., 2017).\n- Presence of DR also serves as an independent systemic marker correlating with [Diabetic Peripheral Neuropathy](/comorbidities/diabetic-peripheral-neuropathy/), nephropathy, [Cardiovascular Disease](/comorbidities/cardiovascular-atherosclerosis/), and cognitive impairment (Simó et al., 2018).\n\n## Contrasting Evidence: Long-Term Protection vs. Paradoxical Early Worsening\n\nWhile sustained near-normoglycemia markedly reduces long-term DR incidence and progression (e.g., over $\\sim 3$ years in DCCT and $> 5$ years in T2D trials), rapid acute drops in $\\text{HbA}_{1\\text{c}}$ can provoke transient **early worsening** of preexisting retinopathy between 3 months and 3 years after intensification (Bethel et al., 2021).\n\nIn a 2021 meta-analysis and meta-regression of 6 placebo-controlled GLP-1 receptor agonist (GLP-1RA) cardiovascular outcome trials (LEADER, SUSTAIN-6, EXSCEL, HARMONY, REWIND, PIONEER 6; $n=49,936$ adults with T2D, median follow-up $3.4$ years) (Bethel et al., 2021):\n- **Overall Class Effect:** Random-effects meta-analysis found no statistically significant class-wide association between GLP-1RA allocation and retinopathy events ($\\text{OR } 1.10$, $95\\%\\text{ CI } 0.93-1.30$), though between-trial heterogeneity was substantial ($I^2 = 52.2\\%$, $p = 0.063$).\n- **$\\text{HbA}_{1\\text{c}}$-Driven Meta-Regression:** Univariate meta-regression revealed a significant positive correlation between retinopathy risk and magnitude of average $\\text{HbA}_{1\\text{c}}$ reduction overall (slope $= 0.77$ per $1\\%$ $\\text{HbA}_{1\\text{c}}$ drop, $p = 0.007$), as well as at 3 months ($p = 0.006$) and 1 year ($p = 0.002$)—where SUSTAIN-6 showed both the steepest early $\\text{HbA}_{1\\text{c}}$ fall and highest retinopathy OR. Neither systolic blood pressure nor body weight reduction showed consistent associations across time points.\n- **Methodological Limitations:** Bethel et al. (2021) note that none of the included CVOTs were powered for retinal endpoints, baseline retinopathy prevalence was missing in three trials, only SUSTAIN-6 and PIONEER 6 performed scheduled fundoscopy, and median follow-up ($3.4$ years) was shorter than the $\\ge 5$-year horizon needed to observe long-term glycemic retinal protection."
     }
   },
-  "generated_at": "2026-12-05T10:16:43.205Z"
+  "generated_at": "2026-12-05T22:05:49.199Z"
 }

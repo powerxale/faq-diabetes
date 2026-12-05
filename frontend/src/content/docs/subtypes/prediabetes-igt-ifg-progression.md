@@ -14,6 +14,20 @@ affected_systems:
   - "Endocrine"
   - "Metabolic"
   - "Cardiovascular"
+plain_summary:
+  overview: "Prediabetes means blood sugar is higher than normal but not yet high enough to be diagnosed as Type 2 diabetes. Research shows it is not just a harmless waiting room—subtle blood vessel and kidney stress can already begin at this stage."
+  key_takeaways:
+    - "Prediabetes can show up as high fasting morning sugar (impaired fasting glucose), high sugar 2 hours after a sweet drink (impaired glucose tolerance), or an A1c between 5.7% and 6.4%."
+    - "A major review of 95 meta-analyses linked prediabetes—especially high post-meal sugar—to higher risks of heart disease, stroke, and chronic kidney disease."
+    - "In a 36-week clinical trial of patients with heart failure (including 22% with prediabetes), empagliflozin helped shrink enlarged heart chambers."
+    - "An underactive thyroid (hypothyroidism) was linked to a higher chance of progressing to Type 2 diabetes across 176,788 study participants."
+  everyday_terms:
+    - "prediabetes"
+    - "borderline diabetes"
+    - "high fasting blood sugar"
+    - "blood sugar spike after meals"
+    - "does prediabetes turn into Type 2"
+    - "heart risk with prediabetes"
 sources:
   - title: "Prediabetes and risk of mortality, diabetes-related complications and comorbidities: umbrella review of meta-analyses of prospective studies"
     authors: "Schlesinger S, Neuenschwander M, Barbaresko J, et al."
@@ -42,11 +56,6 @@ related_pages:
   - "/comorbidities/diabetic-peripheral-neuropathy/"
 ---
 
-import DisclaimerBanner from '../../../components/DisclaimerBanner.astro';
-import SourceCard from '../../../components/SourceCard.astro';
-
-<DisclaimerBanner />
-
 ## Diagnostic Definitions & Pathophysiological Heterogeneity
 
 Prediabetes denotes intermediate dysglycemia above normal physiological thresholds but below overt diabetes diagnostic cutoffs. Different international organizations define prediabetes via distinct metabolic criteria (Schlesinger et al., 2022):
@@ -74,5 +83,3 @@ Endocrine axes modulate progression from prediabetes to [Type 2 Diabetes](/subty
 - **Hypothyroidism** conferred a pooled hazard ratio of $1.26$ ($95\%\text{ CI } 1.05-1.52$) for incident T2D (6 studies, $n=158,091$), potentially mediated by impaired GLUT4 translocation, elevated free fatty acids, and altered leptin signaling.
 - **Higher free thyroxine (FT4) within the reference range** was inversely associated with incident T2D ($\text{HR } 0.95$, $95\%\text{ CI } 0.91-0.98$; 3 studies).
 - **Hyperthyroidism** ($\text{HR } 1.16$, $95\%\text{ CI } 0.90-1.49$) and reference-range TSH ($\text{HR } 1.06$, $95\%\text{ CI } 0.96-1.17$) showed no statistically significant pooled association, and Mendelian randomization studies have yielded conflicting causal estimates (Roa Dueñas et al., 2022).
-
-<SourceCard sources={frontmatter.sources} />

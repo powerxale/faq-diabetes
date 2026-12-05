@@ -19,7 +19,8 @@ import json
 import logging
 import os
 import re
-import subprocess
+import shutil
+import subprocess  # nosec B404
 import sys
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -88,7 +89,7 @@ class PendingItem:
 
 @dataclass
 class SynthesizedArticle:
-    """Structured output used to render a curated Starlight .mdx file."""
+    """Structured output used to render a curated Starlight .md file."""
 
     title: str
     description: str
@@ -100,6 +101,7 @@ class SynthesizedArticle:
     summary: str
     key_concepts: str
     related_pages: list[str] = field(default_factory=list)
+    plain_summary: dict[str, Any] | None = None
 
 
 def _normalize_study_type(raw_type: Any) -> str:
@@ -368,6 +370,66 @@ def _strip_mdx_wrappers(body: str) -> str:
     return cleaned.strip()
 
 
+_DANGEROUS_HTML_BLOCK_RE = re.compile(
+    r"<(script|iframe|object|embed|svg|style|form)\b[^>]*>[\s\S]*?</\1\s*>",
+    re.IGNORECASE,
+)
+_DANGEROUS_HTML_TAG_RE = re.compile(
+    r"</?(?:script|iframe|object|embed|svg|style|form|input|button|textarea|select|meta|link|base)\b[^>]*>",
+    re.IGNORECASE,
+)
+_INLINE_EVENT_HANDLER_RE = re.compile(r"\s+on[a-z]+\s*=\s*(?:\"[^\"]*\"|'[^']*'|[^\s>]+)", re.IGNORECASE)
+_UNSAFE_MD_LINK_RE = re.compile(
+    r"\[([^\]]+)\]\(\s*(?:javascript|data|vbscript|http):[^)]+\)",
+    re.IGNORECASE,
+)
+_TOP_LEVEL_ESM_RE = re.compile(r"^\s*(?:import|export)\s+.*$", re.MULTILINE)
+
+
+def _escape_prompt_delimiters(text: str) -> str:
+    """Neutralize XML delimiter tags in untrusted raw source text before LLM prompting."""
+    return re.sub(
+        r"<(/?(?:source|raw_sources)\b[^>]*)>",
+        r"&lt;\1&gt;",
+        text,
+        flags=re.IGNORECASE,
+    )
+
+
+def sanitize_markdown_body(body: str) -> str:
+    """Strip unsafe HTML, inline event handlers, ESM statements, and non-HTTPS schemes outside code."""
+    lines = body.splitlines()
+    out_lines: list[str] = []
+    in_fence = False
+
+    for line in lines:
+        if line.lstrip().startswith("```"):
+            in_fence = not in_fence
+            out_lines.append(line)
+            continue
+        if in_fence:
+            out_lines.append(line)
+            continue
+
+        segments = re.split(r"(`[^`]+`)", line)
+        rebuilt: list[str] = []
+        for seg in segments:
+            if seg.startswith("`") and seg.endswith("`"):
+                rebuilt.append(seg)
+            else:
+                cleaned = _TOP_LEVEL_ESM_RE.sub("", seg)
+                cleaned = _DANGEROUS_HTML_BLOCK_RE.sub("", cleaned)
+                cleaned = _DANGEROUS_HTML_TAG_RE.sub("", cleaned)
+                cleaned = _INLINE_EVENT_HANDLER_RE.sub("", cleaned)
+                cleaned = _UNSAFE_MD_LINK_RE.sub(r"\1", cleaned)
+                rebuilt.append(cleaned)
+        out_lines.append("".join(rebuilt))
+
+    joined = "\n".join(out_lines)
+    joined = _DANGEROUS_HTML_BLOCK_RE.sub("", joined)
+    return re.sub(r"\n{3,}", "\n\n", joined).strip()
+
+
 def _source_from_raw(doc: RawDocument, entry: dict[str, Any]) -> dict[str, Any]:
     doi = fetch_sources.normalize_doi(entry.get("doi") or doc.doi)
     url = _safe_https_source_url(doi, doc.url_or_doi)
@@ -446,6 +508,88 @@ def _extract_raw_highlights(raw_body: str, max_chars: int = 1600) -> str:
     return joined or "Full-text Open Access study extract ingested into the archive."
 
 
+def _clean_plain_text(value: Any) -> str:
+    """Strip unsafe HTML/event handlers and collapse whitespace for plain_summary strings."""
+    cleaned = sanitize_markdown_body(str(value or ""))
+    return re.sub(r"\s+", " ", cleaned).strip()
+
+
+def _build_default_plain_summary(
+    title: str,
+    subtypes: list[str],
+    conditions: list[str],
+    sources: list[dict[str, Any]],
+) -> dict[str, Any]:
+    """Generate a deterministic, non-clinical plain_summary fallback block."""
+    first_src = sources[0] if sources else {}
+    src_year = first_src.get("year") or ""
+    src_type = str(first_src.get("study_type") or "peer-reviewed research").lower()
+    subtypes_label = ", ".join(subtypes) if subtypes else "diabetes"
+    overview = (
+        f"This article explains {title} in clear, everyday terms for informational purposes. "
+        f"Drawing on {len(sources)} {src_type} source(s) (including {src_year} research), it covers how "
+        f"{subtypes_label} affects the body and connects to related health conditions."
+    )
+    takeaways = [
+        f"Explains the main biological mechanisms behind {title}.",
+        f"Summarizes published research findings for {subtypes_label} without giving medical advice.",
+        f"Highlights links with {', '.join(conditions[:3]) if conditions else 'related diabetes conditions'}.",
+    ]
+    terms = list(
+        dict.fromkeys(
+            [t.strip() for t in [title, *subtypes, *conditions[:4]] if isinstance(t, str) and t.strip()]
+        )
+    )[:8]
+    return {
+        "overview": overview,
+        "key_takeaways": takeaways,
+        "everyday_terms": terms,
+    }
+
+
+def _normalize_plain_summary(
+    raw_ps: Any,
+    fallback_ps: dict[str, Any],
+) -> dict[str, Any]:
+    """Validate and sanitize a plain_summary structure against schema requirements."""
+    if not isinstance(raw_ps, dict):
+        return fallback_ps
+
+    overview = _clean_plain_text(raw_ps.get("overview"))
+    if not overview:
+        overview = str(fallback_ps.get("overview") or "").strip()
+
+    raw_takeaways = raw_ps.get("key_takeaways")
+    takeaways: list[str] = []
+    if isinstance(raw_takeaways, list):
+        for item in raw_takeaways:
+            cleaned = _clean_plain_text(item)
+            if cleaned and cleaned not in takeaways:
+                takeaways.append(cleaned)
+            if len(takeaways) >= 6:
+                break
+    if not takeaways:
+        takeaways = list(fallback_ps.get("key_takeaways") or [])[:6]
+
+    raw_terms = raw_ps.get("everyday_terms")
+    terms: list[str] = []
+    if isinstance(raw_terms, list):
+        for term in raw_terms:
+            cleaned = _clean_plain_text(term).replace("|", "/")
+            if cleaned and cleaned not in terms:
+                terms.append(cleaned)
+            if len(terms) >= 8:
+                break
+    if not terms:
+        terms = list(fallback_ps.get("everyday_terms") or [])[:8]
+
+    return {
+        "overview": overview,
+        "key_takeaways": takeaways,
+        "everyday_terms": terms,
+    }
+
+
 def synthesize_deterministic(
     slug: str,
     items: list[PendingItem],
@@ -508,13 +652,16 @@ def synthesize_deterministic(
             f"{highlights}"
         )
 
-    body_markdown = escape_mdx_angles("\n\n".join(sections))
+    body_markdown = escape_mdx_angles(sanitize_markdown_body("\n\n".join(sections)))
     first_src = merged_sources[0]
     summary = (
         f"Synthesizes {len(merged_sources)} primary source(s) on {title.lower()}, "
         f"anchored by {first_src['authors']} ({first_src['year']})."
     )
     key_concepts = f"{', '.join(subtypes)}; {', '.join(systems)} systems."
+    fallback_ps = _build_default_plain_summary(title, subtypes, conditions or ["Diabetes Mellitus"], merged_sources)
+    existing_ps = existing_fm.get("plain_summary") if existing_fm else None
+    plain_summary = _normalize_plain_summary(existing_ps, fallback_ps) if existing_ps else fallback_ps
 
     return SynthesizedArticle(
         title=title,
@@ -526,6 +673,7 @@ def synthesize_deterministic(
         body_markdown=body_markdown,
         summary=summary,
         key_concepts=key_concepts,
+        plain_summary=plain_summary,
     )
 
 
@@ -568,12 +716,14 @@ def synthesize_with_gemini(
     raw_blocks: list[str] = []
     for idx, it in enumerate(items, start=1):
         doc = it.raw_doc
-        excerpt = doc.body[:5500]
+        excerpt = _escape_prompt_delimiters(doc.body[:5500])
+        safe_title = _escape_prompt_delimiters(doc.title)
+        safe_scope = _escape_prompt_delimiters(doc.sample_or_scope)
         raw_blocks.append(
             f"<source index=\"{idx}\" doi=\"{doc.url_or_doi}\" year=\"{doc.year}\" "
             f"study_type=\"{doc.study_type}\" authors=\"{doc.authors}\">\n"
-            f"Title: {doc.title}\n"
-            f"Scope: {doc.sample_or_scope}\n\n"
+            f"Title: {safe_title}\n"
+            f"Scope: {safe_scope}\n\n"
             f"{excerpt}\n"
             f"</source>"
         )
@@ -583,7 +733,7 @@ def synthesize_with_gemini(
         existing_context = (
             f"Existing article title: {existing_fm.get('title')}\n"
             f"Existing article body (preserve all prior citations and enrich with the new sources):\n"
-            f"{_strip_mdx_wrappers(existing_body)[:6000]}\n\n"
+            f"{_escape_prompt_delimiters(_strip_mdx_wrappers(existing_body)[:6000])}\n\n"
         )
 
     contrasting_note = (
@@ -601,10 +751,13 @@ def synthesize_with_gemini(
         "<DisclaimerBanner /> or <SourceCard /> tags (the caller adds those).\n"
         "5. Wrap inequalities and math in LaTeX delimiters ($< 0.001$, $\\ge 6.5\\%$). Never write bare '<' before digits.\n"
         f"6. Allowed internal wiki links (only use exact slugs from this list): {sorted(known_slugs)}\n"
+        "7. Include a plain_summary object written at roughly an 8th-grade reading level for everyday readers "
+        "(non-clinical, grounded strictly in <raw_sources>): overview (2-3 plain-English sentences), "
+        "key_takeaways (3-4 concise everyday bullet strings), everyday_terms (4-8 lay phrases or symptoms people search for).\n"
         "Respond strictly with valid JSON matching keys: "
         "title (str), description (str, 1-2 sentences), correlated_conditions (list[str]), "
         "summary (str, 1 sentence for catalog.md), key_concepts (str, comma-separated concepts), "
-        "body_markdown (str)."
+        "plain_summary (object with overview, key_takeaways, everyday_terms), body_markdown (str)."
     )
 
     user_prompt = (
@@ -648,10 +801,15 @@ def synthesize_with_gemini(
     )
     body_md = str(parsed.get("body_markdown") or fallback.body_markdown).strip()
     body_md = _strip_mdx_wrappers(body_md)
+    body_md = sanitize_markdown_body(body_md)
     body_md = _sanitize_internal_body_links(body_md, known_slugs, slug)
     body_md = escape_mdx_angles(body_md)
     summary = str(parsed.get("summary") or fallback.summary).strip().replace("|", "/")
     key_concepts = str(parsed.get("key_concepts") or fallback.key_concepts).strip()
+    plain_summary = _normalize_plain_summary(
+        parsed.get("plain_summary"),
+        fallback.plain_summary or _build_default_plain_summary(title, fallback.diabetes_subtypes, conditions, merged_sources),
+    )
 
     return SynthesizedArticle(
         title=title,
@@ -663,16 +821,13 @@ def synthesize_with_gemini(
         body_markdown=body_md,
         summary=summary,
         key_concepts=key_concepts,
+        plain_summary=plain_summary,
     )
 
 
 def _slug_to_file_path(docs_dir: Path, slug: str) -> Path:
     clean = slug.strip("/")
-    mdx_path = docs_dir / f"{clean}.mdx"
-    md_path = docs_dir / f"{clean}.md"
-    if md_path.exists() and not mdx_path.exists():
-        return md_path
-    return mdx_path
+    return docs_dir / f"{clean}.md"
 
 
 def _load_existing_articles(docs_dir: Path) -> dict[str, tuple[Path, dict[str, Any], str]]:
@@ -681,7 +836,7 @@ def _load_existing_articles(docs_dir: Path) -> dict[str, tuple[Path, dict[str, A
         cat_dir = docs_dir / cat
         if not cat_dir.exists():
             continue
-        for file_path in sorted([*cat_dir.glob("*.mdx"), *cat_dir.glob("*.md")]):
+        for file_path in sorted([*cat_dir.glob("*.md"), *cat_dir.glob("*.mdx")]):
             slug = f"/{cat}/{file_path.stem}/"
             fm, body = validate_wiki.extract_frontmatter(file_path.read_text(encoding="utf-8"))
             existing[slug] = (file_path, fm, body)
@@ -720,32 +875,30 @@ def _select_related_pages(
     return selected
 
 
-def _render_mdx_file(fm: dict[str, Any], body: str) -> str:
-    ordered_fm = {
+def _render_md_file(fm: dict[str, Any], body: str) -> str:
+    ordered_fm: dict[str, Any] = {
         "title": fm["title"],
         "description": fm["description"],
         "date_added": fm["date_added"],
         "diabetes_subtypes": fm["diabetes_subtypes"],
         "correlated_conditions": fm["correlated_conditions"],
         "affected_systems": fm["affected_systems"],
-        "sources": fm["sources"],
-        "related_pages": fm["related_pages"],
     }
+    if fm.get("plain_summary"):
+        ordered_fm["plain_summary"] = fm["plain_summary"]
+    ordered_fm["sources"] = fm["sources"]
+    ordered_fm["related_pages"] = fm["related_pages"]
     fm_yaml = yaml.safe_dump(
         ordered_fm,
         sort_keys=False,
         allow_unicode=True,
         width=1000,
     ).strip()
-    clean_body = _strip_mdx_wrappers(body)
-    return (
-        f"---\n{fm_yaml}\n---\n\n"
-        "import DisclaimerBanner from '../../../components/DisclaimerBanner.astro';\n"
-        "import SourceCard from '../../../components/SourceCard.astro';\n\n"
-        "<DisclaimerBanner />\n\n"
-        f"{clean_body}\n\n"
-        "<SourceCard sources={frontmatter.sources} />\n"
-    )
+    clean_body = sanitize_markdown_body(_strip_mdx_wrappers(body))
+    return f"---\n{fm_yaml}\n---\n\n{clean_body}\n"
+
+
+_render_mdx_file = _render_md_file
 
 
 def _ensure_reciprocal_links(docs_dir: Path) -> None:
@@ -840,6 +993,10 @@ def rebuild_catalog(
         conditions = [str(c) for c in (fm.get("correlated_conditions") or ["Diabetes Mellitus"])]
         systems = [str(s) for s in (fm.get("affected_systems") or ["Endocrine"])]
         sources = list(fm.get("sources") or [])
+        plain_summary = fm.get("plain_summary") if isinstance(fm.get("plain_summary"), dict) else {}
+        everyday_terms = [
+            str(t).strip() for t in (plain_summary.get("everyday_terms") or []) if str(t).strip()
+        ]
 
         override_summary, override_concepts = overrides.get(slug, ("", ""))
         summary = (
@@ -856,15 +1013,18 @@ def rebuild_catalog(
         table_rows.append(
             f"| {slug} | {title} | {', '.join(subtypes)} | {', '.join(conditions)} | {', '.join(systems)} | {summary} |"
         )
-        detail_sections.append(
-            f"### {idx}. [{title}]({slug})\n"
-            f"- **Slug:** `{slug}`\n"
-            f"- **Subtypes:** {', '.join(f'`{s}`' for s in subtypes)}\n"
-            f"- **Correlated Conditions:** {', '.join(f'`{c}`' for c in conditions)}\n"
-            f"- **Affected Systems:** {', '.join(f'`{s}`' for s in systems)}\n"
-            f"- **Key Concepts:** {key_concepts}\n"
-            f"- **Sources Cited:** {_format_source_citation_list(sources)}"
-        )
+        detail_lines = [
+            f"### {idx}. [{title}]({slug})",
+            f"- **Slug:** `{slug}`",
+            f"- **Subtypes:** {', '.join(f'`{s}`' for s in subtypes)}",
+            f"- **Correlated Conditions:** {', '.join(f'`{c}`' for c in conditions)}",
+            f"- **Affected Systems:** {', '.join(f'`{s}`' for s in systems)}",
+            f"- **Key Concepts:** {key_concepts}",
+        ]
+        if everyday_terms:
+            detail_lines.append(f"- **Everyday Search Terms:** {', '.join(everyday_terms)}")
+        detail_lines.append(f"- **Sources Cited:** {_format_source_citation_list(sources)}")
+        detail_sections.append("\n".join(detail_lines))
 
     catalog_md = (
         "---\n"
@@ -1022,7 +1182,7 @@ def run_auto_ingest(
             if existing_fm
             else today_iso
         )
-        fm_dict = {
+        fm_dict: dict[str, Any] = {
             "title": synthesized.title,
             "description": synthesized.description,
             "date_added": date_added,
@@ -1032,6 +1192,8 @@ def run_auto_ingest(
             "sources": synthesized.sources,
             "related_pages": related_pages,
         }
+        if synthesized.plain_summary:
+            fm_dict["plain_summary"] = synthesized.plain_summary
         target_path.write_text(
             _render_mdx_file(fm_dict, synthesized.body_markdown),
             encoding="utf-8",
@@ -1125,8 +1287,11 @@ def main() -> int:
         return 1
 
     if args.build_corpus and DEFAULT_FRONTEND_DIR.exists():
-        subprocess.run(
-            ["node", "scripts/build-corpus.mjs"],
+        node_bin = shutil.which("node")
+        if not node_bin:
+            raise FileNotFoundError("node executable not found on PATH")
+        subprocess.run(  # nosec B603
+            [node_bin, "scripts/build-corpus.mjs"],
             cwd=str(DEFAULT_FRONTEND_DIR),
             check=True,
         )

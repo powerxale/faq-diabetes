@@ -6,18 +6,18 @@ applyTo: '{frontend/**,backend/**,scripts/**,.github/**}'
 
 Actionable security patterns required across the Edge Worker, Astro frontend, FastAPI service, curation scripts, and CI/CD pipelines.
 
-## Isolate LLM Prompts and Contain Catalog Slugs
+## Isolate LLM Prompts, Enforce Pure `.md`, and Contain Catalog Slugs
 
-Place instructions in `systemInstruction` (Gemini REST) or `role: "system"` (LiteLLM) and wrap user input inside `<user_query>` tags. Validate every returned slug with `^/(subtypes|mechanisms|comorbidities)/[a-z0-9-]+/$`, confirm membership in `catalog.md`, verify `Path.resolve().is_relative_to(docs_dir.resolve())` in Python, and check `Object.hasOwn(articlesMap, slug)` in TypeScript.
+Place instructions in `systemInstruction` (Gemini REST) or `role: "system"` (OpenAI/REST) and wrap user input inside `<user_query>` tags (escaping `<source>` / `<raw_sources>` in ingestion inputs). Keep curated category articles (`subtypes/`, `mechanisms/`, `comorbidities/`) as pure `.md` (rendered with `DisclaimerBanner` and `SourceCard` via `WikiMarkdownContent.astro`), strip raw HTML/ESM/unsafe schemes in `scripts/auto_ingest.py`, and enforce `.md`-only in `scripts/validate_wiki.py`. Validate every returned slug with `^/(subtypes|mechanisms|comorbidities)/[a-z0-9-]+/$`, confirm membership in `catalog.md`, verify `Path.resolve().is_relative_to(docs_dir.resolve())` in Python, and check `Object.hasOwn(articlesMap, slug)` in TypeScript.
 
 ## Pass Upstream Credentials in Headers Only
 
-Authenticate Gemini REST calls using the `x-goog-api-key` HTTP header with `AbortSignal.timeout(...)`, never via `?key=` URL query parameters. Log unexpected failures internally with a `crypto.randomUUID()` / `uuid4()` reference ID and return generic 500 error messages to clients. Keep `/api/health` free of host filesystem paths and key-presence flags. Keep Wrangler secrets in `.dev.vars` (gitignored).
+Store secrets in `pydantic.SecretStr` in Python and authenticate Gemini REST calls using the `x-goog-api-key` HTTP header (`Authorization: Bearer` for OpenAI) with timeouts (`AbortSignal.timeout(...)` / `httpx.AsyncClient(timeout=...)`), never via `?key=` URL query parameters. Log unexpected failures internally with a `crypto.randomUUID()` / `uuid4()` reference ID and return generic 500 error messages to clients. Keep `/api/health` free of host filesystem paths and key-presence flags. Keep Wrangler secrets in `.dev.vars` (gitignored).
 
-## Enforce Safe DOM Construction, CSP, and HTTPS-Only Citations
+## Enforce Safe DOM Construction, CSP, Turnstile, and HTTPS-Only Citations
 
-Render dynamic links in Astro components using `document.createElement` and `textContent` after checking `new URL(u).protocol === "https:"` (or the internal slug regex). Maintain Astro SHA-256 `security.csp` alongside Cloudflare `frontend/public/_headers` security headers.
+Render all dynamic output in `LibrarianChat.astro` using `document.createElement` and `document.createTextNode` (zero `innerHTML`) after checking `new URL(u).protocol === "https:"` with no credentials (or the internal slug regex). Maintain Astro SHA-256 `security.csp` (`'wasm-unsafe-eval'` for Pagefind, `challenges.cloudflare.com` for Turnstile) alongside HTTP `Content-Security-Policy` (`frame-ancestors 'none'`) and `Cross-Origin-Resource-Policy: same-origin` in `frontend/public/_headers`. Verify Turnstile tokens server-side (`action === "ask"`, `TURNSTILE_HOSTNAMES`) after pre-LLM emergency/dosing safety checks.
 
 ## Bound Runtime Resources and Harden Supply Chain
 
-Enforce payload byte caps (`<= 4096` bytes on Edge `/api/ask`, `<= 8192` bytes on FastAPI), `2 <= query.length <= 1000`, Cloudflare `ASK_RATE_LIMITER` binding, and bounded `OrderedDict` LRU maps in FastAPI. Parse external JATS XML exclusively via `defusedxml`, pin GitHub Actions to full commit SHAs with minimal permissions, and keep `npm audit`, `pip-audit`, `bandit`, and `zizmor` passing. Ensure GitHub **Dependency Graph** is enabled in repository Settings → Code security so `actions/dependency-review-action` succeeds on pull requests.
+Enforce streaming payload byte caps (`<= 4096` bytes via `ReadableStream` on Edge `/api/ask`, `<= 8192` bytes via `RequestBodyLimitMiddleware` on FastAPI), `2 <= query.length <= 1000`, `maxOutputTokens` budgets, IPv6 `/64`-normalized rate limits (`ASK_RATE_LIMITER` / pure ASGI `RateLimitMiddleware`), Edge `caches.default` + bounded `OrderedDict` LRU caches, and pure ASGI middleware ordering (`SecurityHeaders -> TrustedHost -> CORS -> RequestBodyLimit -> RateLimit`). Parse external JATS XML exclusively via `defusedxml` under a streaming 15 MB limit and HTTPS-only redirect validation, install Python deps from `backend/requirements-dev.lock`, verify Codeberg's pinned SSH Ed25519 fingerprint in CI, pin GitHub Actions to full commit SHAs with minimal permissions, and keep `npm audit`, `pip-audit`, `bandit`, and `zizmor` passing.

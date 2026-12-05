@@ -14,6 +14,20 @@ affected_systems:
   - "Renal"
   - "Cardiovascular"
   - "Metabolic"
+plain_summary:
+  overview: "Diabetic kidney disease happens when long-term blood sugar stress, blood pressure, and inflammation wear down the kidneys' tiny filtering units. Roughly 30% of people with Type 1 and 40% with Type 2 diabetes develop some kidney involvement, though modern therapies have shifted how it progresses."
+  key_takeaways:
+    - "Doctors check kidney health using two main measures: eGFR (filtering speed) and urine albumin (protein leakage)."
+    - "In Type 2 diabetes, kidney filtering can sometimes decline even without protein leaking into the urine (51% of progressors in the UKPDS study stayed albumin-negative)."
+    - "Advanced kidney disease shortens red blood cell lifespan, which can make A1c tests read artificially low."
+    - "In a 2-year randomized trial (CANTATA-SU, n=296), the SGLT2 inhibitor canagliflozin lowered blood inflammation and scarring markers (TNFR1, IL-6, MMP7) independently of blood sugar lowering."
+  everyday_terms:
+    - "diabetes kidney damage"
+    - "protein in urine albumin"
+    - "diabetic nephropathy"
+    - "eGFR kidney function test"
+    - "kidney failure from diabetes"
+    - "how SGLT2 protects kidneys"
 sources:
   - title: "Diabetic kidney disease: a report from an ADA Consensus Conference"
     authors: "Tuttle KR, Bakris GL, Bilous RW, et al."
@@ -34,11 +48,6 @@ related_pages:
   - "/comorbidities/cardiovascular-atherosclerosis/"
   - "/comorbidities/acute-crises-dka-hhs/"
 ---
-
-import DisclaimerBanner from '../../../components/DisclaimerBanner.astro';
-import SourceCard from '../../../components/SourceCard.astro';
-
-<DisclaimerBanner />
 
 ## Epidemiology & Pathophysiological Trajectories
 
@@ -63,5 +72,3 @@ Beyond hemodynamic tubuloglomerular feedback (reducing afferent/efferent glomeru
 - **In Silico & Transcriptomic Mapping:** Mapping a transcriptomic mechanism-of-action model of canagliflozin in human proximal tubular cells (HK2 exposed to $30\text{ mmol/L}$ glucose; $105$ molecular features) onto a $593$-protein DKD interaction network identified $44$ overlapping proteins enriched in inflammation, hypoxia-inducible factor 1$\alpha$ (HIF1A), and extracellular-matrix remodeling.
 - **CANTATA-SU RCT Validation ($n=296$, 104 weeks):** Compared with glimepiride (at equivalent $\text{HbA}_{1\text{c}}$ reduction), canagliflozin $300\text{ mg/day}$ significantly reduced plasma levels of **TNF receptor 1 (TNFR1)** by $9.2\%$ ($p < 0.001$), **IL-6** by $26.6\%$ ($p = 0.010$), and **matrix metalloproteinase 7 (MMP7)** by $24.9\%$ ($p = 0.011$), alongside **fibronectin 1 (FN1)** by $14.9\%$ ($p = 0.055$; $15.8\%$ at $100\text{ mg}$, $p = 0.040$), and reduced albuminuria by $35.7\%$ ($p < 0.001$).
 - **Mechanistic Interpretation:** Because circulating TNFR1 independently predicts progression to end-stage kidney disease across T1D and T2D cohorts, its attenuation alongside IL-6 and MMP7 indicates glucose-independent anti-inflammatory and antifibrotic kidney protection (Heerspink et al., 2019).
-
-<SourceCard sources={frontmatter.sources} />

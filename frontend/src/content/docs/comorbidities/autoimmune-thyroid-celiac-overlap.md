@@ -15,6 +15,19 @@ affected_systems:
   - "Immune"
   - "Metabolic"
   - "Gastrointestinal"
+plain_summary:
+  overview: "Because Type 1 diabetes and LADA are caused by an overactive immune system, people with these conditions are more likely to develop other autoimmune conditions—most commonly thyroid disorders and celiac disease (gluten sensitivity affecting the small intestine)."
+  key_takeaways:
+    - "A 2021 meta-analysis of 84,210 individuals found autoimmune thyroid disease in 17.8% and celiac disease in 5.1% of people with Type 1 diabetes."
+    - "Shared immune genes—especially HLA-DR3 and HLA-DQ2—make the immune system more likely to react to pancreas, thyroid, and gut tissues together."
+    - "Untreated celiac disease flattens the gut's nutrient-absorbing lining, making mealtime carbohydrate absorption unpredictable and causing unexpected low blood sugars."
+    - "An underactive thyroid slows insulin breakdown (raising low-blood-sugar risk), while an overactive thyroid speeds sugar release and can trigger high blood sugar."
+  everyday_terms:
+    - "thyroid disease and Type 1 diabetes"
+    - "Hashimoto thyroiditis and diabetes"
+    - "celiac disease gluten and diabetes"
+    - "autoimmune diseases that happen together"
+    - "unexplained low blood sugar with celiac"
 sources:
   - title: "Co-occurrence of autoimmune thyroid disease and celiac disease in children and adults with type 1 diabetes: A systematic review and meta-analysis"
     authors: "Roy A, Chudasama YV, Zaccardi F, et al."
@@ -53,11 +66,6 @@ related_pages:
   - "/comorbidities/acute-crises-dka-hhs/"
 ---
 
-import DisclaimerBanner from '../../../components/DisclaimerBanner.astro';
-import SourceCard from '../../../components/SourceCard.astro';
-
-<DisclaimerBanner />
-
 ## Epidemiology of Polyautoimmunity in Diabetes
 
 Autoimmune diabetes—spanning both classic [Type 1 Diabetes](/subtypes/type-1-autoimmune-staging/) and [Latent Autoimmune Diabetes in Adults (LADA)](/subtypes/lada-pathophysiology/)—frequently presents as a component of clustered polyautoimmune syndromes, most notably Autoimmune Polyglandular Syndrome Type 2 (APS-2). As codified in successive American Diabetes Association (ADA) classification statements (ADA, 2009; ADA, 2013a; ADA, 2013b), individuals with immune-mediated $\beta$-cell destruction ($85\%-90\%$ positive for islet autoantibodies at onset) exhibit elevated susceptibility to Graves' disease, Hashimoto's thyroiditis, celiac sprue, Addison's disease, vitiligo, and pernicious anemia.
@@ -86,5 +94,3 @@ In the 2023 prospective cohort study by Pham-Short et al. ($n=312$):
 ### 2. Thyroid Hormone Modulation of Metabolic Flux
 - **Hypothyroidism:** Decreases gluconeogenesis and glycogenolysis, prolongs insulin half-life, and elevates the frequency of hypoglycemia.
 - **Hyperthyroidism / Thyrotoxicosis:** Promotes rapid intestinal glucose absorption, enhances hepatic gluconeogenesis, and accelerates insulin clearance, driving acute glycemic escalation and potential decompensation into [Diabetic Ketoacidosis](/comorbidities/acute-crises-dka-hhs/).
-
-<SourceCard sources={frontmatter.sources} />

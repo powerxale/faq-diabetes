@@ -5,19 +5,23 @@ from __future__ import annotations
 import asyncio
 import json
 from pathlib import Path
-from unittest.mock import AsyncMock, patch
+from unittest.mock import AsyncMock, MagicMock, patch
 
 import pytest
 from fastapi.testclient import TestClient
+from pydantic import SecretStr
 
+from backend.app.config import Settings
 from backend.app.librarian import (
+    call_llm,
     fallback_keyword_routing,
     get_catalog_content,
+    is_safe_https_url,
     parse_catalog_slugs,
     query_librarian,
     resolve_slug_to_file,
 )
-from backend.app.main import QueryCache, app, query_cache
+from backend.app.main import QueryCache, app, normalize_client_ip, query_cache
 from backend.app.safety import evaluate_safety, scrub_personal_metrics
 
 client = TestClient(app)
@@ -60,6 +64,16 @@ def test_allowed_research_queries_pass_safety(research_query: str):
     result = evaluate_safety(research_query)
     assert result.is_blocked is False
     assert result.block_reason is None
+
+
+@pytest.mark.parametrize("educational_query", SHARED_VECTORS["allowed_educational_with_notice"])
+def test_allowed_educational_crisis_queries_pass_with_emergency_notice(educational_query: str):
+    """Clearly educational DKA/ketones/HHS queries must pass while attaching an emergency notice."""
+    result = evaluate_safety(educational_query)
+    assert result.is_blocked is False
+    assert result.block_reason is None
+    assert result.safety_notice is not None
+    assert "EMERGENCY WARNING" in result.safety_notice
 
 
 @pytest.mark.parametrize("pii_case", SHARED_VECTORS["pii_scrubbing"])
@@ -251,3 +265,212 @@ def test_librarian_query_with_keyword_fallback():
         assert len(result.internal_wiki_links) == 1
         assert result.internal_wiki_links[0] == "/subtypes/lada-pathophysiology/"
         assert len(result.external_sources) >= 1
+
+
+def test_secret_str_masks_api_keys_and_url_checks_reject_credentials():
+    """API keys use SecretStr and is_safe_https_url rejects credentials or control chars."""
+    cfg = Settings(GEMINI_API_KEY="AIza-super-secret", TURNSTILE_SECRET="ts-secret")
+    assert "AIza-super-secret" not in repr(cfg)
+    assert "ts-secret" not in repr(cfg)
+    assert isinstance(cfg.GEMINI_API_KEY, SecretStr)
+    assert is_safe_https_url("https://doi.org/10.2337/dbi20-0017") is True
+    assert is_safe_https_url("https://user:pass@evil.example/path") is False
+    assert is_safe_https_url("http://insecure.example") is False
+
+
+def test_direct_httpx_gemini_call_passes_key_in_header_and_caps_tokens(monkeypatch):
+    """call_llm must authenticate via x-goog-api-key header and pass maxOutputTokens."""
+    from backend.app import librarian as lib_mod
+
+    captured: dict[str, object] = {}
+
+    class DummyClient:
+        def __init__(self, *args, **kwargs):
+            pass
+
+        async def __aenter__(self):
+            return self
+
+        async def __aexit__(self, *args):
+            return None
+
+        async def post(self, url, *, headers, json):
+            captured["url"] = url
+            captured["headers"] = headers
+            captured["json"] = json
+            resp = MagicMock()
+            resp.raise_for_status.return_value = None
+            resp.json.return_value = {
+                "candidates": [{"content": {"parts": [{"text": '{"selected_slugs": []}'}]}}]
+            }
+            return resp
+
+    monkeypatch.setattr(lib_mod.settings, "LIBRARIAN_MODEL", "gemini/gemini-2.5-flash")
+    monkeypatch.setattr(lib_mod.settings, "GEMINI_API_KEY", SecretStr("header-only-secret"))
+    monkeypatch.setattr(lib_mod.httpx, "AsyncClient", DummyClient)
+
+    out = asyncio.run(call_llm("sys", "usr", expect_json=True, max_tokens=256))
+    assert out == '{"selected_slugs": []}'
+    assert "header-only-secret" not in str(captured["url"])
+    assert "key=" not in str(captured["url"])
+    assert captured["headers"]["x-goog-api-key"] == "header-only-secret"
+    assert captured["json"]["generationConfig"]["maxOutputTokens"] == 256
+
+
+def test_chunked_oversized_body_rejected_and_middleware_headers_on_429():
+    """Chunked >8KB body returns 413, OPTIONS bypasses rate limit, and 429 carries security + CORS headers."""
+    # Chunked generator without Content-Length exceeding MAX_REQUEST_BODY_BYTES (8192)
+    def chunk_gen():
+        yield b'{"query":"'
+        yield b"a" * 9000
+        yield b'"}'
+
+    res_413 = client.post(
+        "/api/ask",
+        content=chunk_gen(),
+        headers={"Content-Type": "application/json", "Origin": "http://localhost:4321"},
+    )
+    assert res_413.status_code == 413
+    assert res_413.headers.get("x-content-type-options") == "nosniff"
+    assert res_413.headers.get("access-control-allow-origin") == "http://localhost:4321"
+
+    # OPTIONS preflight should not consume rate limit quota
+    for _ in range(15):
+        opt = client.options(
+            "/api/ask",
+            headers={"Origin": "http://localhost:4321", "Access-Control-Request-Method": "POST"},
+        )
+        assert opt.status_code == 200
+
+    # Trigger 429 and confirm security + CORS headers on 429 response
+    assert normalize_client_ip("2001:db8:abcd:12::1") == "2001:db8:abcd:12::/64"
+    last_res = None
+    for _ in range(12):
+        last_res = client.post(
+            "/api/ask",
+            json={"query": "My blood sugar is 480"},
+            headers={"Origin": "http://localhost:4321"},
+        )
+    assert last_res is not None and last_res.status_code == 429
+    assert last_res.headers.get("x-content-type-options") == "nosniff"
+    assert last_res.headers.get("x-frame-options") == "DENY"
+    assert last_res.headers.get("access-control-allow-origin") == "http://localhost:4321"
+    assert last_res.headers.get("cache-control") == "no-store"
+
+
+def test_turnstile_verification_enforced_when_configured(monkeypatch):
+    """When TURNSTILE_SECRET is set, non-emergency /api/ask requires valid siteverify."""
+    from backend.app import main as main_mod
+
+    # Reset rate limiter bucket so previous test doesn't affect this test
+    rate_mw = app.middleware_stack
+    while rate_mw is not None:
+        if hasattr(rate_mw, "request_records"):
+            rate_mw.request_records.clear()
+            break
+        rate_mw = getattr(rate_mw, "app", None)
+
+    monkeypatch.setattr(main_mod.settings, "TURNSTILE_SECRET", SecretStr("ts-secret"))
+    monkeypatch.setattr(main_mod.settings, "TURNSTILE_HOSTNAMES", ["example.com"])
+
+    # Emergency still bypasses Turnstile
+    em = client.post("/api/ask", json={"query": "My blood sugar is 480"})
+    assert em.status_code == 200
+    assert em.json()["is_blocked"] is True
+
+    # Missing token fails closed with 403
+    denied = client.post("/api/ask", json={"query": "What is LADA?"})
+    assert denied.status_code == 403
+
+
+def _clear_rate_limiter_and_cache() -> None:
+    query_cache.cache.clear()
+    rate_mw = app.middleware_stack
+    while rate_mw is not None:
+        if hasattr(rate_mw, "request_records"):
+            rate_mw.request_records.clear()
+            break
+        rate_mw = getattr(rate_mw, "app", None)
+
+
+def test_everyday_natural_language_fallback_routing():
+    """Fallback keyword router maps everyday phrasing via Everyday Search Terms in catalog.md."""
+    catalog_text = get_catalog_content()
+    assert "/comorbidities/diabetic-peripheral-neuropathy/" in fallback_keyword_routing(
+        "Why do I get tingling feet?", catalog_text
+    )
+    assert "/subtypes/lada-pathophysiology/" in fallback_keyword_routing(
+        "What is Type 1.5 diabetes?", catalog_text
+    )
+    assert "/comorbidities/diabetic-retinopathy/" in fallback_keyword_routing(
+        "What causes blurry vision?", catalog_text
+    )
+
+
+def test_mode_selection_and_cache_key_isolation():
+    """mode='simple' (default) and mode='research' use distinct prompts and separate cache keys."""
+    _clear_rate_limiter_and_cache()
+    seen_prompts: list[str] = []
+
+    async def fake_call_llm(system_prompt: str, user_prompt: str, *, expect_json: bool = False, max_tokens: int = 1024):
+        seen_prompts.append(system_prompt)
+        if expect_json:
+            return '{"selected_slugs": ["/subtypes/lada-pathophysiology/"]}'
+        return "Simple explanation" if "8th-grade reading level" in system_prompt else "Research explanation"
+
+    with patch("backend.app.librarian.call_llm", side_effect=fake_call_llm):
+        res_simple = client.post("/api/ask", json={"query": "What is LADA?"})
+        assert res_simple.status_code == 200
+        d1 = res_simple.json()
+        assert d1["mode"] == "simple"
+        assert d1["cached"] is False
+        assert d1["answer_markdown"] == "Simple explanation"
+
+        # Same query in research mode must NOT hit simple cache
+        res_research = client.post("/api/ask", json={"query": "What is LADA?", "mode": "research"})
+        assert res_research.status_code == 200
+        d2 = res_research.json()
+        assert d2["mode"] == "research"
+        assert d2["cached"] is False
+        assert d2["answer_markdown"] == "Research explanation"
+
+        # Repeat simple query hits cache
+        res_simple_cached = client.post("/api/ask", json={"query": "What is LADA?", "mode": "simple"})
+        assert res_simple_cached.status_code == 200
+        assert res_simple_cached.json()["cached"] is True
+
+    assert any("8th-grade reading level" in p for p in seen_prompts)
+    assert any("Emphasize mechanisms, biomarkers" in p for p in seen_prompts)
+
+
+def test_scoped_article_slug_fast_path_validation_and_dka_notice():
+    """article_slug skips Step 1 routing, auto-attaches DKA notice, and rejects traversal with 400."""
+    _clear_rate_limiter_and_cache()
+
+    bad = client.post("/api/ask", json={"query": "Explain this page", "article_slug": "/../../README/"})
+    assert bad.status_code == 400
+
+    unknown = client.post("/api/ask", json={"query": "Explain this page", "article_slug": "/subtypes/does-not-exist/"})
+    assert unknown.status_code == 400
+
+    llm_calls: list[bool] = []
+
+    async def fake_call_llm(system_prompt: str, user_prompt: str, *, expect_json: bool = False, max_tokens: int = 1024):
+        llm_calls.append(expect_json)
+        return "Plain-English summary of DKA and HHS."
+
+    with patch("backend.app.librarian.call_llm", side_effect=fake_call_llm):
+        res = client.post(
+            "/api/ask",
+            json={
+                "query": "Break down the medical terms on this page",
+                "article_slug": "/comorbidities/acute-crises-dka-hhs/",
+                "mode": "simple",
+            },
+        )
+        assert res.status_code == 200
+        data = res.json()
+        assert data["is_blocked"] is False
+        assert data["internal_wiki_links"] == ["/comorbidities/acute-crises-dka-hhs/"]
+        assert "EMERGENCY WARNING" in (data["safety_notice"] or "")
+        assert llm_calls == [False]  # Skipped Step 1 router call

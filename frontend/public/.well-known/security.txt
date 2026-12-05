@@ -1,4 +1,5 @@
+Contact: https://github.com/powerxale/faq-diabetes/security/advisories/new
 Policy: https://github.com/powerxale/faq-diabetes/blob/main/SECURITY.md
 Preferred-Languages: en
-Canonical: https://github.com/powerxale/faq-diabetes/blob/main/frontend/public/.well-known/security.txt
+Canonical: https://diabetes-llm-wiki-frontend.xalengineering.workers.dev/.well-known/security.txt
 Expires: 2027-12-03T00:00:00.000Z

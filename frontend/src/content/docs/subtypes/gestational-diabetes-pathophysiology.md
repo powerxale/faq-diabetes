@@ -15,6 +15,20 @@ affected_systems:
   - "Metabolic"
   - "Reproductive"
   - "Cardiovascular"
+plain_summary:
+  overview: "Gestational diabetes is high blood sugar that first appears during pregnancy. Hormones from the placenta naturally make the body more resistant to insulin so the baby gets enough fuel, and gestational diabetes develops when the pancreas cannot keep up with that extra demand."
+  key_takeaways:
+    - "A large multinational study (HAPO) showed pregnancy blood sugar risk rises smoothly on a continuous scale rather than at one sharp cutoff."
+    - "Different regions use either a one-step or two-step sugar drink test, which changes how many mild cases are diagnosed."
+    - "Data from nearly 800,000 births in France linked gestational diabetes to higher odds of larger newborns, C-sections, and high blood pressure during pregnancy."
+    - "Blood sugar usually returns to normal after delivery, but gestational diabetes signals a higher long-term chance of developing Type 2 diabetes later in life."
+  everyday_terms:
+    - "diabetes during pregnancy"
+    - "gestational diabetes"
+    - "high blood sugar while pregnant"
+    - "placenta insulin resistance"
+    - "pregnancy glucose test"
+    - "Type 2 risk after pregnancy"
 sources:
   - title: "A Clinical Update on Gestational Diabetes Mellitus"
     authors: "Sweeting A, Wong J, Murphy HR, et al."
@@ -39,11 +53,6 @@ related_pages:
   - "/subtypes/prediabetes-igt-ifg-progression/"
   - "/mechanisms/insulin-signaling-and-resistance/"
 ---
-
-import DisclaimerBanner from '../../../components/DisclaimerBanner.astro';
-import SourceCard from '../../../components/SourceCard.astro';
-
-<DisclaimerBanner />
 
 ## Pregnancy Insulin Resistance & Placental Pathophysiology
 
@@ -73,5 +82,3 @@ Across nearly all outcomes, mothers with insulin-treated GDM ($28.1\%$ of GDM ca
 Sweeting et al. (2022) highlight a critical paradigm shift from short-term obstetric outcomes to life-course cardiometabolic risk:
 - **Maternal Trajectory:** GDM identifies latent $\beta$-cell vulnerability and insulin resistance, carrying high postpartum progression toward [Prediabetes](/subtypes/prediabetes-igt-ifg-progression/), [Type 2 Diabetes](/subtypes/type-2-phenotypes-heterogeneity/), and cardiovascular disease.
 - **Offspring Programming:** Although antenatal treatment trials (ACHOIS and MFMU) reduced macrosomia at birth, 5- to 10-year follow-ups did not show reductions in childhood obesity or glucose intolerance. MRI-based infant body-composition tracking showed offspring of mothers with well-controlled GDM had $16.0\%$ greater adipose tissue ($95\%\text{ CI } 6.0\%-27.1\%$, $p = 0.002$) by 2 months postpartum despite comparable birth adiposity and breastfeeding rates, indicating persistent intrauterine metabolic programming (Sweeting et al., 2022).
-
-<SourceCard sources={frontmatter.sources} />

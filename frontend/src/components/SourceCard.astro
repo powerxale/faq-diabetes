@@ -16,6 +16,16 @@ interface Props {
 
 const { sources = [], source } = Astro.props;
 const sourceList: Source[] = source ? [source] : sources;
+
+function isSafeHttpsUrl(rawUrl: unknown): boolean {
+  if (typeof rawUrl !== 'string') return false;
+  try {
+    const parsed = new URL(rawUrl.trim());
+    return parsed.protocol === 'https:' && !parsed.username && !parsed.password;
+  } catch {
+    return false;
+  }
+}
 ---
 
 {sourceList.length > 0 && (
@@ -29,8 +39,8 @@ const sourceList: Source[] = source ? [source] : sources;
             <span class="source-year">{s.year}</span>
           </div>
           <h4 class="source-title">
-            {s.url_or_doi.startsWith('https://') ? (
-              <a href={s.url_or_doi} target="_blank" rel="noopener noreferrer">
+            {isSafeHttpsUrl(s.url_or_doi) ? (
+              <a href={s.url_or_doi.trim()} target="_blank" rel="noopener noreferrer">
                 {s.title}
                 <span class="external-icon" aria-hidden="true"> ↗</span>
               </a>

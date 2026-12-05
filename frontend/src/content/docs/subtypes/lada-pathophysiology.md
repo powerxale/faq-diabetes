@@ -13,6 +13,20 @@ affected_systems:
   - "Endocrine"
   - "Immune"
   - "Metabolic"
+plain_summary:
+  overview: "LADA (often called Type 1.5 diabetes) is a slower-moving form of autoimmune diabetes that starts in adulthood. Because it develops gradually without needing insulin right away, it is commonly mistaken for Type 2 diabetes early on."
+  key_takeaways:
+    - "LADA accounts for roughly 2% to 12% of adult-onset diabetes cases and is most often identified by GAD65 immune antibodies in the blood."
+    - "Natural insulin output (measured by C-peptide) declines slowly over years (median ~5.4 years in a 10-year study), rather than within months like classic childhood Type 1."
+    - "Higher GAD65 antibody levels are linked to a faster drop in insulin production, while lower levels can resemble Type 2 diabetes."
+    - "People with LADA share genetic markers with autoimmune thyroid and celiac disease."
+  everyday_terms:
+    - "Type 1.5 diabetes"
+    - "LADA diabetes"
+    - "adult onset Type 1 misdiagnosed as Type 2"
+    - "GAD65 antibody test"
+    - "slowly developing autoimmune diabetes"
+    - "when do LADA patients need insulin"
 sources:
   - title: "Management of Latent Autoimmune Diabetes in Adults: A Consensus Statement From an International Expert Panel"
     authors: "Buzzetti R, Tuomi T, Mauricio D, et al."
@@ -45,11 +59,6 @@ related_pages:
   - "/comorbidities/autoimmune-thyroid-celiac-overlap/"
   - "/mechanisms/glycemic-variability-endothelium/"
 ---
-
-import DisclaimerBanner from '../../../components/DisclaimerBanner.astro';
-import SourceCard from '../../../components/SourceCard.astro';
-
-<DisclaimerBanner />
 
 ## Overview & Diagnostic Definition
 
@@ -85,5 +94,3 @@ Because C-peptide decline serves as a direct proxy for residual $\beta$-cell res
 ## Microvascular Implications and Related Pathways
 
 As $\beta$-cell reserve deteriorates, postprandial glucose surges and oscillating glycemic episodes induce systemic endothelial oxidative injury, analyzed in [Glycemic Variability and Endothelial Dysfunction](/mechanisms/glycemic-variability-endothelium/). Surveillance for shared autoimmune disorders is addressed in [Autoimmune Thyroid and Celiac Disease Overlap](/comorbidities/autoimmune-thyroid-celiac-overlap/).
-
-<SourceCard sources={frontmatter.sources} />

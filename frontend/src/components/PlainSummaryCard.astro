@@ -1,0 +1,116 @@
+---
+// PlainSummaryCard.astro
+interface PlainSummary {
+  overview: string;
+  key_takeaways: string[];
+  everyday_terms?: string[];
+}
+
+interface Props {
+  summary: PlainSummary;
+}
+
+const { summary } = Astro.props;
+const takeaways = Array.isArray(summary.key_takeaways) ? summary.key_takeaways : [];
+---
+
+<section class="plain-summary-card not-content" aria-label="In Plain English Summary">
+  <div class="plain-summary-header">
+    <span class="plain-summary-badge">In Plain English</span>
+    <span class="plain-summary-subtitle">Quick Guide</span>
+  </div>
+  <p class="plain-summary-overview">{summary.overview}</p>
+  {takeaways.length > 0 && (
+    <div class="plain-summary-takeaways">
+      <h3>Key Takeaways</h3>
+      <ul>
+        {takeaways.map((item) => (
+          <li>{item}</li>
+        ))}
+      </ul>
+    </div>
+  )}
+  <p class="plain-summary-footer">
+    Detailed scientific breakdown and primary studies follow below.
+  </p>
+</section>
+
+<style>
+  .plain-summary-card {
+    margin: 1.25rem 0;
+    padding: 1.15rem 1.35rem;
+    border-radius: 10px;
+    border: 1px solid var(--sl-color-green, #16a34a);
+    background: var(--sl-color-green-low, rgba(22, 163, 74, 0.08));
+    color: var(--sl-color-text, #1e293b);
+  }
+
+  :global([data-theme='dark']) .plain-summary-card {
+    background: rgba(22, 163, 74, 0.12);
+    border-color: var(--sl-color-green-high, #22c55e);
+  }
+
+  .plain-summary-header {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-bottom: 0.65rem;
+  }
+
+  .plain-summary-badge {
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
+    background: var(--sl-color-green, #16a34a);
+    color: #ffffff;
+  }
+
+  .plain-summary-subtitle {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--sl-color-green-high, #15803d);
+  }
+
+  :global([data-theme='dark']) .plain-summary-subtitle {
+    color: var(--sl-color-green-high, #86efac);
+  }
+
+  .plain-summary-overview {
+    margin: 0 0 0.85rem;
+    font-size: 0.98rem;
+    line-height: 1.55;
+  }
+
+  .plain-summary-takeaways h3 {
+    margin: 0 0 0.4rem;
+    font-size: 0.88rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--sl-color-gray-2, #475569);
+  }
+
+  :global([data-theme='dark']) .plain-summary-takeaways h3 {
+    color: var(--sl-color-gray-2, #cbd5e1);
+  }
+
+  .plain-summary-takeaways ul {
+    margin: 0;
+    padding-left: 1.25rem;
+    font-size: 0.92rem;
+    line-height: 1.5;
+  }
+
+  .plain-summary-takeaways li {
+    margin-bottom: 0.35rem;
+  }
+
+  .plain-summary-footer {
+    margin: 0.75rem 0 0;
+    font-size: 0.8rem;
+    font-style: italic;
+    color: var(--sl-color-gray-3, #64748b);
+  }
+</style>

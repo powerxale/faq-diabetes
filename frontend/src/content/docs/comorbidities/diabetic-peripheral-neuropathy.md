@@ -14,6 +14,20 @@ affected_systems:
   - "Nervous"
   - "Cardiovascular"
   - "Metabolic"
+plain_summary:
+  overview: "Diabetic peripheral neuropathy is damage to the nerves outside the brain and spinal cord—most often affecting the feet and legs. It can cause tingling, burning pain, or quiet numbness that raises the risk of unnoticed foot injuries."
+  key_takeaways:
+    - "Up to half of people with diabetic nerve damage feel no pain at all, making numbness easy to miss without foot checks."
+    - "In a U.K. study of 15,692 adults, 26% of people with normal basic reflex/vibration exams still reported painful small-fiber nerve symptoms."
+    - "Tight blood sugar control dramatically cut nerve damage by 78% in Type 1 diabetes (DCCT/EDIC), but reduced it by only 5%–9% in Type 2 trials."
+    - "A biopsy study of 427 participants found high blood triglycerides—not A1c alone—predicted faster loss of nerve fibers in Type 2 diabetes."
+  everyday_terms:
+    - "tingling feet diabetes"
+    - "numb toes and nerve pain"
+    - "diabetic neuropathy"
+    - "burning feet at night"
+    - "foot ulcers and nerve damage"
+    - "triglycerides and nerve loss"
 sources:
   - title: "Diabetic Neuropathy: A Position Statement by the American Diabetes Association"
     authors: "Pop-Busui R, Boulton AJ, Feldman EL, et al."
@@ -40,11 +54,6 @@ related_pages:
   - "/comorbidities/cardiovascular-atherosclerosis/"
 ---
 
-import DisclaimerBanner from '../../../components/DisclaimerBanner.astro';
-import SourceCard from '../../../components/SourceCard.astro';
-
-<DisclaimerBanner />
-
 ## Classification & Clinical Burden of Diabetic Neuropathies
 
 Diabetic neuropathies represent the most prevalent chronic complications of diabetes, encompassing diffuse distal symmetric polyneuropathy (DSPN—involving small unmyelinated C/A$\delta$ fibers, large myelinated A$\alpha$/A$\beta$ fibers, or mixed injury), autonomic neuropathies (especially cardiovascular autonomic neuropathy [CAN] and gastroparesis), mononeuropathies, and radiculoplexus neuropathies (Pop-Busui et al., 2017). Up to $50\%$ of DSPN cases remain asymptomatic despite progressive sensory loss, predisposing to unrecognized plantar trauma, foot ulceration, and lower-limb amputation—and small-fiber injury can already emerge during [Prediabetes](/subtypes/prediabetes-igt-ifg-progression/).
@@ -68,5 +77,3 @@ Why does T2D neuropathy progress despite adequate $\text{HbA}_{1\text{c}}$? In a
 - When $n=208$ participants were matched for identical baseline neuropathy severity and split into rapidly progressing (MFD loss $\ge 500\text{ fibers/mm}^2$, $> 25\%$ decline, $p < 0.0001$) versus nonprogressing ($\le 100\text{ fibers/mm}^2$ loss) groups, **$\text{HbA}_{1\text{c}}$, age, BMI, and diabetes duration did not differ between groups**—whereas **elevated baseline triglycerides ($p = 0.04$) and lower baseline peroneal motor NCV ($p = 0.008$) were the only parameters significantly predicting structural fiber loss**.
 
 These findings align with [Glycemic Variability and Endothelial Dysfunction](/mechanisms/glycemic-variability-endothelium/) and [Macrovascular Disease](/comorbidities/cardiovascular-atherosclerosis/), demonstrating that in T2D, dyslipidemia, microvascular vasa nervorum ischemia, and impaired neurotrophic insulin signaling act alongside hyperglycemia to drive axonal degeneration and Schwann cell injury.
-
-<SourceCard sources={frontmatter.sources} />

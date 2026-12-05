@@ -2,28 +2,139 @@
 
 from __future__ import annotations
 
+import ipaddress
 import logging
 import time
 import uuid
 from collections import OrderedDict
 from pathlib import Path
-from typing import Any
+from typing import Any, Literal
 
-from fastapi import FastAPI, HTTPException, Request, Response, status
+import httpx
+from fastapi import FastAPI, HTTPException, status
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.middleware.trustedhost import TrustedHostMiddleware
 from pydantic import BaseModel, Field
-from starlette.middleware.base import BaseHTTPMiddleware
+from starlette.datastructures import Headers, MutableHeaders
+from starlette.middleware.body_limit import RequestBodyLimitMiddleware
+from starlette.responses import Response
+from starlette.types import ASGIApp, Message, Receive, Scope, Send
 
 from backend.app.config import settings
 from backend.app.librarian import (
+    DKA_HHS_SLUG,
     get_catalog_content,
     parse_catalog_slugs,
     query_librarian,
+    resolve_slug_to_file,
 )
-from backend.app.safety import evaluate_safety
+from backend.app.safety import EDUCATIONAL_EMERGENCY_NOTICE, evaluate_safety
 
 logger = logging.getLogger(__name__)
+
+
+def normalize_client_ip(raw_ip: str | None) -> str:
+    """Normalize IPv6 addresses to /64 prefix to prevent per-address rate-limit rotation."""
+    cleaned = (raw_ip or "").strip().split("%")[0]
+    if not cleaned:
+        return "127.0.0.1"
+    try:
+        addr = ipaddress.ip_address(cleaned)
+        if isinstance(addr, ipaddress.IPv6Address):
+            return str(ipaddress.ip_network(f"{addr}/64", strict=False))
+        return str(addr)
+    except ValueError:
+        return cleaned
+
+
+class SecurityHeadersMiddleware:
+    """Pure ASGI middleware attaching security headers to all HTTP responses."""
+
+    def __init__(self, app: ASGIApp) -> None:
+        self.app = app
+
+    async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
+        if scope["type"] != "http":
+            await self.app(scope, receive, send)
+            return
+
+        path = scope.get("path", "")
+
+        async def send_with_headers(message: Message) -> None:
+            if message["type"] == "http.response.start":
+                headers = MutableHeaders(scope=message)
+                headers["X-Content-Type-Options"] = "nosniff"
+                headers["X-Frame-Options"] = "DENY"
+                headers["Content-Security-Policy"] = "default-src 'none'; frame-ancestors 'none'"
+                headers["Cross-Origin-Resource-Policy"] = "same-origin"
+                headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
+                headers["Permissions-Policy"] = "camera=(), microphone=(), geolocation=()"
+                if path.startswith("/api/"):
+                    headers["Cache-Control"] = "no-store"
+            await send(message)
+
+        await self.app(scope, receive, send_with_headers)
+
+
+class RateLimitMiddleware:
+    """Bounded pure ASGI per-IP rate limiting middleware for POST /api/ask."""
+
+    def __init__(
+        self,
+        app: ASGIApp,
+        max_requests_per_minute: int = 10,
+        max_tracked_ips: int = 10000,
+    ) -> None:
+        self.app = app
+        self.max_requests = max_requests_per_minute
+        self.max_tracked_ips = max_tracked_ips
+        self.request_records: OrderedDict[str, list[float]] = OrderedDict()
+
+    def _extract_client_ip(self, scope: Scope) -> str:
+        client = scope.get("client")
+        peer_ip = client[0] if client else "127.0.0.1"
+        if peer_ip in settings.TRUSTED_PROXY_IPS:
+            headers = Headers(scope=scope)
+            cf_ip = headers.get("cf-connecting-ip")
+            if cf_ip:
+                return normalize_client_ip(cf_ip)
+            xff = headers.get("x-forwarded-for")
+            if xff:
+                return normalize_client_ip(xff.split(",")[0])
+        return normalize_client_ip(peer_ip)
+
+    async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
+        if (
+            scope["type"] == "http"
+            and scope.get("method", "").upper() == "POST"
+            and scope.get("path", "").startswith("/api/ask")
+        ):
+            client_ip = self._extract_client_ip(scope)
+            now = time.time()
+            cutoff = now - 60.0
+
+            existing = self.request_records.get(client_ip, [])
+            timestamps = [t for t in existing if t > cutoff]
+            if len(timestamps) >= self.max_requests:
+                self.request_records[client_ip] = timestamps
+                self.request_records.move_to_end(client_ip)
+                response = Response(
+                    content='{"detail": "Rate limit exceeded. Please wait a minute before querying again."}',
+                    status_code=status.HTTP_429_TOO_MANY_REQUESTS,
+                    media_type="application/json",
+                    headers={"Retry-After": "60"},
+                )
+                await response(scope, receive, send)
+                return
+
+            timestamps.append(now)
+            self.request_records[client_ip] = timestamps
+            self.request_records.move_to_end(client_ip)
+            while len(self.request_records) > self.max_tracked_ips:
+                self.request_records.popitem(last=False)
+
+        await self.app(scope, receive, send)
+
 
 app = FastAPI(
     title="Diabetes Literature AI Librarian API",
@@ -34,13 +145,17 @@ app = FastAPI(
     openapi_url="/openapi.json" if settings.ENABLE_API_DOCS else None,
 )
 
-# Restrict accepted Host headers
+# Starlette evaluates middlewares in LIFO order:
+# Outermost -> SecurityHeaders -> TrustedHost -> CORS -> RequestBodyLimit -> RateLimit -> Router
 app.add_middleware(
-    TrustedHostMiddleware,
-    allowed_hosts=settings.ALLOWED_HOSTS,
+    RateLimitMiddleware,
+    max_requests_per_minute=settings.RATE_LIMIT_PER_MINUTE,
+    max_tracked_ips=settings.MAX_RATE_LIMIT_IPS,
 )
-
-# CORS Middleware (no credentials, explicit methods/headers)
+app.add_middleware(
+    RequestBodyLimitMiddleware,
+    max_body_size=settings.MAX_REQUEST_BODY_BYTES,
+)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=settings.CORS_ORIGINS,
@@ -48,85 +163,11 @@ app.add_middleware(
     allow_methods=["GET", "POST", "OPTIONS"],
     allow_headers=["Content-Type"],
 )
-
-
-class SecurityHeadersMiddleware(BaseHTTPMiddleware):
-    """Attach security headers and enforce request body size limits."""
-
-    def __init__(self, app, max_body_bytes: int = 8192):
-        super().__init__(app)
-        self.max_body_bytes = max_body_bytes
-
-    async def dispatch(self, request: Request, call_next):
-        content_length = request.headers.get("content-length")
-        if content_length:
-            try:
-                if int(content_length) > self.max_body_bytes:
-                    return Response(
-                        content='{"detail": "Request payload too large."}',
-                        status_code=status.HTTP_413_CONTENT_TOO_LARGE,
-                        media_type="application/json",
-                    )
-            except ValueError:
-                return Response(
-                    content='{"detail": "Invalid Content-Length header."}',
-                    status_code=status.HTTP_400_BAD_REQUEST,
-                    media_type="application/json",
-                )
-
-        response = await call_next(request)
-        response.headers["X-Content-Type-Options"] = "nosniff"
-        response.headers["X-Frame-Options"] = "DENY"
-        response.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
-        response.headers["Permissions-Policy"] = "camera=(), microphone=(), geolocation=()"
-        if request.url.path.startswith("/api/"):
-            response.headers["Cache-Control"] = "no-store"
-        return response
-
-
-app.add_middleware(SecurityHeadersMiddleware, max_body_bytes=settings.MAX_REQUEST_BODY_BYTES)
-
-
-# Bounded In-Memory Rate Limiting Middleware (LRU eviction caps memory growth)
-class RateLimitMiddleware(BaseHTTPMiddleware):
-    def __init__(self, app, max_requests_per_minute: int = 30, max_tracked_ips: int = 10000):
-        super().__init__(app)
-        self.max_requests = max_requests_per_minute
-        self.max_tracked_ips = max_tracked_ips
-        self.request_records: OrderedDict[str, list[float]] = OrderedDict()
-
-    async def dispatch(self, request: Request, call_next):
-        if request.url.path.startswith("/api/ask"):
-            client_ip = request.client.host if request.client else "127.0.0.1"
-            now = time.time()
-            cutoff = now - 60.0
-
-            existing = self.request_records.get(client_ip, [])
-            timestamps = [t for t in existing if t > cutoff]
-            if len(timestamps) >= self.max_requests:
-                self.request_records[client_ip] = timestamps
-                self.request_records.move_to_end(client_ip)
-                return Response(
-                    content='{"detail": "Rate limit exceeded. Please wait a minute before querying again."}',
-                    status_code=status.HTTP_429_TOO_MANY_REQUESTS,
-                    media_type="application/json",
-                    headers={"Retry-After": "60"},
-                )
-
-            timestamps.append(now)
-            self.request_records[client_ip] = timestamps
-            self.request_records.move_to_end(client_ip)
-            while len(self.request_records) > self.max_tracked_ips:
-                self.request_records.popitem(last=False)
-
-        return await call_next(request)
-
-
 app.add_middleware(
-    RateLimitMiddleware,
-    max_requests_per_minute=settings.RATE_LIMIT_PER_MINUTE,
-    max_tracked_ips=settings.MAX_RATE_LIMIT_IPS,
+    TrustedHostMiddleware,
+    allowed_hosts=settings.ALLOWED_HOSTS,
 )
+app.add_middleware(SecurityHeadersMiddleware)
 
 
 # Bounded In-Memory TTL/LRU Cache for identical queries
@@ -158,9 +199,38 @@ query_cache = QueryCache(
 )
 
 
+async def verify_turnstile_token(token: str | None) -> bool:
+    """Verify Cloudflare Turnstile token when TURNSTILE_SECRET is configured."""
+    secret = settings.TURNSTILE_SECRET.get_secret_value().strip()
+    if not secret:
+        return True
+    if not token or len(token) > 2048 or not settings.TURNSTILE_HOSTNAMES:
+        return False
+
+    try:
+        async with httpx.AsyncClient(timeout=10.0) as client:
+            resp = await client.post(
+                "https://challenges.cloudflare.com/turnstile/v0/siteverify",
+                data={"secret": secret, "response": token},
+            )
+            if resp.status_code != 200:
+                return False
+            result = resp.json()
+            return (
+                result.get("success") is True
+                and result.get("action") == "ask"
+                and result.get("hostname") in set(settings.TURNSTILE_HOSTNAMES)
+            )
+    except (httpx.HTTPError, ValueError):
+        return False
+
+
 # Request and Response Models
 class AskRequest(BaseModel):
     query: str = Field(..., min_length=2, max_length=1000, description="User question about diabetes research")
+    cf_turnstile_response: str | None = Field(default=None, max_length=2048)
+    mode: Literal["simple", "research"] = "simple"
+    article_slug: str | None = Field(default=None, max_length=120)
 
 
 class AskResponse(BaseModel):
@@ -170,6 +240,8 @@ class AskResponse(BaseModel):
     disclaimer: str
     is_blocked: bool = False
     cached: bool = False
+    mode: str = "simple"
+    safety_notice: str | None = None
 
 
 class HealthResponse(BaseModel):
@@ -206,7 +278,22 @@ async def ask_archive(request: AskRequest):
     """Process user query with pre-LLM safety guardrails and two-step literature lookup."""
     query_text = request.query.strip()
 
-    # 1. Evaluate Pre-LLM Safety
+    scoped_slug: str | None = None
+    if request.article_slug is not None and request.article_slug.strip() != "":
+        candidate = request.article_slug.strip().lower()
+        if not candidate.startswith("/"):
+            candidate = f"/{candidate}"
+        if not candidate.endswith("/"):
+            candidate = f"{candidate}/"
+        allowed_slugs = set(parse_catalog_slugs(get_catalog_content()))
+        if not resolve_slug_to_file(candidate, allowed_slugs=allowed_slugs):
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail="Invalid or unknown article_slug",
+            )
+        scoped_slug = candidate
+
+    # 1. Evaluate Pre-LLM Safety (before Turnstile so emergency alerts are never delayed)
     safety = evaluate_safety(query_text)
     if safety.is_blocked:
         return AskResponse(
@@ -216,17 +303,35 @@ async def ask_archive(request: AskRequest):
             disclaimer="Automated safety block: Emergency triage or prescriptive advice requested.",
             is_blocked=True,
             cached=False,
+            mode=request.mode,
+            safety_notice=None,
         )
 
-    # 2. Check normalized in-memory TTL cache (without mutating stored dict)
-    normalized_cache_key = safety.sanitized_query.lower()
+    effective_notice = safety.safety_notice or (
+        EDUCATIONAL_EMERGENCY_NOTICE if scoped_slug == DKA_HHS_SLUG else None
+    )
+
+    # 2. Optional Turnstile verification when configured
+    if not await verify_turnstile_token(request.cf_turnstile_response):
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Bot verification failed.",
+        )
+
+    # 3. Check normalized in-memory TTL cache (without mutating stored dict)
+    normalized_cache_key = f"v2|{request.mode}|{scoped_slug or '*'}|{safety.sanitized_query.lower()}"
     cached_result = query_cache.get(normalized_cache_key)
     if cached_result:
         return AskResponse(**{**cached_result, "cached": True})
 
-    # 3. Two-Step Catalog Routing & Grounded Synthesis
+    # 4. Two-Step Catalog Routing (or scoped fast path) & Grounded Synthesis
     try:
-        librarian_response = await query_librarian(safety.sanitized_query)
+        librarian_response = await query_librarian(
+            safety.sanitized_query,
+            mode=request.mode,
+            article_slug=scoped_slug,
+            safety_notice=effective_notice,
+        )
     except Exception as exc:
         request_id = str(uuid.uuid4())
         logger.exception("Librarian engine error (ref=%s): %s", request_id, type(exc).__name__)
@@ -242,6 +347,8 @@ async def ask_archive(request: AskRequest):
         "disclaimer": librarian_response.disclaimer,
         "is_blocked": False,
         "cached": False,
+        "mode": librarian_response.mode,
+        "safety_notice": librarian_response.safety_notice,
     }
 
     query_cache.set(normalized_cache_key, response_data)

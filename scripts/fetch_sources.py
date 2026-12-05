@@ -11,6 +11,7 @@ from __future__ import annotations
 import argparse
 import datetime
 import hashlib
+import ipaddress
 import json
 import logging
 import math
@@ -18,14 +19,15 @@ import os
 import re
 import sys
 import time
-import xml.etree.ElementTree as ET
 from collections.abc import Iterable
 from pathlib import Path
 from typing import Any, Self
+from urllib.parse import urlsplit
 
 import httpx
 import yaml
 from defusedxml import ElementTree as SafeET
+from defusedxml.common import DefusedXmlException
 
 logger = logging.getLogger("fetch_sources")
 
@@ -196,8 +198,32 @@ def upsert_manifest_entry(
     return new_entry
 
 
+def _validate_https_public_url(url: str) -> None:
+    """Reject non-HTTPS URLs and redirects pointing to private/loopback hosts."""
+    parsed = urlsplit(url)
+    if parsed.scheme != "https" or not parsed.hostname:
+        raise ValueError(f"Blocked non-HTTPS or malformed URL: {url}")
+    try:
+        ip = ipaddress.ip_address(parsed.hostname)
+        if ip.is_private or ip.is_loopback or ip.is_link_local or ip.is_reserved or ip.is_multicast:
+            raise ValueError(f"Blocked non-public IP redirect target: {parsed.hostname}")
+    except ValueError as exc:
+        if "Blocked" in str(exc):
+            raise
+        if parsed.hostname.lower() in {"localhost", "localhost.localdomain"}:
+            raise ValueError("Blocked localhost redirect target") from exc
+
+
+def _enforce_https_redirect(response: httpx.Response) -> None:
+    if response.is_redirect:
+        location = response.headers.get("location")
+        if location:
+            target = str(response.url.join(location))
+            _validate_https_public_url(target)
+
+
 class RateLimitedClient:
-    """Polite HTTP client with rate limiting and exponential backoff."""
+    """Polite HTTP client with rate limiting, HTTPS-only redirects, and exponential backoff."""
 
     def __init__(
         self,
@@ -217,10 +243,32 @@ class RateLimitedClient:
             timeout=timeout,
             follow_redirects=True,
             headers={"User-Agent": ua},
+            event_hooks={"response": [_enforce_https_redirect]},
         )
 
-    def close(self) -> None:
-        self._client.close()
+    def get_bounded_text(self, url: str, max_bytes: int) -> str | None:
+        """Stream an HTTPS response body while enforcing a hard byte ceiling."""
+        _validate_https_public_url(url)
+        elapsed = time.monotonic() - self._last_request_ts
+        if elapsed < self.min_interval:
+            time.sleep(self.min_interval - elapsed)
+        self._last_request_ts = time.monotonic()
+
+        with self._client.stream("GET", url) as resp:
+            if resp.status_code != 200:
+                return None
+            declared = resp.headers.get("content-length")
+            if declared and declared.isdigit() and int(declared) > max_bytes:
+                raise ValueError(f"XML payload exceeds {max_bytes // (1024 * 1024)} MB safety limit")
+            chunks: list[bytes] = []
+            total = 0
+            for chunk in resp.iter_bytes():
+                total += len(chunk)
+                if total > max_bytes:
+                    raise ValueError(f"XML payload exceeds {max_bytes // (1024 * 1024)} MB safety limit")
+                chunks.append(chunk)
+            encoding = resp.encoding or "utf-8"
+            return b"".join(chunks).decode(encoding, errors="replace")
 
     def __enter__(self) -> Self:
         return self
@@ -229,6 +277,7 @@ class RateLimitedClient:
         self.close()
 
     def get(self, url: str, params: dict[str, Any] | None = None) -> httpx.Response:
+        _validate_https_public_url(url)
         last_exc: Exception | None = None
         for attempt in range(self.max_retries):
             elapsed = time.monotonic() - self._last_request_ts
@@ -251,6 +300,9 @@ class RateLimitedClient:
         if last_exc:
             raise last_exc
         return resp  # type: ignore[possibly-undefined]
+
+    def close(self) -> None:
+        self._client.close()
 
 
 class EuropePMCClient:
@@ -300,12 +352,12 @@ class EuropePMCClient:
 
     def fetch_fulltext_xml(self, pmcid: str) -> str | None:
         clean_pmcid = pmcid.strip().upper()
-        if not clean_pmcid:
+        if not clean_pmcid or not re.match(r"^PMC[0-9]+$", clean_pmcid):
             return None
-        resp = self.http.get(f"{self.BASE_URL}/{clean_pmcid}/fullTextXML")
-        if resp.status_code != 200:
+        url = f"{self.BASE_URL}/{clean_pmcid}/fullTextXML"
+        text = self.http.get_bounded_text(url, MAX_XML_BYTES)
+        if not text:
             return None
-        text = resp.text
         if "<article" not in text and "<body" not in text:
             return None
         return text
@@ -536,13 +588,13 @@ def evaluate_candidate(
     return True, total_score, study_type, "accepted"
 
 
-def _clean_xml_text(elem: ET.Element | None) -> str:
+def _clean_xml_text(elem: Any | None) -> str:
     """Recursively extract readable text from a JATS XML element."""
     if elem is None:
         return ""
     parts: list[str] = []
 
-    def _walk(node: ET.Element) -> None:
+    def _walk(node: Any) -> None:
         tag = node.tag.split("}")[-1].lower()
         if tag in {"xref", "ext-link"} and not (node.text or "").strip():
             # Skip empty citation markers, keep tail text
@@ -889,12 +941,16 @@ def harvest_topic(
             continue
 
         pmcid = str(rec.get("pmcid") or "").strip()
-        xml_text = epmc.fetch_fulltext_xml(pmcid) if pmcid else None
+        try:
+            xml_text = epmc.fetch_fulltext_xml(pmcid) if pmcid else None
+        except (httpx.HTTPError, ValueError) as exc:
+            logger.warning("JATS XML fetch failed for %s (%s)", pmcid, exc)
+            xml_text = None
         if xml_text:
             try:
                 sections = parse_jats_xml(xml_text)
                 access_level = "full_text_oa"
-            except ET.ParseError as exc:
+            except (DefusedXmlException, SafeET.ParseError, ValueError) as exc:
                 logger.warning("JATS XML parse failed for %s (%s)", pmcid, exc)
                 xml_text = None
 

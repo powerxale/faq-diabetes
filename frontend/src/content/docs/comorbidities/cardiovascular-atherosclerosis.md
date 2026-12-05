@@ -14,6 +14,19 @@ affected_systems:
   - "Cardiovascular"
   - "Metabolic"
   - "Immune"
+plain_summary:
+  overview: "Diabetes speeds up plaque buildup in large arteries (atherosclerosis) and strains the heart muscle, raising risks of heart attack, stroke, heart failure, and poor leg circulation. Heart and kidney health are closely tied together—protecting one helps protect the other."
+  key_takeaways:
+    - "People with both Type 2 diabetes and kidney disease face higher risk from heart disease and heart failure than from reaching dialysis."
+    - "Clinical trials show SGLT2 inhibitors protect the heart and kidneys largely through pressure, oxygen, and fluid effects rather than blood sugar lowering alone."
+    - "Research in 2,595 cardiac patients showed gut bacteria convert red-meat L-carnitine into TMAO, a compound linked to clogged arteries when elevated."
+    - "Large biobank genetics (FinnGen, n=224,737) are pinpointing inherited variants that influence heart and metabolic risk."
+  everyday_terms:
+    - "diabetes heart disease"
+    - "clogged arteries and diabetes"
+    - "heart failure and diabetes"
+    - "poor circulation in legs PAD"
+    - "gut bacteria TMAO and heart risk"
 sources:
   - title: "SGLT2 Inhibition for CKD and Cardiovascular Disease in Type 2 Diabetes: Report of a Scientific Workshop Sponsored by the National Kidney Foundation"
     authors: "Tuttle KR, Brosius FC, Cavender MA, et al."
@@ -41,11 +54,6 @@ related_pages:
   - "/comorbidities/diabetic-peripheral-neuropathy/"
 ---
 
-import DisclaimerBanner from '../../../components/DisclaimerBanner.astro';
-import SourceCard from '../../../components/SourceCard.astro';
-
-<DisclaimerBanner />
-
 ## The Cardiorenal–Atherosclerotic Nexus in Diabetes
 
 Atherosclerotic cardiovascular disease (ASCVD)—encompassing coronary artery disease (CAD), cerebrovascular disease, and peripheral arterial disease (PAD)—and heart failure represent the leading causes of mortality in individuals with diabetes, particularly when coexisting with [Diabetic Kidney Disease](/comorbidities/diabetic-kidney-disease/) (Tuttle et al., 2021). Patients with Type 2 diabetes and CKD are statistically more likely to die from ASCVD or heart failure than to survive to require kidney replacement therapy, making microvascular disease ([retinopathy](/comorbidities/diabetic-retinopathy/) and [neuropathy](/comorbidities/diabetic-peripheral-neuropathy/)) and macrovascular atherosclerosis tightly coupled manifestations of systemic endothelial, metabolic, and immune injury.
@@ -64,5 +72,3 @@ Host genetics and diet–microbiome metabolism jointly shape atherosclerotic sus
   - Intestinal bacteria metabolize dietary L-carnitine (abundant in red meat) into trimethylamine (TMA), which hepatic flavin monooxygenases oxidize to pro-atherogenic **trimethylamine-N-oxide (TMAO)**; a 1-week course of poorly absorbed oral antibiotics completely suppressed $\text{d}_3$-TMAO formation until gut re-colonization.
   - Omnivores produced markedly more TMAO after an L-carnitine challenge than long-term vegans/vegetarians, linked to fecal *Prevotella*-enriched enterotypes ($p < 0.05$).
   - Among $n=2,595$ GeneBank cardiac patients, elevated fasting plasma L-carnitine predicted increased prevalent CVD and 3-year incident MACE (myocardial infarction, stroke, or death), **exclusively when plasma TMAO levels were concurrently elevated**—with mechanistic murine data showing TMAO suppresses reverse cholesterol transport (downregulating hepatic *Cyp7a1* bile acid synthesis) and promotes macrophage scavenger-receptor foam cell formation.
-
-<SourceCard sources={frontmatter.sources} />

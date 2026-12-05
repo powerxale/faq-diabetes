@@ -354,7 +354,7 @@ def test_validate_wiki_bidirectional_and_coverage(tmp_path: Path):
     (docs / "mechanisms").mkdir(parents=True)
     (docs / "comorbidities").mkdir(parents=True)
 
-    (docs / "subtypes" / "alpha.mdx").write_text(
+    (docs / "subtypes" / "alpha.md").write_text(
         """---
 title: "Alpha"
 diabetes_subtypes: ["Type 1"]
@@ -374,7 +374,7 @@ Body text linking to [Beta](/mechanisms/beta/).
 """,
         encoding="utf-8",
     )
-    (docs / "mechanisms" / "beta.mdx").write_text(
+    (docs / "mechanisms" / "beta.md").write_text(
         """---
 title: "Beta"
 diabetes_subtypes: ["Type 2"]
@@ -464,7 +464,7 @@ def test_validate_wiki_rejects_non_https_source_urls(tmp_path):
     """validate_wiki_corpus must reject javascript: or http:// url_or_doi values."""
     docs = tmp_path / "docs"
     (docs / "subtypes").mkdir(parents=True)
-    (docs / "subtypes" / "xss.mdx").write_text(
+    (docs / "subtypes" / "xss.md").write_text(
         """---
 title: "XSS Test"
 diabetes_subtypes: ["Type 1"]
@@ -486,3 +486,34 @@ Body.
 
     errors, _, _ = validate_wiki.validate_wiki_corpus(docs, catalog_path)
     assert any("must be a safe https:// URL" in e for e in errors)
+
+
+def test_validate_wiki_rejects_mdx_and_unsafe_body_html(tmp_path):
+    """validate_wiki_corpus rejects .mdx files in category folders, raw HTML, and unsafe body links."""
+    docs = tmp_path / "docs"
+    (docs / "subtypes").mkdir(parents=True)
+    (docs / "subtypes" / "bad.mdx").write_text(
+        """---
+title: "Bad MDX"
+diabetes_subtypes: ["Type 1"]
+correlated_conditions: ["None"]
+sources:
+  - title: "Paper"
+    authors: "Author"
+    year: 2024
+    study_type: "Pathophysiology Review"
+    sample_or_scope: "Test"
+    url_or_doi: "https://doi.org/10.1000/a"
+---
+<script>alert(1)</script>
+[click](javascript:alert(1))
+""",
+        encoding="utf-8",
+    )
+    catalog_path = docs / "catalog.md"
+    catalog_path.write_text("| /subtypes/bad/ | Bad MDX |\n", encoding="utf-8")
+
+    errors, _, _ = validate_wiki.validate_wiki_corpus(docs, catalog_path)
+    assert any("Pure .md policy violation" in e for e in errors)
+    assert any("Unsafe raw HTML" in e for e in errors)
+    assert any("Non-HTTPS or unsafe markdown link scheme" in e for e in errors)

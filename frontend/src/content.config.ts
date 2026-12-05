@@ -60,6 +60,11 @@ export const collections = {
         related_pages: z.array(
           z.string().regex(/^\/(subtypes|mechanisms|comorbidities)\/[a-z0-9-]+\/?$/)
         ).default([]),
+        plain_summary: z.object({
+          overview: z.string(),
+          key_takeaways: z.array(z.string()).min(1).max(6),
+          everyday_terms: z.array(z.string()).default([]),
+        }).optional(),
       }),
     }),
   }),

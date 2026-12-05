@@ -37,13 +37,21 @@ jobs:
           mkdir -p "$HOME/.ssh"
           chmod 700 "$HOME/.ssh"
 
-          KEY_FILE="$HOME/.ssh/codeberg_deploy_key"
-          trap 'rm -f "$KEY_FILE"' EXIT
+          KNOWN_TMP="$(mktemp)"
+          trap 'rm -f "$KEY_FILE" "$KNOWN_TMP"' EXIT
 
           printf '%s\n' "$CODEBERG_SSH_KEY" > "$KEY_FILE"
           chmod 600 "$KEY_FILE"
 
-          ssh-keyscan -t ed25519,rsa codeberg.org >> "$HOME/.ssh/known_hosts"
+          # Pin Codeberg's official Ed25519 host key fingerprint to prevent MITM
+          EXPECTED_FP="SHA256:mIlxA9k46MmM6qdJOdMnAQpzGxF4WIVVL+fj+wZbw0g"
+          ssh-keyscan -t ed25519 codeberg.org > "$KNOWN_TMP"
+          ACTUAL_FP="$(ssh-keygen -lf "$KNOWN_TMP" | awk 'NR==1 {print $2}')"
+          if [ "$ACTUAL_FP" != "$EXPECTED_FP" ]; then
+            echo "Error: Codeberg SSH host key fingerprint mismatch: got '$ACTUAL_FP', expected '$EXPECTED_FP'." >&2
+            exit 1
+          fi
+          cat "$KNOWN_TMP" >> "$HOME/.ssh/known_hosts"
           chmod 644 "$HOME/.ssh/known_hosts"
 
           export GIT_SSH_COMMAND="ssh -i \"$KEY_FILE\" -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes"

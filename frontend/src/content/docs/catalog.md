@@ -35,6 +35,7 @@ This catalog is the central machine-readable and human-navigable registry of all
 - **Correlated Conditions:** `Hashimoto's Thyroiditis`, `Celiac Disease`, `Diabetic Ketoacidosis (DKA)`, `Diabetic Retinopathy`
 - **Affected Systems:** `Endocrine`, `Immune`, `Metabolic`
 - **Key Concepts:** Adult-onset T1D incidence across 32 countries, T1DE1 vs. T1DE2 endotypes, $>40\%$ adult misclassification as T2D, residual C-peptide persistence.
+- **Everyday Search Terms:** Type 1 diabetes in adults, misdiagnosed as Type 2, autoimmune diabetes stages, immune system attacking pancreas, C-peptide blood test, juvenile vs adult Type 1.
 - **Sources Cited:** Harding et al. (2022), Holt et al. (2021).
 
 ### 2. [Type 2 Diabetes Phenotypic Clusters and Pathophysiological Heterogeneity](/subtypes/type-2-phenotypes-heterogeneity/)
@@ -43,6 +44,7 @@ This catalog is the central machine-readable and human-navigable registry of all
 - **Correlated Conditions:** `Diabetic Kidney Disease`, `MASLD / Hepatic Steatosis`, `Diabetic Retinopathy`, `Atherosclerosis`
 - **Affected Systems:** `Endocrine`, `Metabolic`, `Cardiovascular`, `Hepatic`
 - **Key Concepts:** IMI-RHAPSODY clusters (SIDD, SIRD, MOD, MD, MDH), PI3K/Akt & BCAA/DAG signatures, BRFSS disaggregated subgroup risk heterogeneity.
+- **Everyday Search Terms:** types of Type 2 diabetes, why Type 2 diabetes is different for everyone, insulin resistant vs low insulin Type 2, fatty liver and Type 2 diabetes, diabetes subgroups.
 - **Sources Cited:** Slieker et al. (2021a), Slieker et al. (2021b), Koyama et al. (2023).
 
 ### 3. [Latent Autoimmune Diabetes in Adults (LADA) Pathophysiology](/subtypes/lada-pathophysiology/)
@@ -51,6 +53,7 @@ This catalog is the central machine-readable and human-navigable registry of all
 - **Correlated Conditions:** `Hashimoto's Thyroiditis`, `Celiac Disease`, `Autoimmune Polyglandular Syndrome`, `Metabolic Syndrome`
 - **Affected Systems:** `Endocrine`, `Immune`, `Metabolic`
 - **Key Concepts:** GAD65 autoantibody titers, C-peptide staging zones, Action LADA 3 metabolic syndrome exclusion of glucose, sitagliptin + insulin RCT meta-analysis.
+- **Everyday Search Terms:** Type 1.5 diabetes, LADA diabetes, adult onset Type 1 misdiagnosed as Type 2, GAD65 antibody test, slowly developing autoimmune diabetes, when do LADA patients need insulin.
 - **Sources Cited:** Buzzetti et al. (2020), Thunander et al. (2022), Hawa et al. (2009), Lin et al. (2022).
 
 ### 4. [Gestational Diabetes Mellitus (GDM) Placental Physiology and Outcomes](/subtypes/gestational-diabetes-pathophysiology/)
@@ -59,6 +62,7 @@ This catalog is the central machine-readable and human-navigable registry of all
 - **Correlated Conditions:** `Fetal Macrosomia`, `Preeclampsia`, `Type 2 Diabetes`, `Cardiovascular Disease`
 - **Affected Systems:** `Endocrine`, `Metabolic`, `Reproductive`, `Cardiovascular`
 - **Key Concepts:** HAPO continuous risk gradient, IADPSG vs. two-step diagnostic criteria, French national perinatal outcomes ($n=796,346$), offspring adiposity programming.
+- **Everyday Search Terms:** diabetes during pregnancy, gestational diabetes, high blood sugar while pregnant, placenta insulin resistance, pregnancy glucose test, Type 2 risk after pregnancy.
 - **Sources Cited:** Sweeting et al. (2022), Sacks et al. (2012), Billionnet et al. (2017).
 
 ### 5. [Prediabetes (IFG, IGT) Pathophysiology and Progression Trajectories](/subtypes/prediabetes-igt-ifg-progression/)
@@ -67,6 +71,7 @@ This catalog is the central machine-readable and human-navigable registry of all
 - **Correlated Conditions:** `Cardiovascular Disease`, `Chronic Kidney Disease`, `Heart Failure`, `Hypothyroidism`
 - **Affected Systems:** `Endocrine`, `Metabolic`, `Cardiovascular`
 - **Key Concepts:** IFG vs. IGT vs. HbA1c risk gradients, umbrella review mortality/complication SHRs, SUGAR-DM-HF reverse LV remodeling, thyroid-T2D prospective risk.
+- **Everyday Search Terms:** prediabetes, borderline diabetes, high fasting blood sugar, blood sugar spike after meals, does prediabetes turn into Type 2, heart risk with prediabetes.
 - **Sources Cited:** Schlesinger et al. (2022), Lee et al. (2021), Roa Dueñas et al. (2022).
 
 ### 6. [Insulin Receptor Signaling, PI3K/Akt, and Tissue-Specific Resistance](/mechanisms/insulin-signaling-and-resistance/)
@@ -75,6 +80,7 @@ This catalog is the central machine-readable and human-navigable registry of all
 - **Correlated Conditions:** `Metabolic Syndrome`, `MASLD / Hepatic Steatosis`, `Atherosclerosis`, `Gestational Diabetes`
 - **Affected Systems:** `Endocrine`, `Metabolic`, `Hepatic`, `Musculoskeletal`
 - **Key Concepts:** IRTK/IRS/PI3K/Akt/GLUT4 cascade, DAG-nPKC inhibitory phosphorylation, pathway-selective hepatic insulin resistance, PBMC SIRT1 downregulation.
+- **Everyday Search Terms:** what is insulin resistance, why cells stop responding to insulin, fat in liver and muscles, insulin signaling explained, metabolic syndrome, how insulin unlocks cells for sugar.
 - **Sources Cited:** Lee et al. (2022), Li et al. (2022), de Kreutzenberg et al. (2010).
 
 ### 7. [Pancreatic Beta-Cell Dysfunction, ER Stress, and Dedifferentiation](/mechanisms/beta-cell-dysfunction-dedifferentiation/)
@@ -83,6 +89,7 @@ This catalog is the central machine-readable and human-navigable registry of all
 - **Correlated Conditions:** `Metabolic Syndrome`, `Atherosclerosis`, `Autoimmune Insulitis`
 - **Affected Systems:** `Endocrine`, `Metabolic`, `Immune`
 - **Key Concepts:** FinnGen bottleneck coding variants, oxidative eustress vs. distress, canonical/non-canonical NF-κB signaling, apoptosis vs. reversible dedifferentiation.
+- **Everyday Search Terms:** pancreas beta cells, why the pancreas stops making insulin, beta cell burnout, can beta cells recover, pancreas inflammation and oxidative stress.
 - **Sources Cited:** Kurki et al. (2023), Jomova et al. (2023), Guo et al. (2024).
 
 ### 8. [Glycemic Variability and Endothelial Dysfunction](/mechanisms/glycemic-variability-endothelium/)
@@ -91,6 +98,7 @@ This catalog is the central machine-readable and human-navigable registry of all
 - **Correlated Conditions:** `Diabetic Retinopathy`, `Diabetic Nephropathy`, `Atherosclerosis`, `Diabetic Neuropathy`
 - **Affected Systems:** `Cardiovascular`, `Renal`, `Ocular`, `Endocrine`
 - **Key Concepts:** Mitochondrial Complex III superoxide, eNOS uncoupling, postprandial beta-cell dysfunction and MAGE, inpatient SD/CV mortality, GV intervention trial debate.
+- **Everyday Search Terms:** blood sugar spikes and crashes, blood sugar roller coaster, glucose swings and blood vessels, why spikes matter even with good A1c, endothelial damage from sugar swings.
 - **Sources Cited:** Ceriello et al. (2008), Monnier et al. (2006), Kohnert et al. (2009), Mendez et al. (2013), Standl et al. (2011).
 
 ### 9. [Glycemic Biomarkers (HbA1c Kinetics, Fructosamine) and CGM Metrics](/mechanisms/hba1c-cgm-biomarkers/)
@@ -99,6 +107,7 @@ This catalog is the central machine-readable and human-navigable registry of all
 - **Correlated Conditions:** `Diabetic Retinopathy`, `Diabetic Kidney Disease`, `Diabetic Neuropathy`, `Cardiovascular Disease`
 - **Affected Systems:** `Endocrine`, `Metabolic`, `Renal`
 - **Key Concepts:** HbA1c erythrocyte/hemoglobinopathy confounders, UKPDS vs. ACCORD/ADVANCE/VADT, CGM Time in Range (TIR) & SD links to microvascular/macrovascular endpoints.
+- **Everyday Search Terms:** what is A1c, HbA1c blood test explained, continuous glucose monitor CGM, Time in Range TIR, when is A1c inaccurate, anemia and A1c, fructosamine test.
 - **Sources Cited:** Yapanis et al. (2022), Yau et al. (2012), Inzucchi et al. (2012).
 
 ### 10. [Diabetic Retinopathy and Diabetic Macular Edema Pathophysiology](/comorbidities/diabetic-retinopathy/)
@@ -107,6 +116,7 @@ This catalog is the central machine-readable and human-navigable registry of all
 - **Correlated Conditions:** `Diabetic Macular Edema`, `Diabetic Kidney Disease`, `Cardiovascular Disease`, `Cognitive Decline`
 - **Affected Systems:** `Ocular`, `Cardiovascular`, `Nervous`
 - **Key Concepts:** Retinal neurovascular unit (NVU) neurodegeneration, NPDR/PDR/DME progression, VEGF hyperpermeability, early worsening with rapid HbA1c drops in GLP-1RA CVOTs.
+- **Everyday Search Terms:** diabetes eye damage, blurry vision from diabetes, diabetic retinopathy, macular edema swelling in eye, vision changes when lowering A1c fast, diabetes and blindness.
 - **Sources Cited:** Solomon et al. (2017), Bethel et al. (2021), Simó et al. (2018).
 
 ### 11. [Diabetic Kidney Disease (Nephropathy) Pathophysiology and Progression](/comorbidities/diabetic-kidney-disease/)
@@ -115,6 +125,7 @@ This catalog is the central machine-readable and human-navigable registry of all
 - **Correlated Conditions:** `Cardiovascular Disease`, `End-Stage Renal Disease`, `Diabetic Retinopathy`, `Acute Hyperglycemic Crises`
 - **Affected Systems:** `Renal`, `Cardiovascular`, `Metabolic`
 - **Key Concepts:** Albuminuric vs. non-albuminuric DKD, eGFR P30 & CKD HbA1c bias, canagliflozin reduction of TNFR1, IL-6, MMP7, and FN1 biomarkers.
+- **Everyday Search Terms:** diabetes kidney damage, protein in urine albumin, diabetic nephropathy, eGFR kidney function test, kidney failure from diabetes, how SGLT2 protects kidneys.
 - **Sources Cited:** Tuttle et al. (2014), Heerspink et al. (2019).
 
 ### 12. [Diabetic Peripheral Neuropathy (DPN): Axonal, Schwann Cell, and Microvascular Injury](/comorbidities/diabetic-peripheral-neuropathy/)
@@ -123,6 +134,7 @@ This catalog is the central machine-readable and human-navigable registry of all
 - **Correlated Conditions:** `Painful Diabetic Neuropathy`, `Peripheral Arterial Disease`, `Diabetic Foot Ulceration`, `Hypertriglyceridemia`
 - **Affected Systems:** `Nervous`, `Cardiovascular`, `Metabolic`
 - **Key Concepts:** DSPN & CAN classification, T1D vs. T2D glycemic trial divergence, NWDFCS painful neuropathy sign-symptom discordance, triglycerides & sural nerve MFD loss.
+- **Everyday Search Terms:** tingling feet diabetes, numb toes and nerve pain, diabetic neuropathy, burning feet at night, foot ulcers and nerve damage, triglycerides and nerve loss.
 - **Sources Cited:** Pop-Busui et al. (2017), Abbott et al. (2011), Wiggin et al. (2009).
 
 ### 13. [Diabetic Macrovascular Disease: Accelerated Atherosclerosis, CAD, and PAD](/comorbidities/cardiovascular-atherosclerosis/)
@@ -131,6 +143,7 @@ This catalog is the central machine-readable and human-navigable registry of all
 - **Correlated Conditions:** `Atherosclerotic Cardiovascular Disease`, `Heart Failure`, `Diabetic Kidney Disease`, `Peripheral Arterial Disease`
 - **Affected Systems:** `Cardiovascular`, `Metabolic`, `Immune`
 - **Key Concepts:** Cardiorenal mortality nexus, non-glycemic SGLT2 tubuloglomerular/hypoxia protection, gut microbiota L-carnitine/TMAO reverse cholesterol transport impairment, FinnGen genetics.
+- **Everyday Search Terms:** diabetes heart disease, clogged arteries and diabetes, heart failure and diabetes, poor circulation in legs PAD, gut bacteria TMAO and heart risk.
 - **Sources Cited:** Tuttle et al. (2021), Koeth et al. (2013), Kurki et al. (2023).
 
 ### 14. [Autoimmune Thyroid and Celiac Disease Overlap in Diabetes](/comorbidities/autoimmune-thyroid-celiac-overlap/)
@@ -139,6 +152,7 @@ This catalog is the central machine-readable and human-navigable registry of all
 - **Correlated Conditions:** `Hashimoto's Thyroiditis`, `Graves' Disease`, `Celiac Disease`, `Autoimmune Polyglandular Syndrome`
 - **Affected Systems:** `Endocrine`, `Immune`, `Metabolic`, `Gastrointestinal`
 - **Key Concepts:** Shared MHC Class II HLA-DR3/DQ2 alleles, ADA classification consensus, intestinal villous atrophy, carbohydrate absorption kinetics, thyroid glycemic flux.
+- **Everyday Search Terms:** thyroid disease and Type 1 diabetes, Hashimoto thyroiditis and diabetes, celiac disease gluten and diabetes, autoimmune diseases that happen together, unexplained low blood sugar with celiac.
 - **Sources Cited:** Roy et al. (2021), Pham-Short et al. (2023), ADA (2013a, 2013b, 2009).
 
 ### 15. [Acute Hyperglycemic Crises: DKA and HHS Pathophysiology](/comorbidities/acute-crises-dka-hhs/)
@@ -147,4 +161,5 @@ This catalog is the central machine-readable and human-navigable registry of all
 - **Correlated Conditions:** `Diabetic Ketoacidosis (DKA)`, `Hyperosmolar Hyperglycemic State (HHS)`, `Diabetic Kidney Disease`, `Ketosis-Prone Diabetes`
 - **Affected Systems:** `Metabolic`, `Endocrine`, `Renal`, `Nervous`
 - **Key Concepts:** Insulinopenic ketogenesis in DKA, hyperosmolar non-ketotic HHS, SGLT2-associated euglycemic DKA, CKD/endocrine metabolic decompensation amplifiers.
+- **Everyday Search Terms:** what is DKA, diabetic ketoacidosis explained, what are ketones, difference between DKA and HHS, hyperosmolar crisis, euglycemic DKA with SGLT2, acid in the blood from diabetes.
 - **Sources Cited:** Davies et al. (2022), de Boer et al. (2022), ADA (2013).

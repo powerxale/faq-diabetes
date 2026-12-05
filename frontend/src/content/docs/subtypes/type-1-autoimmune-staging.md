@@ -13,6 +13,20 @@ affected_systems:
   - "Endocrine"
   - "Immune"
   - "Metabolic"
+plain_summary:
+  overview: "Type 1 diabetes happens when the body's immune system mistakenly attacks the pancreas cells that make insulin. Although often thought of as a childhood condition, new cases happen throughout adulthood and are frequently misidentified as Type 2 diabetes at first."
+  key_takeaways:
+    - "Autoimmune changes begin silently in stages (antibodies first, then mild blood sugar shifts) before high blood sugar symptoms appear."
+    - "More than 40% of adults who develop Type 1 diabetes after age 30 are initially misdiagnosed with Type 2 diabetes."
+    - "Adults often experience a slower loss of natural insulin production (measured by C-peptide) than young children."
+    - "Having Type 1 diabetes raises the chance of other immune conditions, especially thyroid and celiac disease."
+  everyday_terms:
+    - "Type 1 diabetes in adults"
+    - "misdiagnosed as Type 2"
+    - "autoimmune diabetes stages"
+    - "immune system attacking pancreas"
+    - "C-peptide blood test"
+    - "juvenile vs adult Type 1"
 sources:
   - title: "The Incidence of Adult-Onset Type 1 Diabetes: A Systematic Review From 32 Countries and Regions"
     authors: "Harding JL, Wander PL, Zhang X, et al."
@@ -32,11 +46,6 @@ related_pages:
   - "/comorbidities/autoimmune-thyroid-celiac-overlap/"
   - "/comorbidities/acute-crises-dka-hhs/"
 ---
-
-import DisclaimerBanner from '../../../components/DisclaimerBanner.astro';
-import SourceCard from '../../../components/SourceCard.astro';
-
-<DisclaimerBanner />
 
 ## Pathophysiological Overview & Autoimmune Spectrum
 
@@ -68,5 +77,3 @@ The 2021 ADA/EASD consensus report emphasizes that diagnostic misclassification 
 ## Methodological Limitations & Conflicting Evidence
 
 Both Harding et al. (2022) and Holt et al. (2021) note that adult-onset T1D epidemiology is constrained by inconsistent case definitions across registries (ICD-code algorithms versus biomarker-confirmed autoantibody and C-peptide testing) and a predominance of cohorts of White European descent. Whether adult-onset T1D incidence is rising at the $3\%-4\%$ annual rate observed in pediatric cohorts remains unresolved due to heterogeneous classification and rising background Type 2 diabetes prevalence.
-
-<SourceCard sources={frontmatter.sources} />

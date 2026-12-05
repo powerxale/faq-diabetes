@@ -16,6 +16,19 @@ affected_systems:
   - "Renal"
   - "Ocular"
   - "Endocrine"
+plain_summary:
+  overview: "Two people can have the same 3-month average blood sugar (A1c), yet one may experience big daily roller-coaster spikes and crashes. Lab and clinical studies show sharp blood sugar swings generate extra stress inside the delicate inner lining of blood vessels."
+  key_takeaways:
+    - "In controlled human clamp experiments, swinging blood sugar triggered more blood vessel stress and free-radical byproducts than steady high sugar at the same average."
+    - "Glucose swings overwork cell power plants (mitochondria), reducing nitric oxide—the signal blood vessels need to relax smoothly."
+    - "In hospitalized non-ICU patients, wider daily blood sugar swings were linked to longer hospital stays and higher low-blood-sugar risk."
+    - "Scientists still debate how much targeting swings alone—beyond lowering overall A1c—reduces long-term heart events in clinical trials."
+  everyday_terms:
+    - "blood sugar spikes and crashes"
+    - "blood sugar roller coaster"
+    - "glucose swings and blood vessels"
+    - "why spikes matter even with good A1c"
+    - "endothelial damage from sugar swings"
 sources:
   - title: "Oscillating glucose is more deleterious to endothelial function and oxidative stress than mean glucose in humans"
     authors: "Ceriello A, Esposito K, Piconi L, et al."
@@ -54,11 +67,6 @@ related_pages:
   - "/comorbidities/autoimmune-thyroid-celiac-overlap/"
   - "/comorbidities/diabetic-peripheral-neuropathy/"
 ---
-
-import DisclaimerBanner from '../../../components/DisclaimerBanner.astro';
-import SourceCard from '../../../components/SourceCard.astro';
-
-<DisclaimerBanner />
 
 ## Definition and Quantification of Glycemic Variability
 
@@ -119,5 +127,3 @@ Beyond ambulatory endothelial markers, GV predicts acute hospital morbidity. In 
 
 ### Conflicting Evidence: Mechanistic Plausibility vs. Outcome Trials
 As critically appraised by Standl et al. (2011), while pathophysiological clamp studies and epidemiological postprandial glucose cohorts (e.g., DECODE, AusDiab, Diabetes Intervention Study) support links between glucose excursions and vascular oxidative stress, **long-term randomized prospective intervention trials specifically targeting postprandial peaks or GV to reduce hard cardiovascular endpoints have yielded mixed or null results** beyond overall $\text{HbA}_{1\text{c}}$ lowering, and re-analyses of DCCT 7-point fingerstick profiles found limited independent GV predictive value once mean glycemia was controlled—reflecting both insufficient sampling frequency of older glucose profiles and the absence of a universally standardized GV metric.
-
-<SourceCard sources={frontmatter.sources} />

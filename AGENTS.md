@@ -114,7 +114,7 @@ When adding a new paper or document from `raw/`:
    - `subtypes/` (e.g. LADA, MODY, T1D, T2D, neonatal diabetes)
    - `comorbidities/` (e.g. celiac disease, thyroiditis, retinopathy, cardiovascular disease, CKD)
 3. **Draft / Update Wiki Articles:**
-   - Create new `.md` or `.mdx` files or update existing ones in `frontend/src/content/docs/`.
+   - Create new pure `.md` files (never `.mdx` inside `subtypes/`, `mechanisms/`, or `comorbidities/`) or update existing `.md` files in `frontend/src/content/docs/`. `DisclaimerBanner` and `SourceCard` are injected automatically by `frontend/src/components/WikiMarkdownContent.astro`.
    - Maintain the required frontmatter with populated `sources` and `related_pages`.
    - Use standard bidirectional Markdown links (`[Article Name](/category/slug/)`) between interconnected concepts to form a dense knowledge graph.
 4. **Update Master Catalog (`catalog.md`):**
@@ -124,7 +124,7 @@ When adding a new paper or document from `raw/`:
    - Append an entry formatted as:
      ```markdown
      ### [YYYY-MM-DD HH:MM] INGEST: <raw_filename>
-     - **Files Created/Modified:** `category/slug.mdx`
+     - **Files Created/Modified:** `category/slug.md`
      - **Key Topics:** Subtypes, mechanisms, or comorbidities added.
      - **Curator Notes:** Summary of additions.
      ```
@@ -175,22 +175,23 @@ This catalog allows the backend AI Librarian to route user queries with minimum 
 ## 6. Engineering Robustness, Context7 MCP & Security Guardrails
 
 1. **Mandatory Context7 MCP Documentation Lookup (`context7`):**
-   - Whenever adding, upgrading, debugging, or modifying framework/library integrations—including **Astro**, **Starlight**, **Cloudflare Workers / Wrangler**, **FastAPI**, **Starlette**, **Pydantic**, or **LiteLLM**—agents MUST query the **Context7 MCP server** (`resolve-library-id` followed by `query-docs`, scoped to a single concept per query) instead of relying on pre-training memory.
+   - Whenever adding, upgrading, debugging, or modifying framework/library integrations—including **Astro**, **Starlight**, **Cloudflare Workers / Wrangler**, **FastAPI**, **Starlette**, **Pydantic**, or **httpx**—agents MUST query the **Context7 MCP server** (`resolve-library-id` followed by `query-docs`, scoped to a single concept per query) instead of relying on pre-training memory.
    - Never send API keys, credentials, or private user data inside Context7 query strings.
 
 2. **Secret & Transport Hygiene:**
-   - Pass upstream LLM credentials strictly via HTTP headers (`x-goog-api-key` for Gemini); **never** append API keys to request URLs (`?key=...`).
+   - Pass upstream LLM credentials strictly via HTTP headers (`x-goog-api-key` for Gemini, `Authorization: Bearer` for OpenAI) using `SecretStr` in Python; **never** append API keys to request URLs (`?key=...`).
    - Keep `.env`, `.dev.vars`, and `.dev.vars.*` untracked (enforced in `.gitignore`). Never echo raw upstream exceptions, stack traces, or host filesystem paths in HTTP responses (`/api/health` or 5xx handlers).
 
 3. **Pre-LLM Safety Parity & Prompt Isolation:**
    - Normalize incoming queries with Unicode `NFKC` and strip zero-width/invisible formatting and ASCII control characters before evaluating safety regexes.
-   - Enforce emergency blocks for both `mg/dL` and `mmol/L` glycemic crisis thresholds, prescriptive dosing refusals, and GDPR Article 9 PII redaction identically across `backend/app/safety.py` and `frontend/src/worker.ts`, verified against `scripts/tests/shared_safety_vectors.json`.
-   - Separate LLM system instructions (`systemInstruction` / `role: "system"`) from untrusted user text wrapped in `<user_query>` tags.
+   - Enforce emergency blocks for both unit-explicit (`mg/dL`, `mmol/L`) and unitless unambiguous glycemic crisis thresholds, prescriptive dosing refusals, and GDPR Article 9 PII redaction identically across `backend/app/safety.py` and `frontend/src/worker.ts`, verified against `scripts/tests/shared_safety_vectors.json`.
+   - Separate LLM system instructions (`systemInstruction` / `role: "system"`) from untrusted user text wrapped in `<user_query>` tags, and enforce Cloudflare Turnstile `siteverify` (`action: "ask"`, `TURNSTILE_HOSTNAMES`) on non-emergency queries when configured.
 
-4. **Path Containment, Catalog Allowlisting & Safe DOM Rendering:**
+4. **Path Containment, Pure `.md` Policy & Safe DOM Rendering:**
+   - Keep curated category articles (`subtypes/`, `mechanisms/`, `comorbidities/`) as pure `.md` (enforced by `scripts/validate_wiki.py`), stripping raw HTML, ESM `import`/`export`, and non-`https://` links in `scripts/auto_ingest.py`.
    - Validate all LLM-selected slugs against `^/(subtypes|mechanisms|comorbidities)/[a-z0-9-]+/$` and require membership in `catalog.md`. Enforce `Path.resolve().is_relative_to(docs_dir.resolve())` in Python and `Object.hasOwn(...)` in TypeScript.
-   - Enforce `https://` URLs for all external citations (`url_or_doi`). Build interactive DOM links in `frontend/` using safe DOM APIs (`document.createElement` + `textContent`) rather than interpolating untrusted strings into `innerHTML`.
+   - Enforce `https://` URLs without credentials for all external citations (`url_or_doi`). Build interactive DOM output in `frontend/` using safe DOM APIs (`document.createElement` + `document.createTextNode`) with zero `innerHTML`.
 
 5. **Supply Chain & CI Security:**
-   - Parse untrusted external XML (e.g., Europe PMC JATS) exclusively with `defusedxml` under an explicit size ceiling.
-   - Pin all GitHub Actions in `.github/workflows/` to full commit SHAs with least-privilege `permissions` and `timeout-minutes`.
+   - Parse untrusted external XML (e.g., Europe PMC JATS) exclusively with `defusedxml` under a 15 MB streaming ceiling and HTTPS-only redirect validation.
+   - Maintain locked Python dependencies (`backend/requirements.lock`, `backend/requirements-dev.lock`) audited via `pip-audit`, pin Codeberg's SSH Ed25519 fingerprint in CI, and pin all GitHub Actions in `.github/workflows/` to full commit SHAs with least-privilege `permissions` and `timeout-minutes`.

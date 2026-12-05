@@ -14,6 +14,19 @@ affected_systems:
   - "Endocrine"
   - "Metabolic"
   - "Immune"
+plain_summary:
+  overview: "Pancreatic beta cells are the tiny hormone factories in the pancreas that sense blood sugar and release insulin. Overwork, immune attack, and chemical stress inside these cells can cause them to wear down, lose their specialized identity, or die off."
+  key_takeaways:
+    - "Large genetic studies (such as FinnGen with 224,737 participants) show inherited gene differences influence how well beta cells handle long-term metabolic stress."
+    - "Beta cells naturally have low levels of internal antioxidant defenses, making them vulnerable when high sugar and fats overload their energy-making mitochondria."
+    - "Inflammatory signals (especially the NF-κB pathway) link immune attacks in Type 1 diabetes and metabolic stress in Type 2 diabetes."
+    - "Not all lost insulin production means dead cells: some stressed beta cells enter a reversible 'dedifferentiated' standby state early on."
+  everyday_terms:
+    - "pancreas beta cells"
+    - "why the pancreas stops making insulin"
+    - "beta cell burnout"
+    - "can beta cells recover"
+    - "pancreas inflammation and oxidative stress"
 sources:
   - title: "FinnGen provides genetic insights from a well-phenotyped isolated population"
     authors: "Kurki MI, Karjalainen J, Palta P, et al."
@@ -42,11 +55,6 @@ related_pages:
   - "/comorbidities/cardiovascular-atherosclerosis/"
 ---
 
-import DisclaimerBanner from '../../../components/DisclaimerBanner.astro';
-import SourceCard from '../../../components/SourceCard.astro';
-
-<DisclaimerBanner />
-
 ## Genetic Susceptibility and Islet Vulnerability
 
 Pancreatic $\beta$-cell failure is the proximate determinant of overt hyperglycemia across [Type 1 Diabetes](/subtypes/type-1-autoimmune-staging/), [LADA](/subtypes/lada-pathophysiology/), and insulin-deficient [Type 2 Diabetes](/subtypes/type-2-phenotypes-heterogeneity/) phenotypes. Large-scale biobank genomics continue to map coding and regulatory loci governing islet resilience. In the 2023 FinnGen release 5 study analyzing $n=224,737$ genotyped Finnish biobank participants linked to nationwide longitudinal health registers across $1,932$ disease endpoints (plus Estonian and UK Biobank meta-analyses) (Kurki et al., 2023):
@@ -70,5 +78,3 @@ Proinflammatory cytokines (IL-1$\beta$, TNF-$\alpha$, IFN-$\gamma$) and lipotoxi
 ## Apoptosis vs. Reversible $\beta$-Cell Dedifferentiation
 
 Historically, progressive insulinopenia in Type 2 diabetes was attributed almost exclusively to irreversible $\beta$-cell apoptosis. Contemporary islet studies instead highlight a dynamic balance between structural loss and **functional dedifferentiation** (loss of mature identity transcription factors such as PDX1, MAFA, and NKX6.1, reversion to progenitor-like states, or transdifferentiation toward glucagon-producing $\alpha$-cell phenotypes) alongside ER-stress-driven unfolded protein response (UPR) arrest. Because dedifferentiated $\beta$-cells remain viable, alleviating chronic glucotoxicity and [peripheral insulin resistance](/mechanisms/insulin-signaling-and-resistance/) can partially restore pulsatile insulin secretion early in disease progression—whereas persistent autoimmune insulitis and late-stage glucolipotoxicity culminate in irreversible apoptotic depletion.
-
-<SourceCard sources={frontmatter.sources} />

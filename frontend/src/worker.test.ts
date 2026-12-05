@@ -8,6 +8,7 @@ import worker, {
   fallbackKeywordRouting,
   isSafeHttpsUrl,
   isValidCatalogSlug,
+  normalizeClientIpForRateLimit,
   scrubPersonalMetrics,
   type AssetsFetcher,
   type Env,
@@ -17,6 +18,7 @@ interface SharedVectors {
   blocked_emergency: string[];
   blocked_dosing: string[];
   allowed_scientific: string[];
+  allowed_educational_with_notice: string[];
   pii_scrubbing: Array<{
     input: string;
     must_not_contain: string[];
@@ -67,6 +69,15 @@ describe("Shared Cross-Runtime Safety Parity", () => {
     }
   });
 
+  it("allows explicitly educational DKA/ketones/HHS queries with an emergency warning notice", () => {
+    for (const q of sharedVectors.allowed_educational_with_notice) {
+      const res = evaluateSafety(q);
+      assert.equal(res.isBlocked, false, `Unexpected block for educational query: ${q}`);
+      assert.equal(typeof res.safetyNotice, "string");
+      assert.match(res.safetyNotice || "", /EMERGENCY WARNING/);
+    }
+  });
+
   it("scrubs health metrics and contact PII consistently", () => {
     for (const item of sharedVectors.pii_scrubbing) {
       const res = evaluateSafety(item.input);
@@ -92,9 +103,22 @@ describe("Slug & URL Validation Helpers", () => {
     assert.equal(isSafeHttpsUrl("http://insecure.example"), false);
   });
 
-  it("routes dynamically from corpus.catalog", () => {
+  it("routes dynamically from corpus.catalog and everyday_terms", () => {
     const matched = fallbackKeywordRouting("GAD65 autoantibodies in LADA");
     assert.equal(matched.includes("/subtypes/lada-pathophysiology/"), true);
+
+    assert.equal(
+      fallbackKeywordRouting("tingling feet").includes("/comorbidities/diabetic-peripheral-neuropathy/"),
+      true
+    );
+    assert.equal(
+      fallbackKeywordRouting("Type 1.5 diabetes").includes("/subtypes/lada-pathophysiology/"),
+      true
+    );
+    assert.equal(
+      fallbackKeywordRouting("blurry vision").includes("/comorbidities/diabetic-retinopathy/"),
+      true
+    );
   });
 });
 
@@ -202,11 +226,238 @@ describe("Cloudflare Worker HTTP Security Controls", () => {
       assert.deepEqual(data.internal_wiki_links, []);
       assert.match(data.answer_markdown, /not yet covered/i);
 
-      assert.equal(seenUrls.length, 1);
+    assert.equal(seenUrls.length, 1);
       assert.equal(seenUrls[0].includes(secretKey), false);
       assert.equal(seenUrls[0].includes("key="), false);
       const headerMap = seenHeaders[0] as Record<string, string>;
       assert.equal(headerMap["x-goog-api-key"], secretKey);
+    } finally {
+      globalThis.fetch = originalFetch;
+    }
+  });
+
+  it("rejects chunked >4KB bodies without Content-Length and negative Content-Length", async () => {
+    const env = makeMockEnv();
+    const encoder = new TextEncoder();
+    const oversizedChunked = new ReadableStream({
+      start(controller) {
+        controller.enqueue(encoder.encode('{"query":"' + "a".repeat(4500) + '"}'));
+        controller.close();
+      },
+    });
+    const reqNoLength = new Request("https://example.workers.dev/api/ask", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: oversizedChunked,
+      duplex: "half",
+    } as RequestInit);
+    const res413 = await worker.fetch(reqNoLength, env);
+    assert.equal(res413.status, 413);
+
+    const reqNeg = new Request("https://example.workers.dev/api/ask", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Content-Length": "-5" },
+      body: JSON.stringify({ query: "What is LADA?" }),
+    });
+    const resNeg = await worker.fetch(reqNeg, env);
+    assert.equal(resNeg.status, 400);
+  });
+
+  it("normalizes IPv6 addresses to /64 for rate limiting and isolates dev CORS to http:", async () => {
+    const seenKeys: string[] = [];
+    const env = makeMockEnv({
+      ASK_RATE_LIMITER: {
+        limit: async ({ key }) => {
+          seenKeys.push(key);
+          return { success: true };
+        },
+      },
+    });
+    await worker.fetch(
+      new Request("https://example.workers.dev/api/ask", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "CF-Connecting-IP": "2001:db8:abcd:12::1",
+          Origin: "http://localhost:4321",
+        },
+        body: JSON.stringify({ query: "My blood sugar is 480" }),
+      }),
+      env
+    );
+    const res2 = await worker.fetch(
+      new Request("https://example.workers.dev/api/ask", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "CF-Connecting-IP": "2001:db8:abcd:12:ffff::99",
+          Origin: "http://localhost:4321",
+        },
+        body: JSON.stringify({ query: "My blood sugar is 480" }),
+      }),
+      env
+    );
+    assert.equal(seenKeys[0], seenKeys[1]);
+    assert.equal(normalizeClientIpForRateLimit("2001:db8:1:2::5"), "2001:0db8:0001:0002::/64");
+    assert.equal(res2.headers.get("Access-Control-Allow-Origin"), null);
+    assert.equal(res2.headers.get("Content-Security-Policy"), "default-src 'none'; frame-ancestors 'none'");
+  });
+
+  it("enforces Turnstile siteverify (action + hostname) while keeping emergencies unblocked", async () => {
+    const env = makeMockEnv({
+      TURNSTILE_SECRET: "turnstile-test-secret",
+      TURNSTILE_HOSTNAMES: "diabetes-llm-wiki-frontend.workers.dev",
+    });
+
+    // Emergency query must still bypass Turnstile and return 911 alert
+    const emergencyRes = await worker.fetch(
+      new Request("https://diabetes-llm-wiki-frontend.workers.dev/api/ask", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ query: "My blood sugar is 480, what should I do?" }),
+      }),
+      env
+    );
+    assert.equal(emergencyRes.status, 200);
+    const emergencyJson = (await emergencyRes.json()) as { is_blocked: boolean };
+    assert.equal(emergencyJson.is_blocked, true);
+
+    // Missing token -> 403
+    const missingTokenRes = await worker.fetch(
+      new Request("https://diabetes-llm-wiki-frontend.workers.dev/api/ask", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ query: "What is LADA?" }),
+      }),
+      env
+    );
+    assert.equal(missingTokenRes.status, 403);
+
+    // Wrong action or wrong hostname -> 403; valid -> 200 + maxOutputTokens checked
+    const originalFetch = globalThis.fetch;
+    try {
+      globalThis.fetch = (async () =>
+        new Response(
+          JSON.stringify({
+            success: true,
+            action: "wrong-action",
+            hostname: "diabetes-llm-wiki-frontend.workers.dev",
+          }),
+          { status: 200 }
+        )) as typeof fetch;
+
+      const badActionRes = await worker.fetch(
+        new Request("https://diabetes-llm-wiki-frontend.workers.dev/api/ask", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ query: "What is LADA?", cf_turnstile_response: "tok-1" }),
+        }),
+        env
+      );
+      assert.equal(badActionRes.status, 403);
+
+      let seenGeminiBody = "";
+      globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
+        const u = String(input);
+        if (u.includes("siteverify")) {
+          return new Response(
+            JSON.stringify({
+              success: true,
+              action: "ask",
+              hostname: "diabetes-llm-wiki-frontend.workers.dev",
+            }),
+            { status: 200 }
+          );
+        }
+        seenGeminiBody = String(init?.body || "");
+        return new Response(
+          JSON.stringify({
+            candidates: [
+              { content: { parts: [{ text: JSON.stringify({ selected_slugs: [] }) }] } },
+            ],
+          }),
+          { status: 200 }
+        );
+      }) as typeof fetch;
+
+      const okRes = await worker.fetch(
+        new Request("https://diabetes-llm-wiki-frontend.workers.dev/api/ask", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ query: "What is LADA?", cf_turnstile_response: "tok-2" }),
+        }),
+        { ...env, GEMINI_API_KEY: "test-gemini-key" }
+      );
+      assert.equal(okRes.status, 200);
+      assert.match(seenGeminiBody, /"maxOutputTokens":256/);
+    } finally {
+      globalThis.fetch = originalFetch;
+    }
+  });
+
+  it("supports mode='simple'|'research', article_slug fast-path, DKA notice, and rejects invalid slug/mode", async () => {
+    const env = makeMockEnv({ GEMINI_API_KEY: "test-gemini-key" });
+
+    const badMode = await worker.fetch(
+      new Request("https://example.workers.dev/api/ask", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ query: "What is LADA?", mode: "invalid" }),
+      }),
+      env
+    );
+    assert.equal(badMode.status, 400);
+
+    const badSlug = await worker.fetch(
+      new Request("https://example.workers.dev/api/ask", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ query: "Explain this page", article_slug: "/../../README/" }),
+      }),
+      env
+    );
+    assert.equal(badSlug.status, 400);
+
+    const originalFetch = globalThis.fetch;
+    const seenSystems: string[] = [];
+    try {
+      globalThis.fetch = (async (_input: RequestInfo | URL, init?: RequestInit) => {
+        const parsed = JSON.parse(String(init?.body || "{}")) as {
+          systemInstruction?: { parts?: Array<{ text?: string }> };
+        };
+        seenSystems.push(parsed.systemInstruction?.parts?.[0]?.text || "");
+        return new Response(
+          JSON.stringify({
+            candidates: [{ content: { parts: [{ text: "Clear plain-English answer." }] } }],
+          }),
+          { status: 200, headers: { "Content-Type": "application/json" } }
+        );
+      }) as typeof fetch;
+
+      // Scoped to DKA/HHS page -> skips Step 1 routing (only 1 Gemini call) + attaches safety_notice
+      const scopedRes = await worker.fetch(
+        new Request("https://example.workers.dev/api/ask", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            query: "Break down the medical terms on this page",
+            article_slug: "/comorbidities/acute-crises-dka-hhs/",
+            mode: "simple",
+          }),
+        }),
+        env
+      );
+      assert.equal(scopedRes.status, 200);
+      const scopedData = (await scopedRes.json()) as {
+        mode: string;
+        safety_notice: string | null;
+        internal_wiki_links: string[];
+      };
+      assert.equal(scopedData.mode, "simple");
+      assert.deepEqual(scopedData.internal_wiki_links, ["/comorbidities/acute-crises-dka-hhs/"]);
+      assert.match(scopedData.safety_notice || "", /EMERGENCY WARNING/);
+      assert.equal(seenSystems.length, 1);
+      assert.match(seenSystems[0], /8th-grade reading level/);
     } finally {
       globalThis.fetch = originalFetch;
     }

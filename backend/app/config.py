@@ -2,6 +2,7 @@
 
 from pathlib import Path
 
+from pydantic import SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -24,12 +25,19 @@ class Settings(BaseSettings):
 
     # LLM Settings
     LIBRARIAN_MODEL: str = "gemini/gemini-2.5-flash"
-    GEMINI_API_KEY: str = ""
-    OPENAI_API_KEY: str = ""
+    GEMINI_API_KEY: SecretStr = SecretStr("")
+    OPENAI_API_KEY: SecretStr = SecretStr("")
     LLM_TIMEOUT_SECONDS: float = 15.0
+    ROUTER_MAX_TOKENS: int = 256
+    SYNTHESIS_MAX_TOKENS: int = 1024
+
+    # Turnstile & Proxy Settings
+    TURNSTILE_SECRET: SecretStr = SecretStr("")
+    TURNSTILE_HOSTNAMES: list[str] = []
+    TRUSTED_PROXY_IPS: list[str] = []
 
     # Operational & Security Settings
-    RATE_LIMIT_PER_MINUTE: int = 30
+    RATE_LIMIT_PER_MINUTE: int = 10
     MAX_RATE_LIMIT_IPS: int = 10000
     CACHE_TTL_SECONDS: int = 3600
     MAX_CACHE_ENTRIES: int = 512

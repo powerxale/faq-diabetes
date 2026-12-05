@@ -16,6 +16,20 @@ affected_systems:
   - "Metabolic"
   - "Hepatic"
   - "Musculoskeletal"
+plain_summary:
+  overview: "Insulin acts like a chemical key that tells muscle, liver, and fat cells to absorb sugar from the blood and store energy. Insulin resistance happens when those cells stop responding strongly to the key, forcing the pancreas to make extra insulin to keep blood sugar down."
+  key_takeaways:
+    - "Inside healthy muscle cells, insulin triggers a chain reaction (PI3K/Akt) that moves GLUT4 sugar doors to the cell surface."
+    - "Research points to tiny fat buildup inside muscle and liver cells (specifically lipid molecules called DAGs) as a major blocker of insulin's signal."
+    - "In the liver, insulin resistance is selective: insulin stops turning off overnight sugar release, yet still tells the liver to make extra fat."
+    - "Lower levels of a cell-maintenance protein called SIRT1 are linked with insulin resistance and early blood vessel thickening."
+  everyday_terms:
+    - "what is insulin resistance"
+    - "why cells stop responding to insulin"
+    - "fat in liver and muscles"
+    - "insulin signaling explained"
+    - "metabolic syndrome"
+    - "how insulin unlocks cells for sugar"
 sources:
   - title: "Insulin Resistance: From Mechanisms to Therapeutic Strategies"
     authors: "Lee SH, Park SY, Choi CS"
@@ -41,11 +55,6 @@ related_pages:
   - "/subtypes/gestational-diabetes-pathophysiology/"
   - "/mechanisms/beta-cell-dysfunction-dedifferentiation/"
 ---
-
-import DisclaimerBanner from '../../../components/DisclaimerBanner.astro';
-import SourceCard from '../../../components/SourceCard.astro';
-
-<DisclaimerBanner />
 
 ## Canonical Intracellular Insulin Signaling
 
@@ -79,5 +88,3 @@ Insulin resistance is tightly coupled to NAD$^+$-dependent metabolic sensors. In
 ## Inter-Organ Crosstalk & $\beta$-Cell Compensation
 
 Chronic peripheral IR imposes sustained secretory demand on pancreatic islets, precipitating hyperinsulinemia followed by progressive [Beta-Cell Dysfunction and Dedifferentiation](/mechanisms/beta-cell-dysfunction-dedifferentiation/). Both lifestyle energy expenditure (activating non-insulin-dependent AMPK/GLUT4 pathways) and targeted pharmacologic pathways aim to interrupt ectopic lipid flux and inter-organ glucolipotoxicity (Li et al., 2022).
-
-<SourceCard sources={frontmatter.sources} />

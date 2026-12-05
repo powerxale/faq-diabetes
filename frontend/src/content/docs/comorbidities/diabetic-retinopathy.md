@@ -14,6 +14,20 @@ affected_systems:
   - "Ocular"
   - "Cardiovascular"
   - "Nervous"
+plain_summary:
+  overview: "Diabetic retinopathy affects the light-sensing tissue at the back of the eye (the retina). Scientists now view it as both a tiny blood vessel problem and a nerve-support problem, which is why subtle retinal changes can begin even before standard eye exam spots appear."
+  key_takeaways:
+    - "Healthy eye blood vessels rely on supportive nerve and glial cells; high blood sugar stresses both, eventually causing tiny leaks or abnormal new blood vessels (driven by VEGF)."
+    - "Fluid swelling in the center of the retina (macular edema) is a major cause of blurry central vision."
+    - "Modern blood sugar and blood pressure care has reduced 4-year progression rates compared with older 1970s studies."
+    - "Paradoxically, dropping A1c very rapidly over a few months can temporarily trigger short-term retinopathy worsening before long-term protection kicks in."
+  everyday_terms:
+    - "diabetes eye damage"
+    - "blurry vision from diabetes"
+    - "diabetic retinopathy"
+    - "macular edema swelling in eye"
+    - "vision changes when lowering A1c fast"
+    - "diabetes and blindness"
 sources:
   - title: "Diabetic Retinopathy: A Position Statement by the American Diabetes Association"
     authors: "Solomon SD, Chew E, Duh EJ, et al."
@@ -40,11 +54,6 @@ related_pages:
   - "/comorbidities/cardiovascular-atherosclerosis/"
 ---
 
-import DisclaimerBanner from '../../../components/DisclaimerBanner.astro';
-import SourceCard from '../../../components/SourceCard.astro';
-
-<DisclaimerBanner />
-
 ## Neurovascular Unit (NVU) Pathophysiology
 
 Diabetic retinopathy (DR) is the leading cause of preventable blindness among working-age adults in developed countries, affecting roughly one-third of individuals with diabetes worldwide—with approximately one-tenth developing vision-threatening proliferative diabetic retinopathy (PDR) or diabetic macular edema (DME) (Solomon et al., 2017; Simó et al., 2018). Rather than a purely microvascular disorder, the American Diabetes Association defines DR as a **tissue-specific neurovascular complication** involving progressive disruption of the **retinal neurovascular unit (NVU)** (Solomon et al., 2017; Simó et al., 2018).
@@ -67,5 +76,3 @@ In a 2021 meta-analysis and meta-regression of 6 placebo-controlled GLP-1 recept
 - **Overall Class Effect:** Random-effects meta-analysis found no statistically significant class-wide association between GLP-1RA allocation and retinopathy events ($\text{OR } 1.10$, $95\%\text{ CI } 0.93-1.30$), though between-trial heterogeneity was substantial ($I^2 = 52.2\%$, $p = 0.063$).
 - **$\text{HbA}_{1\text{c}}$-Driven Meta-Regression:** Univariate meta-regression revealed a significant positive correlation between retinopathy risk and magnitude of average $\text{HbA}_{1\text{c}}$ reduction overall (slope $= 0.77$ per $1\%$ $\text{HbA}_{1\text{c}}$ drop, $p = 0.007$), as well as at 3 months ($p = 0.006$) and 1 year ($p = 0.002$)—where SUSTAIN-6 showed both the steepest early $\text{HbA}_{1\text{c}}$ fall and highest retinopathy OR. Neither systolic blood pressure nor body weight reduction showed consistent associations across time points.
 - **Methodological Limitations:** Bethel et al. (2021) note that none of the included CVOTs were powered for retinal endpoints, baseline retinopathy prevalence was missing in three trials, only SUSTAIN-6 and PIONEER 6 performed scheduled fundoscopy, and median follow-up ($3.4$ years) was shorter than the $\ge 5$-year horizon needed to observe long-term glycemic retinal protection.
-
-<SourceCard sources={frontmatter.sources} />

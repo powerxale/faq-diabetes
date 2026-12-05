@@ -13,20 +13,18 @@ for (const cat of categories) {
   const catDir = path.join(docsDir, cat);
   if (!fs.existsSync(catDir)) continue;
   for (const file of fs.readdirSync(catDir)) {
-    if (!file.endsWith('.md') && !file.endsWith('.mdx')) continue;
+    if (!file.endsWith('.md')) continue;
     const fullPath = path.join(catDir, file);
-    const content = fs.readFileSync(fullPath, 'utf8');
+    const content = fs.readFileSync(fullPath, 'utf8').replace(/\r\n/g, '\n');
     const fmMatch = content.match(/^---\s*\n([\s\S]*?)\n---\s*\n([\s\S]*)$/);
     if (!fmMatch) continue;
     const frontmatter = YAML.parse(fmMatch[1]) || {};
-    let body = fmMatch[2];
-    body = body.replace(/import\s+.*?;\s*\n?/g, '');
-    body = body.replace(/<[A-Z][A-Za-z0-9_]*[^>]*\/>/g, '');
-    body = body.replace(/<[A-Z][A-Za-z0-9_]*[^>]*>[\s\S]*?<\/[A-Z][A-Za-z0-9_]*>/g, '');
-    const slug = '/' + cat + '/' + file.replace(/\.(md|mdx)$/, '') + '/';
+    const body = fmMatch[2];
+    const slug = '/' + cat + '/' + file.replace(/\.md$/, '') + '/';
     articles[slug] = {
       slug,
       title: frontmatter.title || slug,
+      plain_summary: frontmatter.plain_summary || null,
       sources: frontmatter.sources || [],
       body: body.trim()
     };

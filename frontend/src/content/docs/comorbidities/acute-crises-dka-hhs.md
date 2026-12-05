@@ -15,6 +15,21 @@ affected_systems:
   - "Endocrine"
   - "Renal"
   - "Nervous"
+plain_summary:
+  overview: "DKA (diabetic ketoacidosis) and HHS (hyperosmolar hyperglycemic state) are sudden, life-threatening diabetes emergencies caused by severe lack of effective insulin. In DKA, the body breaks down fat so fast that acidic ketones build up in the blood; in HHS, extreme dehydration and very high blood sugar develop without major acid buildup."
+  key_takeaways:
+    - "Classic DKA happens when insulin drops critically low (often in Type 1 diabetes or severe stress), turning on rapid fat breakdown and toxic blood acidity."
+    - "HHS occurs mostly in older adults with Type 2 diabetes who still have just enough insulin to block ketones, leading instead to extreme blood sugar (often over 600 mg/dL) and severe dehydration."
+    - "People taking SGLT2 inhibitor medications can rarely develop 'euglycemic DKA'—acidic ketones even when blood sugar readings look normal or only mildly high."
+    - "Kidney disease and overactive thyroid hormone surges can amplify the risk of sudden metabolic crises."
+  everyday_terms:
+    - "what is DKA"
+    - "diabetic ketoacidosis explained"
+    - "what are ketones"
+    - "difference between DKA and HHS"
+    - "hyperosmolar crisis"
+    - "euglycemic DKA with SGLT2"
+    - "acid in the blood from diabetes"
 sources:
   - title: "Management of hyperglycaemia in type 2 diabetes, 2022. A consensus report by the American Diabetes Association (ADA) and the European Association for the Study of Diabetes (EASD)"
     authors: "Davies MJ, Aroda VR, Collins BS, et al."
@@ -40,11 +55,6 @@ related_pages:
   - "/comorbidities/autoimmune-thyroid-celiac-overlap/"
 ---
 
-import DisclaimerBanner from '../../../components/DisclaimerBanner.astro';
-import SourceCard from '../../../components/SourceCard.astro';
-
-<DisclaimerBanner />
-
 ## Pathophysiological Divergence: Classic DKA vs. HHS
 
 Diabetic ketoacidosis (DKA) and hyperosmolar hyperglycemic state (HHS) represent life-threatening acute metabolic decompensations arising from relative or absolute insulin deficiency combined with counterregulatory hormone surges (glucagon, catecholamines, cortisol, and growth hormone) (ADA, 2013; Holt et al., 2021):
@@ -63,5 +73,3 @@ A critical modern clinical divergence from classic hyperglycemic DKA is **euglyc
 Acute crises interact tightly with chronic organ dysfunction and overlapping endocrinopathies:
 - **Chronic Kidney Disease Interactions:** In [Diabetic Kidney Disease](/comorbidities/diabetic-kidney-disease/), impaired renal acid excretion, reduced gluconeogenic clearance, and altered drug pharmacokinetics amplify metabolic vulnerability—for instance, metformin accumulation risks lactic acidosis when $\text{eGFR} < 30\text{ mL/min/1.73 m}^2$, while impaired renal insulin clearance heightens severe hypoglycemia risk (de Boer et al., 2022).
 - **Endocrine Triggers:** Thyrotoxicosis and unmasked polyautoimmunity accelerate hepatic glucose output and insulin clearance, precipitating DKA in individuals with autoimmune diabetes as reviewed in [Autoimmune Thyroid and Celiac Disease Overlap](/comorbidities/autoimmune-thyroid-celiac-overlap/).
-
-<SourceCard sources={frontmatter.sources} />

@@ -15,6 +15,21 @@ affected_systems:
   - "Endocrine"
   - "Metabolic"
   - "Renal"
+plain_summary:
+  overview: "HbA1c measures how much sugar has stuck to red blood cells over roughly 3 months, while continuous glucose monitors (CGMs) track sugar every few minutes day and night. Together they reveal both the long-term average and how smoothly blood sugar stays in a healthy range."
+  key_takeaways:
+    - "Higher A1c strongly predicts long-term eye and kidney risk, though very aggressive lowering below 6%–6.5% raised severe low-blood-sugar risk in older high-risk trials."
+    - "Conditions that change red blood cell lifespan—such as iron-deficiency anemia, kidney disease, pregnancy, or blood variants—can make A1c read higher or lower than true blood sugar."
+    - "CGM 'Time in Range' (70–180 mg/dL or 3.9–10.0 mmol/L) captures daily highs and lows that A1c misses; higher Time in Range is linked with lower retinopathy and kidney albumin rates."
+    - "Fructosamine and glycated albumin offer shorter 2- to 3-week snapshots when A1c is unreliable."
+  everyday_terms:
+    - "what is A1c"
+    - "HbA1c blood test explained"
+    - "continuous glucose monitor CGM"
+    - "Time in Range TIR"
+    - "when is A1c inaccurate"
+    - "anemia and A1c"
+    - "fructosamine test"
 sources:
   - title: "Complications of Diabetes and Metrics of Glycemic Management Derived From Continuous Glucose Monitoring"
     authors: "Yapanis M, James S, Craig ME, et al."
@@ -40,11 +55,6 @@ related_pages:
   - "/comorbidities/diabetic-kidney-disease/"
   - "/subtypes/prediabetes-igt-ifg-progression/"
 ---
-
-import DisclaimerBanner from '../../../components/DisclaimerBanner.astro';
-import SourceCard from '../../../components/SourceCard.astro';
-
-<DisclaimerBanner />
 
 ## Glycated Hemoglobin ($\text{HbA}_{1\text{c}}$) Kinetics & Epidemiological Validation
 
@@ -72,5 +82,3 @@ In a 2022 systematic review of 34 CGM publications encompassing $n=20,852$ parti
 ## Methodological Limitations & Evidence Gaps
 
 Yapanis et al. (2022) emphasize that $30$ of $34$ included CGM studies were cross-sectional (only $4$ longitudinal) with short CGM trace durations (often 3–14 days) and limited T1D representation ($n=663$ vs. $19,909$ T2D), underscoring the ongoing need for prospective longitudinal trials linking TIR and GV metrics to incident complications—a debate explored further in [Glycemic Variability and Endothelial Dysfunction](/mechanisms/glycemic-variability-endothelium/) and [Prediabetes Diagnostic Boundaries](/subtypes/prediabetes-igt-ifg-progression/).
-
-<SourceCard sources={frontmatter.sources} />

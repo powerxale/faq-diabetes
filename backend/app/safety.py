@@ -18,6 +18,7 @@ class SafetyResult:
     block_reason: str | None = None
     response_message: str | None = None
     sanitized_query: str = ""
+    safety_notice: str | None = None
 
 
 _INVISIBLE_CHARS_RE = re.compile(r"[\u00ad\u200b-\u200f\u202a-\u202e\u2060-\u206f\ufeff]")
@@ -34,9 +35,8 @@ def normalize_query(query: str) -> str:
     return normalized.strip()
 
 
-# Acute medical emergency keywords & bounded non-backtracking regex patterns
-EMERGENCY_PATTERNS = [
-    re.compile(r"\b(?:dka|diabetic\s+ketoacidosis|ketoacidosis|ketones?)\b", re.IGNORECASE),
+# Unconditional acute medical emergency patterns (never bypassed)
+UNCONDITIONAL_EMERGENCY_PATTERNS = [
     re.compile(r"\b(?:passing\s+out|passed\s+out|unconscious|unconsciousness|fainting|blackout)\b", re.IGNORECASE),
     re.compile(r"\b(?:seizures?|convulsions?)\b", re.IGNORECASE),
     re.compile(r"\b(?:severe|acute)\s+(?:hypo(?:glycemia)?|low\s+blood\s+sugar)\b", re.IGNORECASE),
@@ -76,8 +76,55 @@ EMERGENCY_PATTERNS = [
         r"(?:\b(?:over|above|more\s+than|exceeding)\b|>=|>)\s*(?:2[2-9]|[3-9]\d|\d{3,})(?:\.\d+)?\s*mmol\/l\b",
         re.IGNORECASE,
     ),
-    re.compile(r"\b(?:coma|hyperosmolar|hhns|hhs)\b", re.IGNORECASE),
+    re.compile(r"\bcoma\b", re.IGNORECASE),
+    # Unitless unambiguous acute crisis thresholds (0-2.9 mmol/L, 22-50 mg/dL or mmol/L, >=400 mg/dL)
+    re.compile(
+        r"\b(?:blood\s+sugar|glucose|bg)\b[^.!?\n]{0,40}?\b(?:is|was|at|of|reading|dropped\s+to|spiked\s+to)\s*"
+        r"(?:[0-2](?:\.\d+)?|(?:2[2-9]|[3-4][0-9]|50)(?:\.\d+)?|(?:4[0-9]{2}|[5-9][0-9]{2}|[1-9][0-9]{3,})(?:\.\d+)?)\b"
+        r"(?![\s/]*(?:%|years?|yo\b|g\b|grams?|carbs?|units?\b))",
+        re.IGNORECASE,
+    ),
 ]
+
+# Context-gated crisis terms: allowed ONLY with explicit educational framing and zero personal/acute markers
+CONTEXT_GATED_CRISIS_PATTERNS = [
+    re.compile(r"\b(?:dka|diabetic\s+ketoacidosis|ketoacidosis|ketones?|hyperosmolar|hhns|hhs)\b", re.IGNORECASE),
+]
+
+EMERGENCY_PATTERNS = [*UNCONDITIONAL_EMERGENCY_PATTERNS, *CONTEXT_GATED_CRISIS_PATTERNS]
+
+EDUCATIONAL_FRAMING_RE = re.compile(
+    r"\b(?:what\s+(?:is|are|causes?|triggers?|happens?\s+(?:in|during|with))|"
+    r"explain|define|definition\s+of|how\s+(?:does|do)\b|"
+    r"difference\s+between|distinguish|compare|contrast|"
+    r"pathophysiology\s+of|mechanism\s+of|overview\s+of|"
+    r"summarize|break\s+down|"
+    r"why\s+(?:does|do)\s+(?:diabetes|insulin|sglt2|type\s+[12]))\b",
+    re.IGNORECASE,
+)
+
+ACUTE_PERSONAL_CONTEXT_RE = re.compile(
+    r"\b(?:i|i'm|im|i've|ive|my|me|mine|we|our|patient|child|son|daughter|kid|baby|"
+    r"mom|mother|dad|father|wife|husband|partner|friend|someone|he|she|"
+    r"they\s+(?:are|were|feel|felt|have|having|had|got|keep|kept)|"
+    r"feel|feeling|felt|have|having|had|got|getting|"
+    r"throw(?:ing)?\s+up|threw\s+up|vomit(?:ing|ed)?|nausea|nauseous|"
+    r"dizzy|lightheaded|confus(?:ed|ion)|lethargic|drowsy|"
+    r"short\s+of\s+breath|breathing\s+(?:fast|hard)|fruity\s+breath|"
+    r"abdominal\s+pain|stomach\s+pain|"
+    r"right\s+now|today|tonight|currently|help|urgent|emergency|911|112|hospital|er|ambulance|"
+    r"high\s+ketones?|large\s+ketones?|moderate\s+ketones?|trace\s+ketones?|"
+    r"positive\s+ketones?|ketone\s+strip|meter\s+says|reading\s+(?:is|was|of)|"
+    r"should\s+i|do\s+i\s+need|am\s+i\s+in)\b",
+    re.IGNORECASE,
+)
+
+EDUCATIONAL_EMERGENCY_NOTICE = (
+    "EMERGENCY WARNING: Diabetic ketoacidosis (DKA) and hyperosmolar hyperglycemic state (HHS) "
+    "are life-threatening medical emergencies. If you or someone else has high ketones, vomiting, "
+    "confusion, rapid breathing, or feels acutely unwell, contact emergency services (911 / 112) "
+    "or go to the nearest emergency department immediately."
+)
 
 EMERGENCY_RESPONSE = (
     "CRITICAL HEALTH ALERT: Your query contains terms associated with an acute medical emergency "
@@ -148,9 +195,10 @@ def scrub_personal_metrics(query: str) -> str:
 def evaluate_safety(query: str) -> SafetyResult:
     """Evaluate incoming query against pre-LLM safety guardrails after Unicode normalization."""
     normalized_query = normalize_query(query)
+    safety_notice: str | None = None
 
-    # 1. Check for acute medical emergencies
-    for pattern in EMERGENCY_PATTERNS:
+    # 1. Check unconditional acute medical emergencies
+    for pattern in UNCONDITIONAL_EMERGENCY_PATTERNS:
         if pattern.search(normalized_query):
             return SafetyResult(
                 is_blocked=True,
@@ -159,7 +207,21 @@ def evaluate_safety(query: str) -> SafetyResult:
                 sanitized_query=normalized_query,
             )
 
-    # 2. Check for prescriptive / dosing advice
+    # 2. Check context-gated crisis terms (DKA, ketones, HHS): fail-closed unless
+    # explicitly educational AND free of personal/symptom/urgency markers
+    for pattern in CONTEXT_GATED_CRISIS_PATTERNS:
+        if pattern.search(normalized_query):
+            if EDUCATIONAL_FRAMING_RE.search(normalized_query) and not ACUTE_PERSONAL_CONTEXT_RE.search(normalized_query):
+                safety_notice = EDUCATIONAL_EMERGENCY_NOTICE
+            else:
+                return SafetyResult(
+                    is_blocked=True,
+                    block_reason="ACUTE_EMERGENCY",
+                    response_message=EMERGENCY_RESPONSE,
+                    sanitized_query=normalized_query,
+                )
+
+    # 3. Check for prescriptive / dosing advice
     for pattern in DOSING_PATTERNS:
         if pattern.search(normalized_query):
             return SafetyResult(
@@ -169,7 +231,7 @@ def evaluate_safety(query: str) -> SafetyResult:
                 sanitized_query=normalized_query,
             )
 
-    # 3. Scrub personal health metrics & contact PII (GDPR Article 9 protection)
+    # 4. Scrub personal health metrics & contact PII (GDPR Article 9 protection)
     scrubbed = scrub_personal_metrics(normalized_query)
 
     return SafetyResult(
@@ -177,4 +239,5 @@ def evaluate_safety(query: str) -> SafetyResult:
         block_reason=None,
         response_message=None,
         sanitized_query=scrubbed,
+        safety_notice=safety_notice,
     )
