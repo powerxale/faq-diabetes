@@ -1,0 +1,51 @@
+name: Mirror to Codeberg
+
+on:
+  push:
+    branches: [main]
+    tags: ['*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
+jobs:
+  mirror:
+    name: Push main and tags to Codeberg
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout full repository history
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Push to Codeberg mirror
+        env:
+          CODEBERG_SSH_KEY: ${{ secrets.CODEBERG_SSH_KEY }}
+        run: |
+          if [ -z "$CODEBERG_SSH_KEY" ]; then
+            echo "Error: CODEBERG_SSH_KEY secret is not set." >&2
+            exit 1
+          fi
+
+          mkdir -p "$HOME/.ssh"
+          chmod 700 "$HOME/.ssh"
+
+          KEY_FILE="$HOME/.ssh/codeberg_deploy_key"
+          trap 'rm -f "$KEY_FILE"' EXIT
+
+          printf '%s\n' "$CODEBERG_SSH_KEY" > "$KEY_FILE"
+          chmod 600 "$KEY_FILE"
+
+          ssh-keyscan -t ed25519,rsa codeberg.org >> "$HOME/.ssh/known_hosts"
+          chmod 644 "$HOME/.ssh/known_hosts"
+
+          export GIT_SSH_COMMAND="ssh -i \"$KEY_FILE\" -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes"
+          git push --force git@codeberg.org:xalengineering/faq-diabetes.git refs/remotes/origin/main:refs/heads/main
+          git push --tags git@codeberg.org:xalengineering/faq-diabetes.git
