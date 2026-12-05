@@ -29,7 +29,8 @@ jobs:
         env:
           CODEBERG_SSH_KEY: ${{ secrets.CODEBERG_SSH_KEY }}
         run: |
-          if [ -z "$CODEBERG_SSH_KEY" ]; then
+          set -euo pipefail
+          if [ -z "${CODEBERG_SSH_KEY:-}" ]; then
             echo "Error: CODEBERG_SSH_KEY secret is not set." >&2
             exit 1
           fi
@@ -37,11 +38,12 @@ jobs:
           mkdir -p "$HOME/.ssh"
           chmod 700 "$HOME/.ssh"
 
+          KEY_FILE="$(mktemp)"
           KNOWN_TMP="$(mktemp)"
+          chmod 600 "$KEY_FILE"
           trap 'rm -f "$KEY_FILE" "$KNOWN_TMP"' EXIT
 
           printf '%s\n' "$CODEBERG_SSH_KEY" > "$KEY_FILE"
-          chmod 600 "$KEY_FILE"
 
           # Pin Codeberg's official Ed25519 host key fingerprint to prevent MITM
           EXPECTED_FP="SHA256:mIlxA9k46MmM6qdJOdMnAQpzGxF4WIVVL+fj+wZbw0g"

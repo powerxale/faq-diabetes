@@ -3,17 +3,32 @@
 [![Wiki Validation](https://img.shields.io/badge/Wiki_Schema-Valid-success.svg)](scripts/validate_wiki.py)
 [![Backend Tests](https://img.shields.io/badge/Pytest-Passing-success.svg)](backend/tests/)
 [![Astro](https://img.shields.io/badge/Astro-Starlight-orange.svg)](frontend/)
+[![Edge Worker](https://img.shields.io/badge/Cloudflare_Worker-Edge_API-f38020.svg)](frontend/src/worker.ts)
 [![FastAPI](https://img.shields.io/badge/FastAPI-Read--Only-blue.svg)](backend/)
 
-An open-access, curated scientific literature archive on **diabetes mellitus**, its molecular and physiological mechanisms, systemic complications, and inter-disease relationships (comorbidities). 
+An open-access, curated scientific literature archive on **diabetes mellitus**, its molecular and physiological mechanisms, systemic complications, and inter-disease relationships (comorbidities)—paired with plain-language guides so everyday readers can understand complex medical studies clearly.
 
-Built on a hybrid **Karpathy `llm-wiki`** architecture: an immutable, machine-curated research archive maintained locally by LLM agents, compiled as a static [Astro Starlight](https://starlight.astro.build) website, and surfaced through a read-only [FastAPI](https://fastapi.tiangolo.com) AI Librarian service.
+Built on a hybrid **Karpathy `llm-wiki`** architecture: an immutable, machine-curated research archive maintained locally and in CI by LLM agents, compiled as a static [Astro Starlight](https://starlight.astro.build) website, and surfaced through read-only **Cloudflare Edge Worker** (`frontend/src/worker.ts`) and **[FastAPI](https://fastapi.tiangolo.com)** (`backend/app/`) AI Librarian APIs.
 
 ---
 
 > [!IMPORTANT]
 > **Ethical & Epistemic Guardrail (Non-Clinical Positioning):**
-> This repository is an informational and educational research archive. It is **not** medically reviewed and does **not** provide clinical directives, personalized medical advice, or drug dosing calculations. Any user inquiring about personal diagnosis, symptom triage, or drug dosing must be referred to qualified healthcare providers.
+> This repository is an informational and educational research archive. It is **not** medically reviewed and does **not** provide clinical directives, personalized medical advice, or drug dosing calculations. Any user inquiring about personal diagnosis, acute symptoms, or drug dosing is blocked and referred to emergency services or qualified healthcare providers.
+
+---
+
+## ✨ Key Capabilities
+
+- **Plain-Language Accessibility Layer:**
+  - Every curated article opens with an **"In Plain English"** quick-guide card (`PlainSummaryCard.astro`, backed by structured `plain_summary` frontmatter) before the full peer-reviewed breakdown.
+  - The AI Guide defaults to **Plain Language** (`mode: "simple"`)—leading with a direct takeaway, defining medical terms on first use, and citing studies naturally—with a one-click toggle to **Research Detail** (`mode: "research"`).
+- **Natural-Language Routing & Page-Scoped Assistant:**
+  - Catalog routing and deterministic keyword fallback index `Everyday Search Terms` alongside `catalog.md`, bridging lay phrases (e.g., *"Type 1.5 diabetes"*, *"tingling feet"*, *"blurry vision"*) to the relevant clinical articles.
+  - Every curated page includes a compact **"Ask About This Article"** widget (`article_slug` fast-path skipping Step 1 routing) with one-click helper chips (*Break down the medical terms*, *Explain with an everyday analogy*, *Summarize the key studies*).
+- **Automated Open-Access Curation Pipeline:**
+  - `scripts/fetch_sources.py` harvests quality-gated, non-retracted Open Access papers from Europe PMC, OpenAlex, and Crossref into `raw/` and `raw/manifest.json`.
+  - `scripts/auto_ingest.py` synthesizes or enriches pure `.md` articles (with `plain_summary`), rebuilds `catalog.md`, logs changes in `log.md`, enforces bidirectional links, and compiles `frontend/src/data/corpus.json`.
 
 ---
 
@@ -21,42 +36,65 @@ Built on a hybrid **Karpathy `llm-wiki`** architecture: an immutable, machine-cu
 
 ```text
 faq-diabetes/
-├── AGENTS.md                        # Karpathy llm-wiki local curator rulebook
-├── PLAN.md                          # Scaffolding and verification specification
-├── README.md                        # Project documentation
+├── AGENTS.md                            # Karpathy llm-wiki curator rulebook & repo memory policy
+├── README.md                            # Project documentation
+├── SECURITY.md                          # Security policy & threat boundaries
 ├── .gitignore
-├── raw/                             # Immutable raw source documents & paper extracts
-│   └── .gitkeep
-├── scripts/                         # Local curator CLI tools
-│   ├── validate_wiki.py             # Schema validator & link integrity checker
-│   └── ingest_helper.py             # Pre-ingestion formatter for raw/ extracts
-├── backend/                         # Public read-only FastAPI Librarian service
+├── .github/
+│   ├── instructions/                    # Persistent workspace & security memory instructions
+│   └── workflows/                       # CI tests, SAST audit, harvest, auto-ingest, Codeberg mirror
+├── raw/                                 # Immutable raw source documents & paper extracts
+│   ├── .gitkeep
+│   └── manifest.json                    # DOI-keyed ledger tracking raw files and ingest status
+├── scripts/                             # Curator & validation CLI tools
+│   ├── taxonomy.yaml                    # 36-topic diabetes coverage matrix & search queries
+│   ├── fetch_sources.py                 # Quality-gated Open Access harvester
+│   ├── auto_ingest.py                   # Automated raw/ -> pure .md synthesizer & catalog builder
+│   ├── validate_wiki.py                 # Schema validator, link integrity & --coverage checker
+│   ├── ingest_helper.py                 # Pre-ingestion formatter for manual extracts
+│   └── tests/
+│       ├── shared_safety_vectors.json   # Cross-runtime Python/TS safety parity test vectors
+│       ├── test_auto_ingest.py
+│       └── test_curator_pipeline.py
+├── backend/                             # Standalone read-only FastAPI Librarian service
 │   ├── pyproject.toml
+│   ├── requirements.lock                # Locked runtime dependencies
+│   ├── requirements-dev.lock            # Locked dev/test/audit dependencies
 │   ├── .env.example
 │   ├── app/
-│   │   ├── config.py                # Environment & directory configuration
-│   │   ├── safety.py                # Regex safety & GDPR PII scrubbing guardrails
-│   │   ├── librarian.py             # Two-step catalog retrieval engine
-│   │   └── main.py                  # API routes & rate-limiting middleware
+│   │   ├── config.py                    # Environment, SecretStr & directory configuration
+│   │   ├── safety.py                    # Pre-LLM safety gate & GDPR PII scrubbing
+│   │   ├── librarian.py                 # Two-step catalog retrieval + simple/research synthesis
+│   │   └── main.py                      # FastAPI routes, pure ASGI security & rate-limit middleware
 │   └── tests/
 │       └── test_safety_and_routing.py
-└── frontend/                        # Astro + Starlight static research website
+└── frontend/                            # Astro + Starlight site + Cloudflare Edge Worker
     ├── package.json
-    ├── astro.config.mjs
-    ├── tsconfig.json
+    ├── astro.config.mjs                 # Starlight config, KaTeX math & SHA-256 CSP policy
+    ├── wrangler.jsonc                   # Cloudflare Workers & rate-limiter configuration
+    ├── public/
+    │   ├── _headers                     # HTTP security headers (CSP, CORP, XFO, nosniff)
+    │   └── favicon.svg
+    ├── scripts/
+    │   └── build-corpus.mjs             # Compiles catalog.md + articles into src/data/corpus.json
     └── src/
-        ├── content.config.ts        # Zod schema for literature wiki collection
+        ├── content.config.ts            # Zod schema for literature wiki collection
+        ├── worker.ts                    # Edge /api/ask, /api/health & static asset handler
+        ├── worker.test.ts               # Edge security, routing, mode & parity test suite
+        ├── data/corpus.json             # Compiled catalog & articles for Edge Worker
         ├── components/
-        │   ├── SourceCard.astro     # Primary study DOIs, study design & cohort card
-        │   ├── DisclaimerBanner.astro # Persistent literature disclaimer banner
-        │   └── LibrarianChat.astro  # Read-only "Ask the Archive" chat widget
+        │   ├── DisclaimerBanner.astro   # Persistent non-clinical literature disclaimer
+        │   ├── PlainSummaryCard.astro   # Top "In Plain English" quick-guide card
+        │   ├── LibrarianChat.astro      # Global & page-scoped AI Guide widget (safe DOM)
+        │   ├── SourceCard.astro         # Primary study DOIs, study design & cohort card
+        │   └── WikiMarkdownContent.astro# Starlight wrapper injecting banners, summary, chat & sources
         └── content/docs/
-            ├── index.mdx            # Site landing page & interactive explorer
-            ├── catalog.md           # Machine-readable master index (deterministic routing)
-            ├── log.md               # Chronological curation audit log
-            ├── mechanisms/          # Pathophysiological pathways
-            ├── subtypes/            # Diabetes classifications & diagnostic boundaries
-            └── comorbidities/       # Associated autoimmune & metabolic conditions
+            ├── index.mdx                # Site landing page & interactive explorer
+            ├── catalog.md               # Machine-readable master index & Everyday Search Terms
+            ├── log.md                   # Chronological curation audit log
+            ├── mechanisms/              # Pure .md pathophysiological pathways
+            ├── subtypes/                # Pure .md diabetes classifications & boundaries
+            └── comorbidities/           # Pure .md associated autoimmune & vascular conditions
 ```
 
 ---
@@ -64,10 +102,10 @@ faq-diabetes/
 ## 🚀 Quickstart
 
 ### Prerequisites
-- **Node.js** v20+ / npm v10+
-- **Python** 3.11+ (tested on Python 3.14 with `uv`)
+- **Node.js** v22+ (v20+ supported) / npm v10+
+- **Python** 3.11+ (CI tests on Python 3.12; also tested on Python 3.14)
 
-### 1. Frontend (Astro + Starlight Static Site)
+### 1. Frontend & Cloudflare Edge Worker
 
 ```bash
 cd frontend
@@ -75,24 +113,22 @@ npm install
 npm run dev
 ```
 
-Visit `http://localhost:4321` to explore the literature wiki and interactive AI Librarian interface.
+Visit `http://localhost:4321` for Astro dev mode, or build and preview the full Cloudflare Worker + static site locally:
 
-To build the static production site:
 ```bash
+cd frontend
 npm run build
+npx wrangler dev --port 8787 --persist-to .wrangler/state
 ```
+*(Note: Passing `--persist-to .wrangler/state` avoids Miniflare temp-directory errors on Windows; delete `frontend/.wrangler` before git operations.)*
 
 ### 2. Backend (FastAPI Read-Only AI Librarian)
 
 ```bash
-cd backend
-# Optional: create a virtualenv or use uv
-uv pip install -e ".[dev]"
+python -m pip install -r backend/requirements-dev.lock
+python -m pip install --no-deps -e ./backend
 
-# Copy environment template
-cp .env.example .env
-
-# Run development server
+cp backend/.env.example backend/.env
 uvicorn backend.app.main:app --reload --port 8000
 ```
 
@@ -100,44 +136,51 @@ Verify backend health at `http://localhost:8000/api/health`.
 
 ### 3. Verification & Automated Testing
 
-Run the full backend test suite (pre-LLM safety interceptors, PII scrubbing, catalog integrity):
+Run all Python validation, test, and lint checks from the repository root:
 ```bash
-python -m pytest backend/tests/
+python scripts/validate_wiki.py --coverage
+python -m pytest backend/tests scripts/tests -v
+python -m ruff check backend scripts
 ```
 
-Run the wiki content and link integrity validator:
+Run frontend typecheck, production build, and Cloudflare Worker parity tests:
 ```bash
-python scripts/validate_wiki.py
+cd frontend
+npm run typecheck
+npm run build
+npm test
 ```
 
 ---
 
 ## 🛡️ Pre-LLM Safety & Privacy Guardrails
 
-The FastAPI Librarian enforces deterministic, pre-LLM interceptors before any model invocation:
+Both `frontend/src/worker.ts` and `backend/app/safety.py` enforce identical pre-LLM guardrails after Unicode `NFKC` normalization and invisible-character stripping (verified against `scripts/tests/shared_safety_vectors.json`):
 
-1. **Acute Emergency Interceptor:** Immediate hard block on queries referencing diabetic ketoacidosis (`DKA`), severe hypoglycemia/hyperglycemia thresholds (e.g., `< 50 mg/dL` or `> 400 mg/dL`), seizures, or unconsciousness, redirecting users to emergency services.
-2. **Prescriptive / Dosing Interceptor:** Immediate hard refusal for insulin dosing, bolus calculation, or medication alteration requests.
-3. **GDPR Article 9 PII Scrubber:** Strips personal first-person health metrics (blood glucose logs, HbA1c values, insulin units) before processing.
-
----
-
-## 🧠 Karpathy Two-Step Retrieval Pattern
-
-Rather than relying on ungrounded generative memory or heavy vector databases:
-
-1. **Step 1 (Catalog Routing):** The AI Librarian inspects `frontend/src/content/docs/catalog.md` to select up to 3 relevant wiki article slugs.
-2. **Step 2 (Grounded Full-Page Synthesis):** The backend reads the selected Markdown files with strict `utf-8` encoding and synthesizes an evidence-backed response citing specific study designs, publication years, sample cohorts, and primary study DOIs.
+1. **Unconditional Acute Emergency Blocks:** Immediate hard block on unconsciousness, passing out, fainting, seizures, convulsions, severe hypoglycemia, `coma`, and `mg/dL`, `mmol/L`, or unitless glycemic crisis thresholds (`<= 50 mg/dL`, `<= 3.0 mmol/L`, `>= 400 mg/dL`, `>= 22.0 mmol/L`), redirecting users to emergency services (`911` / `112`).
+2. **Tightly Gated Educational Crisis Queries:** Terms like `DKA`, `ketoacidosis`, `ketones`, and `HHS` remain fail-closed unless the query has explicit educational framing (e.g., *"What is DKA?"*) **and** zero personal, symptom, or urgency markers—in which case a mandatory non-blocking `EMERGENCY WARNING` (`safety_notice`) banner is displayed above the answer. Scoped queries on `/comorbidities/acute-crises-dka-hhs/` also attach this warning automatically.
+3. **Prescriptive / Dosing Interceptor:** Immediate hard refusal for insulin dosing, bolus calculation, or medication change requests.
+4. **GDPR Article 9 PII Scrubber:** Strips personal first-person glucose logs, HbA1c values, insulin units, weight, emails, and phone numbers before LLM processing or caching.
+5. **Bot & Transport Controls:** Optional Cloudflare Turnstile `siteverify` (`action: "ask"`), header-only upstream LLM credentials (`x-goog-api-key` / `Authorization: Bearer`), bounded request sizes, IPv6 `/64`-normalized rate limiting, and strict SHA-256 CSP + safe DOM rendering (`document.createElement` / `createTextNode`, zero `innerHTML`).
 
 ---
 
-## 🛠️ Local Curator Operations
+## 🧠 Karpathy Two-Step Retrieval & API Contract
 
-Curators and LLM agents maintain the archive using the 3 core operations defined in [`AGENTS.md`](AGENTS.md):
+Rather than relying on ungrounded generative memory or vector databases:
 
-- `INGEST <raw_file>`: Parse source extracts from `raw/`, generate structured wiki articles in `frontend/src/content/docs/`, update `catalog.md`, and record in `log.md`.
-- `LINT`: Run `python scripts/validate_wiki.py` to audit schema conformance, broken links, and catalog synchronization.
-- `QUERY`: Synthesize research grounded exclusively in curated pages without modifying wiki files.
+1. **Step 1 (Catalog Routing):** In global mode, the AI Librarian inspects `frontend/src/content/docs/catalog.md` (and `Everyday Search Terms`) to select up to 3 validated article slugs. When `article_slug` is provided on an article page, Step 1 is skipped for faster single-call synthesis.
+2. **Step 2 (Grounded Synthesis):** The engine reads the allowlist-validated Markdown pages with `utf-8` encoding and synthesizes an answer in `mode: "simple"` (plain English, default) or `mode: "research"` (technical detail), citing study design, year, cohort size, and HTTPS-verified DOIs.
+
+---
+
+## 🛠️ Curator Operations & Automation
+
+Local curators and scheduled GitHub Actions workflows maintain the archive using the rules in [`AGENTS.md`](AGENTS.md):
+
+- **Harvest Open Access Sources:** `python scripts/fetch_sources.py --fill-gaps` stages peer-reviewed Open Access full text into `raw/` and `raw/manifest.json` (`ingest_status: "pending"`).
+- **Automated Ingestion:** `python scripts/auto_ingest.py` converts pending `raw/*.md` files into pure `.md` wiki articles (with `plain_summary`), updates `catalog.md` and `log.md`, preserves reciprocal links, and runs `validate_wiki.py`.
+- **Lint & Coverage:** `python scripts/validate_wiki.py --coverage` verifies schema conformance, `https://` citations, pure `.md` policy, link graph integrity, and taxonomy coverage.
 
 ---
 

@@ -30,25 +30,32 @@ faq-diabetes/
 ├── AGENTS.md                        # This rulebook
 ├── PLAN.md                          # Implementation roadmap
 ├── .gitignore
+├── .github/
+│   ├── instructions/                # Persistent workspace & security memory instructions
+│   └── workflows/                   # CI tests, SAST audit, source harvest, auto-ingest, Codeberg mirror
 ├── raw/                             # Immutable source papers, notes, study excerpts
 │   ├── .gitkeep
 │   └── manifest.json                # DOI-keyed ledger tracking raw files and ingest status
 ├── scripts/                         # Curator Python utilities
 │   ├── taxonomy.yaml                # 36-topic diabetes coverage matrix & search queries
 │   ├── fetch_sources.py             # Quality-gated Open Access harvester (Europe PMC + OpenAlex + Crossref)
+│   ├── auto_ingest.py               # Automated raw/ -> pure .md synthesizer + catalog/log/corpus updater
 │   ├── validate_wiki.py             # Schema validator, link integrity & --coverage checker
-│   └── ingest_helper.py             # Pre-ingestion formatter for manual extracts
+│   ├── ingest_helper.py             # Pre-ingestion formatter for manual extracts
+│   └── tests/                       # Curator tests & shared cross-runtime safety vectors
 ├── backend/                         # Public read-only FastAPI Librarian service
 │   ├── app/
 │   │   ├── config.py                # Environment & directory configuration
 │   │   ├── safety.py                # Regex safety & PII scrubbing guardrails
-│   │   ├── librarian.py             # Two-step catalog retrieval engine
+│   │   ├── librarian.py             # Two-step catalog retrieval engine (simple & research modes)
 │   │   └── main.py                  # API routes & rate-limiting middleware
 │   └── tests/                       # Safety & catalog integrity test suite
-└── frontend/                        # Astro + Starlight static website
+└── frontend/                        # Astro + Starlight static site & Cloudflare Worker
+    ├── scripts/build-corpus.mjs     # Compiles catalog.md + articles into src/data/corpus.json
     └── src/
         ├── content.config.ts        # Zod schema for literature wiki collection
-        ├── components/              # SourceCard, DisclaimerBanner, LibrarianChat
+        ├── worker.ts                # Cloudflare Edge Worker (/api/ask, /api/health, static assets)
+        ├── components/              # PlainSummaryCard, SourceCard, DisclaimerBanner, LibrarianChat, WikiMarkdownContent
         └── content/docs/
             ├── index.mdx            # Site landing page & overview
             ├── catalog.md           # Machine-readable master index (Karpathy index.md)
@@ -75,6 +82,12 @@ correlated_conditions:
   - "Hashimoto's Thyroiditis"
 affected_systems:
   - "Endocrine" # Valid: 'Endocrine', 'Cardiovascular', 'Renal', 'Nervous', 'Immune', 'Ocular', 'Metabolic', 'Hepatic', 'Gastrointestinal', 'Integumentary', 'Musculoskeletal', 'Reproductive', 'Oral'
+plain_summary: # Optional in schema; recommended for all curated articles
+  overview: "2-3 plain-English sentences explaining the topic at roughly an 8th-grade reading level."
+  key_takeaways:
+    - "3-4 concise everyday takeaways grounded strictly in the cited studies."
+  everyday_terms:
+    - "everyday search phrase or lay symptom"
 sources:
   - title: "Full paper or review title"
     authors: "Primary author et al."
@@ -195,3 +208,12 @@ This catalog allows the backend AI Librarian to route user queries with minimum 
 5. **Supply Chain & CI Security:**
    - Parse untrusted external XML (e.g., Europe PMC JATS) exclusively with `defusedxml` under a 15 MB streaming ceiling and HTTPS-only redirect validation.
    - Maintain locked Python dependencies (`backend/requirements.lock`, `backend/requirements-dev.lock`) audited via `pip-audit`, pin Codeberg's SSH Ed25519 fingerprint in CI, and pin all GitHub Actions in `.github/workflows/` to full commit SHAs with least-privilege `permissions` and `timeout-minutes`.
+
+---
+
+## 7. Mandatory Repo Memory & `README.md` Maintenance
+
+1. **Update Repo Memory on Every Notable Change:**
+   - Whenever an AI agent ships a notable feature, fixes a non-trivial bug or CI failure, changes architecture/tooling, or discovers a repository-specific pitfall, it **MUST** update `.github/instructions/memory.instructions.md` (and `.github/instructions/security-memory.instructions.md` when security controls or CI/CD hardening rules are affected) in the same change set.
+2. **Keep `README.md` Synchronized:**
+   - Whenever changes may affect the repository layout, user-facing features, safety guardrails, API endpoints/contracts, CLI scripts, verification commands, or deployment workflows, the AI agent **MUST** review and update `README.md` in the same change set.
