@@ -97,3 +97,58 @@ This document records chronological curation events, including `INGEST`, `LINT`,
 - **Curator Notes:**
   - Achieved 100% (15/15) P0 taxonomy coverage and cleared all 41 pending `raw/` ingest items.
   - Preserved contrasting evidence across all 15 topics (e.g., IADPSG vs. two-step GDM criteria, DCCT vs. ACCORD neuropathy/CVD divergence, early retinopathy worsening vs. long-term protection, and GV clamp vs. prospective intervention trial gaps).
+
+---
+
+### [2026-12-07 05:32] INGEST: Automated `raw/` Pipeline (36 source(s))
+- **Operation:** Automated `OPERATION 1: INGEST` (deterministic-fallback)
+- **Curator:** Automated Pipeline (`scripts/auto_ingest.py`)
+- **Files Created:**
+  - `mechanisms/age-rage-polyol-pathways.md`
+  - `mechanisms/genetics-epigenetics-diabetes.md`
+  - `mechanisms/incretin-axis-glp1-gip-glucagon.md`
+  - `mechanisms/islet-autoantibodies-c-peptide.md`
+  - `mechanisms/lipotoxicity-ectopic-fat.md`
+  - `mechanisms/sglt2-incretin-pharmacology.md`
+  - `subtypes/mody-monogenic-subtypes.md`
+  - `subtypes/type-3c-pancreatogenic-diabetes.md`
+- **Files Modified:**
+  - `comorbidities/diabetic-kidney-disease.md`
+  - `subtypes/type-1-autoimmune-staging.md`
+- **Raw Sources Marked Ingested:**
+  - `raw/2011-transcriptome-analysis-of-human-diabetic-kidney-disease.md`
+  - `raw/2011-therapeutic-potential-of-nrf2-activators-in-streptozotocin-induced.md`
+  - `raw/2010-the-protective-role-of-nrf2-in-streptozotocin-induced-diabetic-neph.md`
+  - `raw/2022-nrf2-and-oxidative-stress-a-general-overview-of-mechanisms-and-impl.md`
+  - `raw/2022-advanced-glycation-end-products-and-diabetes-mellitus-mechanisms-an.md`
+  - `raw/2016-sex-and-gender-differences-in-risk-pathophysiology-and-complication.md`
+  - `raw/2023-genetics-of-diabetes-associated-microvascular-complications.md`
+  - `raw/2020-comprehensive-review-on-alzheimer-s-disease-causes-and-treatment.md`
+  - `raw/2019-epidemiology-of-prostate-cancer.md`
+  - `raw/2017-the-mechanisms-of-action-of-metformin.md`
+  - `raw/2009-skeletal-muscle-insulin-resistance-is-the-primary-defect-in-type-2.md`
+  - `raw/2020-obesity-polycystic-ovary-syndrome-and-infertility-a-new-avenue-for.md`
+  - `raw/2010-diagnosis-and-classification-of-diabetes-mellitus.md`
+  - `raw/2010-international-association-of-diabetes-and-pregnancy-study-groups-re.md`
+  - `raw/2011-diagnosis-and-classification-of-diabetes-mellitus.md`
+  - `raw/2010-standards-of-medical-care-in-diabetes-2010.md`
+  - `raw/2012-fat-signals-lipases-and-lipolysis-in-lipid-metabolism-and-signaling.md`
+  - `raw/2024-glucagon-like-peptide-1-receptor-mechanisms-and-advances-in-therapy.md`
+  - `raw/2020-pathophysiology-of-type-2-diabetes-mellitus.md`
+  - `raw/2019-glucagon-like-peptide-1-glp-1.md`
+  - `raw/2022-critical-reanalysis-of-the-mechanisms-underlying-the-cardiorenal-be.md`
+  - `raw/2024-mechanisms-of-action-and-therapeutic-applications-of-glp-1-and-dual.md`
+  - `raw/2022-an-overview-of-the-cardiorenal-protective-mechanisms-of-sglt2-inhib.md`
+  - `raw/2020-mechanisms-of-cardiovascular-benefits-of-sodium-glucose-co-transpor.md`
+  - `raw/2022-the-effect-of-dpp-4-inhibitors-glp-1-receptor-agonists-and-sglt-2-i.md`
+  - `raw/2020-monogenic-diabetes-from-genetic-insights-to-population-based-precis.md`
+  - `raw/2020-absence-of-islet-autoantibodies-and-modestly-raised-glucose-values.md`
+  - `raw/2011-mody-history-genetics-pathophysiology-and-clinical-decision-making.md`
+  - `raw/2012-the-development-and-validation-of-a-clinical-prediction-model-to-de.md`
+  - `raw/2017-precision-diabetes-learning-from-monogenic-diabetes.md`
+  - `raw/2023-automated-insulin-delivery-systems-in-children-and-adolescents-with.md`
+  - `raw/2015-staging-presymptomatic-type-1-diabetes-a-scientific-statement-of-jd.md`
+  - `raw/2010-diabetic-neuropathies-update-on-definitions-diagnostic-criteria-est.md`
+  - `raw/2019-supplementation-with-akkermansia-muciniphila-in-overweight-and-obes.md`
+  - `raw/2022-microbiota-in-health-and-diseases.md`
+  - `raw/2025-uniprot-the-universal-protein-knowledgebase-in-2025.md`

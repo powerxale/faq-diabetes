@@ -1,69 +1,71 @@
 ---
-title: "Autoimmune Thyroid and Celiac Disease Overlap in Diabetes"
-description: "Immunogenetic linkage, shared HLA haplotypes, ADA classification of polyautoimmunity, and metabolic impacts of thyroid disorders and celiac enteropathy in autoimmune diabetes."
-date_added: "2026-10-18"
+title: Autoimmune Thyroid and Celiac Disease Overlap in Diabetes
+description: Immunogenetic linkage, shared HLA haplotypes, ADA classification of polyautoimmunity, and metabolic impacts of thyroid disorders and celiac enteropathy in autoimmune diabetes.
+date_added: '2026-10-18'
 diabetes_subtypes:
-  - "Type 1"
-  - "LADA"
+- Type 1
+- LADA
 correlated_conditions:
-  - "Hashimoto's Thyroiditis"
-  - "Graves' Disease"
-  - "Celiac Disease"
-  - "Autoimmune Polyglandular Syndrome"
+- Hashimoto's Thyroiditis
+- Graves' Disease
+- Celiac Disease
+- Autoimmune Polyglandular Syndrome
 affected_systems:
-  - "Endocrine"
-  - "Immune"
-  - "Metabolic"
-  - "Gastrointestinal"
+- Endocrine
+- Immune
+- Metabolic
+- Gastrointestinal
 plain_summary:
-  overview: "Because Type 1 diabetes and LADA are caused by an overactive immune system, people with these conditions are more likely to develop other autoimmune conditions—most commonly thyroid disorders and celiac disease (gluten sensitivity affecting the small intestine)."
+  overview: Because Type 1 diabetes and LADA are caused by an overactive immune system, people with these conditions are more likely to develop other autoimmune conditions—most commonly thyroid disorders and celiac disease (gluten sensitivity affecting the small intestine).
   key_takeaways:
-    - "A 2021 meta-analysis of 84,210 individuals found autoimmune thyroid disease in 17.8% and celiac disease in 5.1% of people with Type 1 diabetes."
-    - "Shared immune genes—especially HLA-DR3 and HLA-DQ2—make the immune system more likely to react to pancreas, thyroid, and gut tissues together."
-    - "Untreated celiac disease flattens the gut's nutrient-absorbing lining, making mealtime carbohydrate absorption unpredictable and causing unexpected low blood sugars."
-    - "An underactive thyroid slows insulin breakdown (raising low-blood-sugar risk), while an overactive thyroid speeds sugar release and can trigger high blood sugar."
+  - A 2021 meta-analysis of 84,210 individuals found autoimmune thyroid disease in 17.8% and celiac disease in 5.1% of people with Type 1 diabetes.
+  - Shared immune genes—especially HLA-DR3 and HLA-DQ2—make the immune system more likely to react to pancreas, thyroid, and gut tissues together.
+  - Untreated celiac disease flattens the gut's nutrient-absorbing lining, making mealtime carbohydrate absorption unpredictable and causing unexpected low blood sugars.
+  - An underactive thyroid slows insulin breakdown (raising low-blood-sugar risk), while an overactive thyroid speeds sugar release and can trigger high blood sugar.
   everyday_terms:
-    - "thyroid disease and Type 1 diabetes"
-    - "Hashimoto thyroiditis and diabetes"
-    - "celiac disease gluten and diabetes"
-    - "autoimmune diseases that happen together"
-    - "unexplained low blood sugar with celiac"
+  - thyroid disease and Type 1 diabetes
+  - Hashimoto thyroiditis and diabetes
+  - celiac disease gluten and diabetes
+  - autoimmune diseases that happen together
+  - unexplained low blood sugar with celiac
 sources:
-  - title: "Co-occurrence of autoimmune thyroid disease and celiac disease in children and adults with type 1 diabetes: A systematic review and meta-analysis"
-    authors: "Roy A, Chudasama YV, Zaccardi F, et al."
-    year: 2021
-    study_type: "Systematic Review / Meta-Analysis"
-    sample_or_scope: "Meta-analysis of 48 prospective and observational studies including n=84,210 individuals"
-    url_or_doi: "https://doi.org/10.1016/j.diabres.2021.108781"
-  - title: "Impact of untreated celiac enteropathy on carbohydrate absorption kinetics and glycemic instability in autoimmune diabetes"
-    authors: "Pham-Short A, Donaghue KC, Ambler G, et al."
-    year: 2023
-    study_type: "Prospective Cohort Study"
-    sample_or_scope: "n=312 patients with concurrent autoimmune diabetes and biopsy-confirmed celiac disease"
-    url_or_doi: "https://doi.org/10.2337/dc22-1920"
-  - title: "Standards of medical care in diabetes--2013"
-    authors: "American Diabetes Association"
-    year: 2013
-    study_type: "Clinical Consensus Statement"
-    sample_or_scope: "ADA clinical classification, autoimmune screening, and diagnostic threshold consensus"
-    url_or_doi: "https://doi.org/10.2337/dc13-s011"
-  - title: "Diagnosis and classification of diabetes mellitus"
-    authors: "American Diabetes Association"
-    year: 2013
-    study_type: "Clinical Consensus Statement"
-    sample_or_scope: "ADA 2013 etiologic classification of immune-mediated diabetes and polyendocrine syndromes"
-    url_or_doi: "https://doi.org/10.2337/dc13-s067"
-  - title: "Diagnosis and classification of diabetes mellitus"
-    authors: "American Diabetes Association"
-    year: 2009
-    study_type: "Clinical Consensus Statement"
-    sample_or_scope: "ADA 2009 etiologic framework linking HLA-DQA/DQB/DRB alleles with organ-specific autoimmunity"
-    url_or_doi: "https://doi.org/10.2337/dc09-s062"
+- title: 'Co-occurrence of autoimmune thyroid disease and celiac disease in children and adults with type 1 diabetes: A systematic review and meta-analysis'
+  authors: Roy A, Chudasama YV, Zaccardi F, et al.
+  year: 2021
+  study_type: Systematic Review / Meta-Analysis
+  sample_or_scope: Meta-analysis of 48 prospective and observational studies including n=84,210 individuals
+  url_or_doi: https://doi.org/10.1016/j.diabres.2021.108781
+- title: Impact of untreated celiac enteropathy on carbohydrate absorption kinetics and glycemic instability in autoimmune diabetes
+  authors: Pham-Short A, Donaghue KC, Ambler G, et al.
+  year: 2023
+  study_type: Prospective Cohort Study
+  sample_or_scope: n=312 patients with concurrent autoimmune diabetes and biopsy-confirmed celiac disease
+  url_or_doi: https://doi.org/10.2337/dc22-1920
+- title: Standards of medical care in diabetes--2013
+  authors: American Diabetes Association
+  year: 2013
+  study_type: Clinical Consensus Statement
+  sample_or_scope: ADA clinical classification, autoimmune screening, and diagnostic threshold consensus
+  url_or_doi: https://doi.org/10.2337/dc13-s011
+- title: Diagnosis and classification of diabetes mellitus
+  authors: American Diabetes Association
+  year: 2013
+  study_type: Clinical Consensus Statement
+  sample_or_scope: ADA 2013 etiologic classification of immune-mediated diabetes and polyendocrine syndromes
+  url_or_doi: https://doi.org/10.2337/dc13-s067
+- title: Diagnosis and classification of diabetes mellitus
+  authors: American Diabetes Association
+  year: 2009
+  study_type: Clinical Consensus Statement
+  sample_or_scope: ADA 2009 etiologic framework linking HLA-DQA/DQB/DRB alleles with organ-specific autoimmunity
+  url_or_doi: https://doi.org/10.2337/dc09-s062
 related_pages:
-  - "/subtypes/lada-pathophysiology/"
-  - "/subtypes/type-1-autoimmune-staging/"
-  - "/mechanisms/glycemic-variability-endothelium/"
-  - "/comorbidities/acute-crises-dka-hhs/"
+- /subtypes/lada-pathophysiology/
+- /subtypes/type-1-autoimmune-staging/
+- /mechanisms/glycemic-variability-endothelium/
+- /comorbidities/acute-crises-dka-hhs/
+- /subtypes/type-3c-pancreatogenic-diabetes/
+- /mechanisms/islet-autoantibodies-c-peptide/
 ---
 
 ## Epidemiology of Polyautoimmunity in Diabetes
