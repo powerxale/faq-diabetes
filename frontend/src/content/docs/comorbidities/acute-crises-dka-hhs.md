@@ -60,6 +60,7 @@ related_pages:
 - /mechanisms/incretin-axis-glp1-gip-glucagon/
 - /mechanisms/sglt2-incretin-pharmacology/
 - /mechanisms/metformin-insulin-mechanisms/
+- /comorbidities/diabetic-cardiomyopathy-heart-failure/
 ---
 
 ## Pathophysiological Divergence: Classic DKA vs. HHS

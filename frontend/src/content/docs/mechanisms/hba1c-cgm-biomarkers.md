@@ -57,6 +57,7 @@ related_pages:
 - /subtypes/mody-monogenic-subtypes/
 - /mechanisms/incretin-axis-glp1-gip-glucagon/
 - /mechanisms/sglt2-incretin-pharmacology/
+- /mechanisms/exercise-nutrition-circadian/
 ---
 
 ## Glycated Hemoglobin ($\text{HbA}_{1\text{c}}$) Kinetics & Epidemiological Validation

@@ -56,6 +56,7 @@ related_pages:
 - /mechanisms/beta-cell-dysfunction-dedifferentiation/
 - /mechanisms/incretin-axis-glp1-gip-glucagon/
 - /mechanisms/lipotoxicity-ectopic-fat/
+- /mechanisms/exercise-nutrition-circadian/
 ---
 
 ## Canonical Intracellular Insulin Signaling

@@ -18,6 +18,7 @@ This catalog is the central machine-readable and human-navigable registry of all
 | /subtypes/type-3c-pancreatogenic-diabetes/ | Type 3c (Pancreatogenic) Diabetes and Exocrine-Endocrine Crosstalk | Type 3c | Type 3c (Pancreatogenic) Diabetes and Exocrine-Endocrine Crosstalk | Endocrine, Gastrointestinal, Metabolic | Synthesizes 5 primary source(s) on type 3c (pancreatogenic) diabetes and exocrine-endocrine crosstalk, anchored by Tesfaye S, Boulton AJ, Dyck PJ, et al. (2010). |
 | /mechanisms/age-rage-polyol-pathways/ | Hyperglycemic Biochemical Cascades (AGE-RAGE, Polyol, Hexosamine, PKC) | Type 1, Type 2 | Hyperglycemic Biochemical Cascades (AGE-RAGE, Polyol, Hexosamine, PKC) | Cardiovascular, Renal, Ocular, Nervous | Synthesizes 5 primary source(s) on hyperglycemic biochemical cascades (age-rage, polyol, hexosamine, pkc), anchored by Ngo V, Duennwald ML (2022). |
 | /mechanisms/beta-cell-dysfunction-dedifferentiation/ | Pancreatic Beta-Cell Dysfunction, ER Stress, and Dedifferentiation | Type 1, Type 2, LADA | Metabolic Syndrome, Atherosclerosis, Autoimmune Insulitis | Endocrine, Metabolic, Immune | Connects biobank coding genetics, mitochondrial oxidative distress, NF-κB inflammatory signaling, and beta-cell apoptosis versus reversible dedifferentiation. |
+| /mechanisms/exercise-nutrition-circadian/ | Exercise-Induced GLUT4 Translocation, Nutritional Metabolism, and Circadian Clocks | Type 2, Prediabetes, General | Exercise-Induced GLUT4 Translocation, Nutritional Metabolism, and Circadian Clocks, Exercise-Induced GLUT4 Translocation, Nutritional Metabolism, and Circadian Clocks, Exercise-Induced GLUT4 Translocation, Nutritional Metabolism, and Circadian Clocks | Metabolic, Musculoskeletal, Endocrine | Synthesizes 3 primary source(s) on exercise-induced glut4 translocation, nutritional metabolism, and circadian clocks, anchored by Jomova K, Raptova R, Alomar SY, et al. (2023). |
 | /mechanisms/genetics-epigenetics-diabetes/ | Genetic Architecture (GWAS, Polygenic Scores) and Epigenetics of Diabetes | Type 1, Type 2, MODY | Genetic Architecture (GWAS, Polygenic Scores) and Epigenetics of Diabetes | Endocrine, Immune, Metabolic | Synthesizes 5 primary source(s) on genetic architecture (gwas, polygenic scores) and epigenetics of diabetes, anchored by Kautzky-Willer A, Harreiter J, Pacini G (2016). |
 | /mechanisms/glycemic-variability-endothelium/ | Glycemic Variability and Endothelial Dysfunction | Type 1, Type 2, LADA | Diabetic Retinopathy, Diabetic Nephropathy, Atherosclerosis, Diabetic Neuropathy | Cardiovascular, Renal, Ocular, Endocrine | Delineates oscillating glucose cascades driving Complex III superoxide overproduction, eNOS uncoupling, postprandial beta-cell correlates, and inpatient morbidity. |
 | /mechanisms/hba1c-cgm-biomarkers/ | Glycemic Biomarkers (HbA1c Kinetics, Fructosamine) and CGM Metrics | Type 1, Type 2, General | Diabetic Retinopathy, Diabetic Kidney Disease, Diabetic Neuropathy, Cardiovascular Disease | Endocrine, Metabolic, Renal | Evaluates HbA1c glycation kinetics and confounders alongside CGM-derived Time in Range (TIR) and variability links to microvascular and macrovascular complications. |
@@ -29,7 +30,9 @@ This catalog is the central machine-readable and human-navigable registry of all
 | /mechanisms/sglt2-incretin-pharmacology/ | Molecular Mechanisms of SGLT2 Inhibitors and GLP-1/GIP Receptor Agonists | Type 2, Type 1, General | Molecular Mechanisms of SGLT2 Inhibitors and GLP-1/GIP Receptor Agonists, Molecular Mechanisms of SGLT2 Inhibitors and GLP-1/GIP Receptor Agonists, Molecular Mechanisms of SGLT2 Inhibitors and GLP-1/GIP Receptor Agonists, Molecular Mechanisms of SGLT2 Inhibitors and GLP-1/GIP Receptor Agonists, Molecular Mechanisms of SGLT2 Inhibitors and GLP-1/GIP Receptor Agonists | Endocrine, Renal, Cardiovascular, Metabolic | Synthesizes 5 primary source(s) on molecular mechanisms of sglt2 inhibitors and glp-1/gip receptor agonists, anchored by Packer M (2022). |
 | /comorbidities/acute-crises-dka-hhs/ | Acute Hyperglycemic Crises: DKA and HHS Pathophysiology | Type 1, Type 2 | Diabetic Ketoacidosis (DKA), Hyperosmolar Hyperglycemic State (HHS), Diabetic Kidney Disease, Ketosis-Prone Diabetes | Metabolic, Endocrine, Renal, Nervous | Contrasts insulinopenic ketogenesis in DKA, hyperosmolar HHS, SGLT2-associated euglycemic DKA, and CKD/endocrine metabolic amplifiers. |
 | /comorbidities/autoimmune-thyroid-celiac-overlap/ | Autoimmune Thyroid and Celiac Disease Overlap in Diabetes | Type 1, LADA | Hashimoto's Thyroiditis, Graves' Disease, Celiac Disease, Autoimmune Polyglandular Syndrome | Endocrine, Immune, Metabolic, Gastrointestinal | Evaluates shared HLA-DR3/DQ2 genetic risk, polyautoimmunity prevalence, ADA classification consensus, and gut-driven glycemic instability. |
+| /comorbidities/autonomic-neuropathy-gastroparesis/ | Diabetic Autonomic Neuropathy (CAN) and Diabetic Gastroparesis | Type 1, Type 2 | Diabetic Autonomic Neuropathy (CAN) and Diabetic Gastroparesis, Diabetic Autonomic Neuropathy (CAN) and Diabetic Gastroparesis, Diabetic Autonomic Neuropathy (CAN) and Diabetic Gastroparesis | Nervous, Cardiovascular, Gastrointestinal | Synthesizes 3 primary source(s) on diabetic autonomic neuropathy (can) and diabetic gastroparesis, anchored by American Diabetes Association (2013). |
 | /comorbidities/cardiovascular-atherosclerosis/ | Diabetic Macrovascular Disease: Accelerated Atherosclerosis, CAD, and PAD | Type 1, Type 2 | Atherosclerotic Cardiovascular Disease, Heart Failure, Diabetic Kidney Disease, Peripheral Arterial Disease | Cardiovascular, Metabolic, Immune | Synthesizes cardiorenal mortality, non-glycemic SGLT2 hemodynamic protection, biobank genetics, and gut microbiota L-carnitine/TMAO atherogenesis. |
+| /comorbidities/diabetic-cardiomyopathy-heart-failure/ | Diabetic Cardiomyopathy and Heart Failure (HFpEF / HFrEF) in Diabetes | Type 2, Type 1 | Diabetic Cardiomyopathy and Heart Failure (HFpEF / HFrEF) in Diabetes, Diabetic Cardiomyopathy and Heart Failure (HFpEF / HFrEF) in Diabetes, Diabetic Cardiomyopathy and Heart Failure (HFpEF / HFrEF) in Diabetes | Cardiovascular, Metabolic, Renal | Synthesizes 3 primary source(s) on diabetic cardiomyopathy and heart failure (hfpef / hfref) in diabetes, anchored by Wang X, Chen X, Zhou W, et al. (2022). |
 | /comorbidities/diabetic-kidney-disease/ | Diabetic Kidney Disease (Nephropathy) Pathophysiology and Progression | Type 1, Type 2 | Cardiovascular Disease, End-Stage Renal Disease, Diabetic Retinopathy, Acute Hyperglycemic Crises | Renal, Cardiovascular, Metabolic | Synthesizes 5 primary source(s) on diabetic kidney disease (nephropathy) pathophysiology and progression, anchored by Tuttle KR, Bakris GL, Bilous RW, et al. (2014). |
 | /comorbidities/diabetic-peripheral-neuropathy/ | Diabetic Peripheral Neuropathy (DPN): Axonal, Schwann Cell, and Microvascular Injury | Type 1, Type 2 | Painful Diabetic Neuropathy, Peripheral Arterial Disease, Diabetic Foot Ulceration, Hypertriglyceridemia | Nervous, Cardiovascular, Metabolic | Contrasts T1D versus T2D glycemic trial outcomes, community painful neuropathy sign-symptom discordance, and triglyceride-linked sural nerve fiber loss. |
 | /comorbidities/diabetic-retinopathy/ | Diabetic Retinopathy and Diabetic Macular Edema Pathophysiology | Type 1, Type 2 | Diabetic Macular Edema, Diabetic Kidney Disease, Cardiovascular Disease, Cognitive Decline | Ocular, Cardiovascular, Nervous | Explains retinal neurovascular unit degeneration preceding microvascular lesions, VEGF neovascularization, and paradoxical early worsening after rapid HbA1c drops. |
@@ -119,7 +122,16 @@ This catalog is the central machine-readable and human-navigable registry of all
 - **Everyday Search Terms:** pancreas beta cells, why the pancreas stops making insulin, beta cell burnout, can beta cells recover, pancreas inflammation and oxidative stress
 - **Sources Cited:** Kurki et al. (2023), Jomova et al. (2023), Guo et al. (2024).
 
-### 10. [Genetic Architecture (GWAS, Polygenic Scores) and Epigenetics of Diabetes](/mechanisms/genetics-epigenetics-diabetes/)
+### 10. [Exercise-Induced GLUT4 Translocation, Nutritional Metabolism, and Circadian Clocks](/mechanisms/exercise-nutrition-circadian/)
+- **Slug:** `/mechanisms/exercise-nutrition-circadian/`
+- **Subtypes:** `Type 2`, `Prediabetes`, `General`
+- **Correlated Conditions:** `Exercise-Induced GLUT4 Translocation, Nutritional Metabolism, and Circadian Clocks`, `Exercise-Induced GLUT4 Translocation, Nutritional Metabolism, and Circadian Clocks`, `Exercise-Induced GLUT4 Translocation, Nutritional Metabolism, and Circadian Clocks`
+- **Affected Systems:** `Metabolic`, `Musculoskeletal`, `Endocrine`
+- **Key Concepts:** Type 2, Prediabetes, General; Metabolic, Musculoskeletal, Endocrine systems.
+- **Everyday Search Terms:** Exercise-Induced GLUT4 Translocation, Nutritional Metabolism, and Circadian Clocks, Type 2, Prediabetes, General
+- **Sources Cited:** Jomova et al. (2023), Severinsen (2020), Guo et al. (2022).
+
+### 11. [Genetic Architecture (GWAS, Polygenic Scores) and Epigenetics of Diabetes](/mechanisms/genetics-epigenetics-diabetes/)
 - **Slug:** `/mechanisms/genetics-epigenetics-diabetes/`
 - **Subtypes:** `Type 1`, `Type 2`, `MODY`
 - **Correlated Conditions:** `Genetic Architecture (GWAS, Polygenic Scores) and Epigenetics of Diabetes`
@@ -128,7 +140,7 @@ This catalog is the central machine-readable and human-navigable registry of all
 - **Everyday Search Terms:** Genetic Architecture (GWAS, Polygenic Scores) and Epigenetics of Diabetes, Type 1, Type 2, MODY
 - **Sources Cited:** Kautzky-Willer (2016), Lyssenko (2023), Breijyeh (2020), Rawla (2019), Galicia-Garcia et al. (2020).
 
-### 11. [Glycemic Variability and Endothelial Dysfunction](/mechanisms/glycemic-variability-endothelium/)
+### 12. [Glycemic Variability and Endothelial Dysfunction](/mechanisms/glycemic-variability-endothelium/)
 - **Slug:** `/mechanisms/glycemic-variability-endothelium/`
 - **Subtypes:** `Type 1`, `Type 2`, `LADA`
 - **Correlated Conditions:** `Diabetic Retinopathy`, `Diabetic Nephropathy`, `Atherosclerosis`, `Diabetic Neuropathy`
@@ -137,7 +149,7 @@ This catalog is the central machine-readable and human-navigable registry of all
 - **Everyday Search Terms:** blood sugar spikes and crashes, blood sugar roller coaster, glucose swings and blood vessels, why spikes matter even with good A1c, endothelial damage from sugar swings
 - **Sources Cited:** Ceriello et al. (2008), Monnier et al. (2006), Kohnert et al. (2009), Mendez et al. (2013), Standl (2011).
 
-### 12. [Glycemic Biomarkers (HbA1c Kinetics, Fructosamine) and CGM Metrics](/mechanisms/hba1c-cgm-biomarkers/)
+### 13. [Glycemic Biomarkers (HbA1c Kinetics, Fructosamine) and CGM Metrics](/mechanisms/hba1c-cgm-biomarkers/)
 - **Slug:** `/mechanisms/hba1c-cgm-biomarkers/`
 - **Subtypes:** `Type 1`, `Type 2`, `General`
 - **Correlated Conditions:** `Diabetic Retinopathy`, `Diabetic Kidney Disease`, `Diabetic Neuropathy`, `Cardiovascular Disease`
@@ -146,7 +158,7 @@ This catalog is the central machine-readable and human-navigable registry of all
 - **Everyday Search Terms:** what is A1c, HbA1c blood test explained, continuous glucose monitor CGM, Time in Range TIR, when is A1c inaccurate, anemia and A1c, fructosamine test
 - **Sources Cited:** Yapanis et al. (2022), Yau et al. (2012), Inzucchi et al. (2012).
 
-### 13. [Incretin Axis Physiology (GLP-1, GIP) and Alpha-Cell Glucagon Dysregulation](/mechanisms/incretin-axis-glp1-gip-glucagon/)
+### 14. [Incretin Axis Physiology (GLP-1, GIP) and Alpha-Cell Glucagon Dysregulation](/mechanisms/incretin-axis-glp1-gip-glucagon/)
 - **Slug:** `/mechanisms/incretin-axis-glp1-gip-glucagon/`
 - **Subtypes:** `Type 2`, `General`
 - **Correlated Conditions:** `Incretin Axis Physiology (GLP-1, GIP) and Alpha-Cell Glucagon Dysregulation`
@@ -155,7 +167,7 @@ This catalog is the central machine-readable and human-navigable registry of all
 - **Everyday Search Terms:** Incretin Axis Physiology (GLP-1, GIP) and Alpha-Cell Glucagon Dysregulation, Type 2, General
 - **Sources Cited:** Rena (2017), DeFronzo (2009), Cena (2020), American (2013), Depommier et al. (2019).
 
-### 14. [Insulin Receptor Signaling, PI3K/Akt, and Tissue-Specific Resistance](/mechanisms/insulin-signaling-and-resistance/)
+### 15. [Insulin Receptor Signaling, PI3K/Akt, and Tissue-Specific Resistance](/mechanisms/insulin-signaling-and-resistance/)
 - **Slug:** `/mechanisms/insulin-signaling-and-resistance/`
 - **Subtypes:** `Type 2`, `Prediabetes`, `General`
 - **Correlated Conditions:** `Metabolic Syndrome`, `MASLD / Hepatic Steatosis`, `Atherosclerosis`, `Gestational Diabetes`
@@ -164,7 +176,7 @@ This catalog is the central machine-readable and human-navigable registry of all
 - **Everyday Search Terms:** what is insulin resistance, why cells stop responding to insulin, fat in liver and muscles, insulin signaling explained, metabolic syndrome, how insulin unlocks cells for sugar
 - **Sources Cited:** Lee (2022), Li et al. (2022), de et al. (2010).
 
-### 15. [Islet Autoantibody Panels and C-Peptide Secretion Assays](/mechanisms/islet-autoantibodies-c-peptide/)
+### 16. [Islet Autoantibody Panels and C-Peptide Secretion Assays](/mechanisms/islet-autoantibodies-c-peptide/)
 - **Slug:** `/mechanisms/islet-autoantibodies-c-peptide/`
 - **Subtypes:** `Type 1`, `LADA`
 - **Correlated Conditions:** `Islet Autoantibody Panels and C-Peptide Secretion Assays`
@@ -173,7 +185,7 @@ This catalog is the central machine-readable and human-navigable registry of all
 - **Everyday Search Terms:** Islet Autoantibody Panels and C-Peptide Secretion Assays, Type 1, LADA
 - **Sources Cited:** American (2010), International et al. (2010), American (2010), American (2013).
 
-### 16. [Lipotoxicity, Ceramides, DAG, and Ectopic Fat in Metabolic Dysfunction](/mechanisms/lipotoxicity-ectopic-fat/)
+### 17. [Lipotoxicity, Ceramides, DAG, and Ectopic Fat in Metabolic Dysfunction](/mechanisms/lipotoxicity-ectopic-fat/)
 - **Slug:** `/mechanisms/lipotoxicity-ectopic-fat/`
 - **Subtypes:** `Type 2`, `Prediabetes`
 - **Correlated Conditions:** `Lipotoxicity, Ceramides, DAG, and Ectopic Fat in Metabolic Dysfunction`
@@ -182,7 +194,7 @@ This catalog is the central machine-readable and human-navigable registry of all
 - **Everyday Search Terms:** Lipotoxicity, Ceramides, DAG, and Ectopic Fat in Metabolic Dysfunction, Type 2, Prediabetes
 - **Sources Cited:** Zechner et al. (2012), Zheng et al. (2024), Galicia-Garcia et al. (2020), Müller et al. (2019), Jomova et al. (2023).
 
-### 17. [Molecular Mechanisms of Metformin (AMPK/Complex I) and Exogenous Insulin Analogs](/mechanisms/metformin-insulin-mechanisms/)
+### 18. [Molecular Mechanisms of Metformin (AMPK/Complex I) and Exogenous Insulin Analogs](/mechanisms/metformin-insulin-mechanisms/)
 - **Slug:** `/mechanisms/metformin-insulin-mechanisms/`
 - **Subtypes:** `Type 1`, `Type 2`
 - **Correlated Conditions:** `Molecular Mechanisms of Metformin (AMPK/Complex I) and Exogenous Insulin Analogs`, `Molecular Mechanisms of Metformin (AMPK/Complex I) and Exogenous Insulin Analogs`
@@ -191,7 +203,7 @@ This catalog is the central machine-readable and human-navigable registry of all
 - **Everyday Search Terms:** Molecular Mechanisms of Metformin (AMPK/Complex I) and Exogenous Insulin Analogs, Type 1, Type 2
 - **Sources Cited:** American (2013), Rena (2017).
 
-### 18. [Molecular Mechanisms of SGLT2 Inhibitors and GLP-1/GIP Receptor Agonists](/mechanisms/sglt2-incretin-pharmacology/)
+### 19. [Molecular Mechanisms of SGLT2 Inhibitors and GLP-1/GIP Receptor Agonists](/mechanisms/sglt2-incretin-pharmacology/)
 - **Slug:** `/mechanisms/sglt2-incretin-pharmacology/`
 - **Subtypes:** `Type 2`, `Type 1`, `General`
 - **Correlated Conditions:** `Molecular Mechanisms of SGLT2 Inhibitors and GLP-1/GIP Receptor Agonists`, `Molecular Mechanisms of SGLT2 Inhibitors and GLP-1/GIP Receptor Agonists`, `Molecular Mechanisms of SGLT2 Inhibitors and GLP-1/GIP Receptor Agonists`, `Molecular Mechanisms of SGLT2 Inhibitors and GLP-1/GIP Receptor Agonists`, `Molecular Mechanisms of SGLT2 Inhibitors and GLP-1/GIP Receptor Agonists`
@@ -200,7 +212,7 @@ This catalog is the central machine-readable and human-navigable registry of all
 - **Everyday Search Terms:** Molecular Mechanisms of SGLT2 Inhibitors and GLP-1/GIP Receptor Agonists, Type 2, Type 1, General
 - **Sources Cited:** Packer (2022), Liu (2024), Salvatore et al. (2022), Lopaschuk (2020), Giugliano et al. (2022).
 
-### 19. [Acute Hyperglycemic Crises: DKA and HHS Pathophysiology](/comorbidities/acute-crises-dka-hhs/)
+### 20. [Acute Hyperglycemic Crises: DKA and HHS Pathophysiology](/comorbidities/acute-crises-dka-hhs/)
 - **Slug:** `/comorbidities/acute-crises-dka-hhs/`
 - **Subtypes:** `Type 1`, `Type 2`
 - **Correlated Conditions:** `Diabetic Ketoacidosis (DKA)`, `Hyperosmolar Hyperglycemic State (HHS)`, `Diabetic Kidney Disease`, `Ketosis-Prone Diabetes`
@@ -209,7 +221,7 @@ This catalog is the central machine-readable and human-navigable registry of all
 - **Everyday Search Terms:** what is DKA, diabetic ketoacidosis explained, what are ketones, difference between DKA and HHS, hyperosmolar crisis, euglycemic DKA with SGLT2, acid in the blood from diabetes
 - **Sources Cited:** Davies et al. (2022), de et al. (2022), American (2013).
 
-### 20. [Autoimmune Thyroid and Celiac Disease Overlap in Diabetes](/comorbidities/autoimmune-thyroid-celiac-overlap/)
+### 21. [Autoimmune Thyroid and Celiac Disease Overlap in Diabetes](/comorbidities/autoimmune-thyroid-celiac-overlap/)
 - **Slug:** `/comorbidities/autoimmune-thyroid-celiac-overlap/`
 - **Subtypes:** `Type 1`, `LADA`
 - **Correlated Conditions:** `Hashimoto's Thyroiditis`, `Graves' Disease`, `Celiac Disease`, `Autoimmune Polyglandular Syndrome`
@@ -218,7 +230,16 @@ This catalog is the central machine-readable and human-navigable registry of all
 - **Everyday Search Terms:** thyroid disease and Type 1 diabetes, Hashimoto thyroiditis and diabetes, celiac disease gluten and diabetes, autoimmune diseases that happen together, unexplained low blood sugar with celiac
 - **Sources Cited:** Roy et al. (2021), Pham-Short et al. (2023), American (2013), American (2013), American (2009).
 
-### 21. [Diabetic Macrovascular Disease: Accelerated Atherosclerosis, CAD, and PAD](/comorbidities/cardiovascular-atherosclerosis/)
+### 22. [Diabetic Autonomic Neuropathy (CAN) and Diabetic Gastroparesis](/comorbidities/autonomic-neuropathy-gastroparesis/)
+- **Slug:** `/comorbidities/autonomic-neuropathy-gastroparesis/`
+- **Subtypes:** `Type 1`, `Type 2`
+- **Correlated Conditions:** `Diabetic Autonomic Neuropathy (CAN) and Diabetic Gastroparesis`, `Diabetic Autonomic Neuropathy (CAN) and Diabetic Gastroparesis`, `Diabetic Autonomic Neuropathy (CAN) and Diabetic Gastroparesis`
+- **Affected Systems:** `Nervous`, `Cardiovascular`, `Gastrointestinal`
+- **Key Concepts:** Type 1, Type 2; Nervous, Cardiovascular, Gastrointestinal systems.
+- **Everyday Search Terms:** Diabetic Autonomic Neuropathy (CAN) and Diabetic Gastroparesis, Type 1, Type 2
+- **Sources Cited:** American (2013), Tesfaye et al. (2010), American (2009).
+
+### 23. [Diabetic Macrovascular Disease: Accelerated Atherosclerosis, CAD, and PAD](/comorbidities/cardiovascular-atherosclerosis/)
 - **Slug:** `/comorbidities/cardiovascular-atherosclerosis/`
 - **Subtypes:** `Type 1`, `Type 2`
 - **Correlated Conditions:** `Atherosclerotic Cardiovascular Disease`, `Heart Failure`, `Diabetic Kidney Disease`, `Peripheral Arterial Disease`
@@ -227,7 +248,16 @@ This catalog is the central machine-readable and human-navigable registry of all
 - **Everyday Search Terms:** diabetes heart disease, clogged arteries and diabetes, heart failure and diabetes, poor circulation in legs PAD, gut bacteria TMAO and heart risk
 - **Sources Cited:** Tuttle et al. (2021), Koeth et al. (2013), Kurki et al. (2023).
 
-### 22. [Diabetic Kidney Disease (Nephropathy) Pathophysiology and Progression](/comorbidities/diabetic-kidney-disease/)
+### 24. [Diabetic Cardiomyopathy and Heart Failure (HFpEF / HFrEF) in Diabetes](/comorbidities/diabetic-cardiomyopathy-heart-failure/)
+- **Slug:** `/comorbidities/diabetic-cardiomyopathy-heart-failure/`
+- **Subtypes:** `Type 2`, `Type 1`
+- **Correlated Conditions:** `Diabetic Cardiomyopathy and Heart Failure (HFpEF / HFrEF) in Diabetes`, `Diabetic Cardiomyopathy and Heart Failure (HFpEF / HFrEF) in Diabetes`, `Diabetic Cardiomyopathy and Heart Failure (HFpEF / HFrEF) in Diabetes`
+- **Affected Systems:** `Cardiovascular`, `Metabolic`, `Renal`
+- **Key Concepts:** Type 2, Type 1; Cardiovascular, Metabolic, Renal systems.
+- **Everyday Search Terms:** Diabetic Cardiomyopathy and Heart Failure (HFpEF / HFrEF) in Diabetes, Type 2, Type 1
+- **Sources Cited:** Wang et al. (2022), Nakamura et al. (2022), Wang et al. (2022).
+
+### 25. [Diabetic Kidney Disease (Nephropathy) Pathophysiology and Progression](/comorbidities/diabetic-kidney-disease/)
 - **Slug:** `/comorbidities/diabetic-kidney-disease/`
 - **Subtypes:** `Type 1`, `Type 2`
 - **Correlated Conditions:** `Cardiovascular Disease`, `End-Stage Renal Disease`, `Diabetic Retinopathy`, `Acute Hyperglycemic Crises`
@@ -236,7 +266,7 @@ This catalog is the central machine-readable and human-navigable registry of all
 - **Everyday Search Terms:** diabetes kidney damage, protein in urine albumin, diabetic nephropathy, eGFR kidney function test, kidney failure from diabetes, how SGLT2 protects kidneys
 - **Sources Cited:** Tuttle et al. (2014), Heerspink et al. (2019), Woroniecka et al. (2011), Zheng et al. (2011), Jiang et al. (2010).
 
-### 23. [Diabetic Peripheral Neuropathy (DPN): Axonal, Schwann Cell, and Microvascular Injury](/comorbidities/diabetic-peripheral-neuropathy/)
+### 26. [Diabetic Peripheral Neuropathy (DPN): Axonal, Schwann Cell, and Microvascular Injury](/comorbidities/diabetic-peripheral-neuropathy/)
 - **Slug:** `/comorbidities/diabetic-peripheral-neuropathy/`
 - **Subtypes:** `Type 1`, `Type 2`
 - **Correlated Conditions:** `Painful Diabetic Neuropathy`, `Peripheral Arterial Disease`, `Diabetic Foot Ulceration`, `Hypertriglyceridemia`
@@ -245,7 +275,7 @@ This catalog is the central machine-readable and human-navigable registry of all
 - **Everyday Search Terms:** tingling feet diabetes, numb toes and nerve pain, diabetic neuropathy, burning feet at night, foot ulcers and nerve damage, triglycerides and nerve loss
 - **Sources Cited:** Pop-Busui et al. (2017), Abbott et al. (2011), Wiggin et al. (2009).
 
-### 24. [Diabetic Retinopathy and Diabetic Macular Edema Pathophysiology](/comorbidities/diabetic-retinopathy/)
+### 27. [Diabetic Retinopathy and Diabetic Macular Edema Pathophysiology](/comorbidities/diabetic-retinopathy/)
 - **Slug:** `/comorbidities/diabetic-retinopathy/`
 - **Subtypes:** `Type 1`, `Type 2`
 - **Correlated Conditions:** `Diabetic Macular Edema`, `Diabetic Kidney Disease`, `Cardiovascular Disease`, `Cognitive Decline`

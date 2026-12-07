@@ -57,6 +57,7 @@ related_pages:
 - /comorbidities/diabetic-retinopathy/
 - /mechanisms/glycemic-variability-endothelium/
 - /comorbidities/acute-crises-dka-hhs/
+- /comorbidities/autonomic-neuropathy-gastroparesis/
 ---
 
 ## Pathophysiological Overview
