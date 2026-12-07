@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-07T05:32:14Z",
+  "updated_at": "2026-12-07T09:59:43Z",
   "entries": {
     "10.2337/dc21-1752": {
       "doi": "10.2337/dc21-1752",
@@ -505,7 +505,8 @@
         "autoimmune-thyroid-celiac-overlap",
         "type-3c-pancreatogenic-diabetes",
         "incretin-axis-glp1-gip-glucagon",
-        "islet-autoantibodies-c-peptide-diagnostics"
+        "islet-autoantibodies-c-peptide-diagnostics",
+        "pharmacologic-mechanisms-metformin-insulin"
       ],
       "ingest_status": "ingested",
       "ingested_into_slugs": [
@@ -1280,7 +1281,8 @@
       "sha256": "559ee3d02184a33f01ed0e9883f34a949c791476869eb6e5d2edf88af27ff47c",
       "fetched_at": "2026-12-07T05:22:24Z",
       "topic_ids": [
-        "incretin-axis-glp1-gip-glucagon"
+        "incretin-axis-glp1-gip-glucagon",
+        "pharmacologic-mechanisms-metformin-insulin"
       ],
       "ingest_status": "ingested",
       "ingested_into_slugs": [
