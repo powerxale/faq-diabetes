@@ -1,59 +1,62 @@
 ---
-title: "Glycemic Biomarkers (HbA1c Kinetics, Fructosamine) and CGM Metrics"
-description: "Association of CGM Time in Range (TIR) and intraday variability with microvascular and macrovascular complications, HbA1c global risk validation, and non-glycemic assay confounders."
-date_added: "2026-12-05"
+title: Glycemic Biomarkers (HbA1c Kinetics, Fructosamine) and CGM Metrics
+description: Association of CGM Time in Range (TIR) and intraday variability with microvascular and macrovascular complications, HbA1c global risk validation, and non-glycemic assay confounders.
+date_added: '2026-12-05'
 diabetes_subtypes:
-  - "Type 1"
-  - "Type 2"
-  - "General"
+- Type 1
+- Type 2
+- General
 correlated_conditions:
-  - "Diabetic Retinopathy"
-  - "Diabetic Kidney Disease"
-  - "Diabetic Neuropathy"
-  - "Cardiovascular Disease"
+- Diabetic Retinopathy
+- Diabetic Kidney Disease
+- Diabetic Neuropathy
+- Cardiovascular Disease
 affected_systems:
-  - "Endocrine"
-  - "Metabolic"
-  - "Renal"
+- Endocrine
+- Metabolic
+- Renal
 plain_summary:
-  overview: "HbA1c measures how much sugar has stuck to red blood cells over roughly 3 months, while continuous glucose monitors (CGMs) track sugar every few minutes day and night. Together they reveal both the long-term average and how smoothly blood sugar stays in a healthy range."
+  overview: HbA1c measures how much sugar has stuck to red blood cells over roughly 3 months, while continuous glucose monitors (CGMs) track sugar every few minutes day and night. Together they reveal both the long-term average and how smoothly blood sugar stays in a healthy range.
   key_takeaways:
-    - "Higher A1c strongly predicts long-term eye and kidney risk, though very aggressive lowering below 6%–6.5% raised severe low-blood-sugar risk in older high-risk trials."
-    - "Conditions that change red blood cell lifespan—such as iron-deficiency anemia, kidney disease, pregnancy, or blood variants—can make A1c read higher or lower than true blood sugar."
-    - "CGM 'Time in Range' (70–180 mg/dL or 3.9–10.0 mmol/L) captures daily highs and lows that A1c misses; higher Time in Range is linked with lower retinopathy and kidney albumin rates."
-    - "Fructosamine and glycated albumin offer shorter 2- to 3-week snapshots when A1c is unreliable."
+  - Higher A1c strongly predicts long-term eye and kidney risk, though very aggressive lowering below 6%–6.5% raised severe low-blood-sugar risk in older high-risk trials.
+  - Conditions that change red blood cell lifespan—such as iron-deficiency anemia, kidney disease, pregnancy, or blood variants—can make A1c read higher or lower than true blood sugar.
+  - CGM 'Time in Range' (70–180 mg/dL or 3.9–10.0 mmol/L) captures daily highs and lows that A1c misses; higher Time in Range is linked with lower retinopathy and kidney albumin rates.
+  - Fructosamine and glycated albumin offer shorter 2- to 3-week snapshots when A1c is unreliable.
   everyday_terms:
-    - "what is A1c"
-    - "HbA1c blood test explained"
-    - "continuous glucose monitor CGM"
-    - "Time in Range TIR"
-    - "when is A1c inaccurate"
-    - "anemia and A1c"
-    - "fructosamine test"
+  - what is A1c
+  - HbA1c blood test explained
+  - continuous glucose monitor CGM
+  - Time in Range TIR
+  - when is A1c inaccurate
+  - anemia and A1c
+  - fructosamine test
 sources:
-  - title: "Complications of Diabetes and Metrics of Glycemic Management Derived From Continuous Glucose Monitoring"
-    authors: "Yapanis M, James S, Craig ME, et al."
-    year: 2022
-    study_type: "Systematic Review / Meta-Analysis"
-    sample_or_scope: "Systematic review of 34 CGM publications encompassing n=20,852 participants (663 T1D, 19,909 T2D, 192 LADA, 88 controls)"
-    url_or_doi: "https://doi.org/10.1210/clinem/dgac034"
-  - title: "Global prevalence and major risk factors of diabetic retinopathy"
-    authors: "Yau JW, Rogers SL, Kawasaki R, et al."
-    year: 2012
-    study_type: "Systematic Review / Meta-Analysis"
-    sample_or_scope: "Individual-participant meta-analysis of 35 population-based studies totaling n=22,896 individuals with diabetes"
-    url_or_doi: "https://doi.org/10.2337/dc11-1909"
-  - title: "Management of hyperglycemia in type 2 diabetes: a patient-centered approach: position statement of the American Diabetes Association (ADA) and the European Association for the Study of Diabetes (EASD)"
-    authors: "Inzucchi SE, Bergenstal RM, Buse JB, et al."
-    year: 2012
-    study_type: "Clinical Consensus Statement"
-    sample_or_scope: "ADA/EASD position statement synthesizing UKPDS, ACCORD, ADVANCE, and VADT glycemic trial evidence"
-    url_or_doi: "https://doi.org/10.2337/dc12-0413"
+- title: Complications of Diabetes and Metrics of Glycemic Management Derived From Continuous Glucose Monitoring
+  authors: Yapanis M, James S, Craig ME, et al.
+  year: 2022
+  study_type: Systematic Review / Meta-Analysis
+  sample_or_scope: Systematic review of 34 CGM publications encompassing n=20,852 participants (663 T1D, 19,909 T2D, 192 LADA, 88 controls)
+  url_or_doi: https://doi.org/10.1210/clinem/dgac034
+- title: Global prevalence and major risk factors of diabetic retinopathy
+  authors: Yau JW, Rogers SL, Kawasaki R, et al.
+  year: 2012
+  study_type: Systematic Review / Meta-Analysis
+  sample_or_scope: Individual-participant meta-analysis of 35 population-based studies totaling n=22,896 individuals with diabetes
+  url_or_doi: https://doi.org/10.2337/dc11-1909
+- title: 'Management of hyperglycemia in type 2 diabetes: a patient-centered approach: position statement of the American Diabetes Association (ADA) and the European Association for the Study of Diabetes (EASD)'
+  authors: Inzucchi SE, Bergenstal RM, Buse JB, et al.
+  year: 2012
+  study_type: Clinical Consensus Statement
+  sample_or_scope: ADA/EASD position statement synthesizing UKPDS, ACCORD, ADVANCE, and VADT glycemic trial evidence
+  url_or_doi: https://doi.org/10.2337/dc12-0413
 related_pages:
-  - "/mechanisms/glycemic-variability-endothelium/"
-  - "/comorbidities/diabetic-retinopathy/"
-  - "/comorbidities/diabetic-kidney-disease/"
-  - "/subtypes/prediabetes-igt-ifg-progression/"
+- /mechanisms/glycemic-variability-endothelium/
+- /comorbidities/diabetic-retinopathy/
+- /comorbidities/diabetic-kidney-disease/
+- /subtypes/prediabetes-igt-ifg-progression/
+- /subtypes/mody-monogenic-subtypes/
+- /mechanisms/incretin-axis-glp1-gip-glucagon/
+- /mechanisms/sglt2-incretin-pharmacology/
 ---
 
 ## Glycated Hemoglobin ($\text{HbA}_{1\text{c}}$) Kinetics & Epidemiological Validation

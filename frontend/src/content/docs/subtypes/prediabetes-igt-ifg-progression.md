@@ -1,59 +1,60 @@
 ---
-title: "Prediabetes (IFG, IGT) Pathophysiology and Progression Trajectories"
-description: "Diagnostic boundaries of IFG, IGT, and HbA1c-defined prediabetes, differential risk of mortality and cardiorenal complications, thyroid hormone interactions, and cardiac remodeling."
-date_added: "2026-12-05"
+title: Prediabetes (IFG, IGT) Pathophysiology and Progression Trajectories
+description: Diagnostic boundaries of IFG, IGT, and HbA1c-defined prediabetes, differential risk of mortality and cardiorenal complications, thyroid hormone interactions, and cardiac remodeling.
+date_added: '2026-12-05'
 diabetes_subtypes:
-  - "Prediabetes"
-  - "Type 2"
+- Prediabetes
+- Type 2
 correlated_conditions:
-  - "Cardiovascular Disease"
-  - "Chronic Kidney Disease"
-  - "Heart Failure"
-  - "Hypothyroidism"
+- Cardiovascular Disease
+- Chronic Kidney Disease
+- Heart Failure
+- Hypothyroidism
 affected_systems:
-  - "Endocrine"
-  - "Metabolic"
-  - "Cardiovascular"
+- Endocrine
+- Metabolic
+- Cardiovascular
 plain_summary:
-  overview: "Prediabetes means blood sugar is higher than normal but not yet high enough to be diagnosed as Type 2 diabetes. Research shows it is not just a harmless waiting room—subtle blood vessel and kidney stress can already begin at this stage."
+  overview: Prediabetes means blood sugar is higher than normal but not yet high enough to be diagnosed as Type 2 diabetes. Research shows it is not just a harmless waiting room—subtle blood vessel and kidney stress can already begin at this stage.
   key_takeaways:
-    - "Prediabetes can show up as high fasting morning sugar (impaired fasting glucose), high sugar 2 hours after a sweet drink (impaired glucose tolerance), or an A1c between 5.7% and 6.4%."
-    - "A major review of 95 meta-analyses linked prediabetes—especially high post-meal sugar—to higher risks of heart disease, stroke, and chronic kidney disease."
-    - "In a 36-week clinical trial of patients with heart failure (including 22% with prediabetes), empagliflozin helped shrink enlarged heart chambers."
-    - "An underactive thyroid (hypothyroidism) was linked to a higher chance of progressing to Type 2 diabetes across 176,788 study participants."
+  - Prediabetes can show up as high fasting morning sugar (impaired fasting glucose), high sugar 2 hours after a sweet drink (impaired glucose tolerance), or an A1c between 5.7% and 6.4%.
+  - A major review of 95 meta-analyses linked prediabetes—especially high post-meal sugar—to higher risks of heart disease, stroke, and chronic kidney disease.
+  - In a 36-week clinical trial of patients with heart failure (including 22% with prediabetes), empagliflozin helped shrink enlarged heart chambers.
+  - An underactive thyroid (hypothyroidism) was linked to a higher chance of progressing to Type 2 diabetes across 176,788 study participants.
   everyday_terms:
-    - "prediabetes"
-    - "borderline diabetes"
-    - "high fasting blood sugar"
-    - "blood sugar spike after meals"
-    - "does prediabetes turn into Type 2"
-    - "heart risk with prediabetes"
+  - prediabetes
+  - borderline diabetes
+  - high fasting blood sugar
+  - blood sugar spike after meals
+  - does prediabetes turn into Type 2
+  - heart risk with prediabetes
 sources:
-  - title: "Prediabetes and risk of mortality, diabetes-related complications and comorbidities: umbrella review of meta-analyses of prospective studies"
-    authors: "Schlesinger S, Neuenschwander M, Barbaresko J, et al."
-    year: 2022
-    study_type: "Systematic Review / Meta-Analysis"
-    sample_or_scope: "Umbrella review of 95 meta-analyses across 16 prospective systematic review publications"
-    url_or_doi: "https://doi.org/10.1007/s00125-021-05592-3"
-  - title: "Effect of Empagliflozin on Left Ventricular Volumes in Patients With Type 2 Diabetes, or Prediabetes, and Heart Failure With Reduced Ejection Fraction (SUGAR-DM-HF)"
-    authors: "Lee MMY, Brooksbank KJM, Wetherall K, et al."
-    year: 2021
-    study_type: "Randomized Controlled Trial (RCT)"
-    sample_or_scope: "n=105 patients with HFrEF (78.1% T2D, 21.9% prediabetes) randomized 1:1 over 36 weeks with cardiac MRI"
-    url_or_doi: "https://doi.org/10.1161/circulationaha.120.052186"
-  - title: "Thyroid Function and the Risk of Prediabetes and Type 2 Diabetes"
-    authors: "Roa Dueñas OH, Van der Burgh AC, Ittermann T, et al."
-    year: 2022
-    study_type: "Systematic Review / Meta-Analysis"
-    sample_or_scope: "8 prospective study samples totaling n=176,788 participants (13,261 incident T2D cases)"
-    url_or_doi: "https://doi.org/10.1210/clinem/dgac006"
+- title: 'Prediabetes and risk of mortality, diabetes-related complications and comorbidities: umbrella review of meta-analyses of prospective studies'
+  authors: Schlesinger S, Neuenschwander M, Barbaresko J, et al.
+  year: 2022
+  study_type: Systematic Review / Meta-Analysis
+  sample_or_scope: Umbrella review of 95 meta-analyses across 16 prospective systematic review publications
+  url_or_doi: https://doi.org/10.1007/s00125-021-05592-3
+- title: Effect of Empagliflozin on Left Ventricular Volumes in Patients With Type 2 Diabetes, or Prediabetes, and Heart Failure With Reduced Ejection Fraction (SUGAR-DM-HF)
+  authors: Lee MMY, Brooksbank KJM, Wetherall K, et al.
+  year: 2021
+  study_type: Randomized Controlled Trial (RCT)
+  sample_or_scope: n=105 patients with HFrEF (78.1% T2D, 21.9% prediabetes) randomized 1:1 over 36 weeks with cardiac MRI
+  url_or_doi: https://doi.org/10.1161/circulationaha.120.052186
+- title: Thyroid Function and the Risk of Prediabetes and Type 2 Diabetes
+  authors: Roa Dueñas OH, Van der Burgh AC, Ittermann T, et al.
+  year: 2022
+  study_type: Systematic Review / Meta-Analysis
+  sample_or_scope: 8 prospective study samples totaling n=176,788 participants (13,261 incident T2D cases)
+  url_or_doi: https://doi.org/10.1210/clinem/dgac006
 related_pages:
-  - "/subtypes/type-2-phenotypes-heterogeneity/"
-  - "/subtypes/gestational-diabetes-pathophysiology/"
-  - "/mechanisms/insulin-signaling-and-resistance/"
-  - "/mechanisms/hba1c-cgm-biomarkers/"
-  - "/comorbidities/cardiovascular-atherosclerosis/"
-  - "/comorbidities/diabetic-peripheral-neuropathy/"
+- /subtypes/type-2-phenotypes-heterogeneity/
+- /subtypes/gestational-diabetes-pathophysiology/
+- /mechanisms/insulin-signaling-and-resistance/
+- /mechanisms/hba1c-cgm-biomarkers/
+- /comorbidities/cardiovascular-atherosclerosis/
+- /comorbidities/diabetic-peripheral-neuropathy/
+- /mechanisms/lipotoxicity-ectopic-fat/
 ---
 
 ## Diagnostic Definitions & Pathophysiological Heterogeneity

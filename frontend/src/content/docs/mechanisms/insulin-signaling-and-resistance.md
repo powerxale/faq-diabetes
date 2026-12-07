@@ -1,59 +1,61 @@
 ---
-title: "Insulin Receptor Signaling, PI3K/Akt, and Tissue-Specific Resistance"
-description: "Canonical IRTK/IRS/PI3K/Akt signaling across skeletal muscle, liver, and adipose tissue, DAG-nPKC lipid toxicity, SIRT1 downregulation, and pathway-selective hepatic insulin resistance."
-date_added: "2026-12-05"
+title: Insulin Receptor Signaling, PI3K/Akt, and Tissue-Specific Resistance
+description: Canonical IRTK/IRS/PI3K/Akt signaling across skeletal muscle, liver, and adipose tissue, DAG-nPKC lipid toxicity, SIRT1 downregulation, and pathway-selective hepatic insulin resistance.
+date_added: '2026-12-05'
 diabetes_subtypes:
-  - "Type 2"
-  - "Prediabetes"
-  - "General"
+- Type 2
+- Prediabetes
+- General
 correlated_conditions:
-  - "Metabolic Syndrome"
-  - "MASLD / Hepatic Steatosis"
-  - "Atherosclerosis"
-  - "Gestational Diabetes"
+- Metabolic Syndrome
+- MASLD / Hepatic Steatosis
+- Atherosclerosis
+- Gestational Diabetes
 affected_systems:
-  - "Endocrine"
-  - "Metabolic"
-  - "Hepatic"
-  - "Musculoskeletal"
+- Endocrine
+- Metabolic
+- Hepatic
+- Musculoskeletal
 plain_summary:
-  overview: "Insulin acts like a chemical key that tells muscle, liver, and fat cells to absorb sugar from the blood and store energy. Insulin resistance happens when those cells stop responding strongly to the key, forcing the pancreas to make extra insulin to keep blood sugar down."
+  overview: Insulin acts like a chemical key that tells muscle, liver, and fat cells to absorb sugar from the blood and store energy. Insulin resistance happens when those cells stop responding strongly to the key, forcing the pancreas to make extra insulin to keep blood sugar down.
   key_takeaways:
-    - "Inside healthy muscle cells, insulin triggers a chain reaction (PI3K/Akt) that moves GLUT4 sugar doors to the cell surface."
-    - "Research points to tiny fat buildup inside muscle and liver cells (specifically lipid molecules called DAGs) as a major blocker of insulin's signal."
-    - "In the liver, insulin resistance is selective: insulin stops turning off overnight sugar release, yet still tells the liver to make extra fat."
-    - "Lower levels of a cell-maintenance protein called SIRT1 are linked with insulin resistance and early blood vessel thickening."
+  - Inside healthy muscle cells, insulin triggers a chain reaction (PI3K/Akt) that moves GLUT4 sugar doors to the cell surface.
+  - Research points to tiny fat buildup inside muscle and liver cells (specifically lipid molecules called DAGs) as a major blocker of insulin's signal.
+  - 'In the liver, insulin resistance is selective: insulin stops turning off overnight sugar release, yet still tells the liver to make extra fat.'
+  - Lower levels of a cell-maintenance protein called SIRT1 are linked with insulin resistance and early blood vessel thickening.
   everyday_terms:
-    - "what is insulin resistance"
-    - "why cells stop responding to insulin"
-    - "fat in liver and muscles"
-    - "insulin signaling explained"
-    - "metabolic syndrome"
-    - "how insulin unlocks cells for sugar"
+  - what is insulin resistance
+  - why cells stop responding to insulin
+  - fat in liver and muscles
+  - insulin signaling explained
+  - metabolic syndrome
+  - how insulin unlocks cells for sugar
 sources:
-  - title: "Insulin Resistance: From Mechanisms to Therapeutic Strategies"
-    authors: "Lee SH, Park SY, Choi CS"
-    year: 2022
-    study_type: "Pathophysiology Review"
-    sample_or_scope: "Comprehensive mechanistic review of tissue-specific insulin signaling, DAG-nPKC lipotoxicity, ER stress, and inflammation"
-    url_or_doi: "https://doi.org/10.4093/dmj.2021.0280"
-  - title: "Trends in insulin resistance: insights into mechanisms and therapeutic strategy"
-    authors: "Li M, Chi X, Wang Y, et al."
-    year: 2022
-    study_type: "Pathophysiology Review"
-    sample_or_scope: "Integrative review of proximal/distal insulin signaling, inter-organ crosstalk, and clinical IR biomarkers"
-    url_or_doi: "https://doi.org/10.1038/s41392-022-01073-0"
-  - title: "Downregulation of the longevity-associated protein sirtuin 1 in insulin resistance and metabolic syndrome: potential biochemical mechanisms"
-    authors: "de Kreutzenberg SV, Ceolotto G, Papparella I, et al."
-    year: 2010
-    study_type: "Observational / Cross-Sectional"
-    sample_or_scope: "n=54 human subjects (41 NGT, 13 prediabetes/metabolic syndrome) plus ex vivo PBMC and in vitro THP-1 monocyte assays"
-    url_or_doi: "https://doi.org/10.2337/db09-1187"
+- title: 'Insulin Resistance: From Mechanisms to Therapeutic Strategies'
+  authors: Lee SH, Park SY, Choi CS
+  year: 2022
+  study_type: Pathophysiology Review
+  sample_or_scope: Comprehensive mechanistic review of tissue-specific insulin signaling, DAG-nPKC lipotoxicity, ER stress, and inflammation
+  url_or_doi: https://doi.org/10.4093/dmj.2021.0280
+- title: 'Trends in insulin resistance: insights into mechanisms and therapeutic strategy'
+  authors: Li M, Chi X, Wang Y, et al.
+  year: 2022
+  study_type: Pathophysiology Review
+  sample_or_scope: Integrative review of proximal/distal insulin signaling, inter-organ crosstalk, and clinical IR biomarkers
+  url_or_doi: https://doi.org/10.1038/s41392-022-01073-0
+- title: 'Downregulation of the longevity-associated protein sirtuin 1 in insulin resistance and metabolic syndrome: potential biochemical mechanisms'
+  authors: de Kreutzenberg SV, Ceolotto G, Papparella I, et al.
+  year: 2010
+  study_type: Observational / Cross-Sectional
+  sample_or_scope: n=54 human subjects (41 NGT, 13 prediabetes/metabolic syndrome) plus ex vivo PBMC and in vitro THP-1 monocyte assays
+  url_or_doi: https://doi.org/10.2337/db09-1187
 related_pages:
-  - "/subtypes/type-2-phenotypes-heterogeneity/"
-  - "/subtypes/prediabetes-igt-ifg-progression/"
-  - "/subtypes/gestational-diabetes-pathophysiology/"
-  - "/mechanisms/beta-cell-dysfunction-dedifferentiation/"
+- /subtypes/type-2-phenotypes-heterogeneity/
+- /subtypes/prediabetes-igt-ifg-progression/
+- /subtypes/gestational-diabetes-pathophysiology/
+- /mechanisms/beta-cell-dysfunction-dedifferentiation/
+- /mechanisms/incretin-axis-glp1-gip-glucagon/
+- /mechanisms/lipotoxicity-ectopic-fat/
 ---
 
 ## Canonical Intracellular Insulin Signaling

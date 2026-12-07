@@ -1,71 +1,73 @@
 ---
-title: "Glycemic Variability and Endothelial Dysfunction"
-description: "Molecular cascades linking oscillating glucose excursions to mitochondrial superoxide overproduction, eNOS uncoupling, beta-cell correlates, inpatient outcomes, and microvascular injury."
-date_added: "2026-10-18"
+title: Glycemic Variability and Endothelial Dysfunction
+description: Molecular cascades linking oscillating glucose excursions to mitochondrial superoxide overproduction, eNOS uncoupling, beta-cell correlates, inpatient outcomes, and microvascular injury.
+date_added: '2026-10-18'
 diabetes_subtypes:
-  - "Type 1"
-  - "Type 2"
-  - "LADA"
+- Type 1
+- Type 2
+- LADA
 correlated_conditions:
-  - "Diabetic Retinopathy"
-  - "Diabetic Nephropathy"
-  - "Atherosclerosis"
-  - "Diabetic Neuropathy"
+- Diabetic Retinopathy
+- Diabetic Nephropathy
+- Atherosclerosis
+- Diabetic Neuropathy
 affected_systems:
-  - "Cardiovascular"
-  - "Renal"
-  - "Ocular"
-  - "Endocrine"
+- Cardiovascular
+- Renal
+- Ocular
+- Endocrine
 plain_summary:
-  overview: "Two people can have the same 3-month average blood sugar (A1c), yet one may experience big daily roller-coaster spikes and crashes. Lab and clinical studies show sharp blood sugar swings generate extra stress inside the delicate inner lining of blood vessels."
+  overview: Two people can have the same 3-month average blood sugar (A1c), yet one may experience big daily roller-coaster spikes and crashes. Lab and clinical studies show sharp blood sugar swings generate extra stress inside the delicate inner lining of blood vessels.
   key_takeaways:
-    - "In controlled human clamp experiments, swinging blood sugar triggered more blood vessel stress and free-radical byproducts than steady high sugar at the same average."
-    - "Glucose swings overwork cell power plants (mitochondria), reducing nitric oxide—the signal blood vessels need to relax smoothly."
-    - "In hospitalized non-ICU patients, wider daily blood sugar swings were linked to longer hospital stays and higher low-blood-sugar risk."
-    - "Scientists still debate how much targeting swings alone—beyond lowering overall A1c—reduces long-term heart events in clinical trials."
+  - In controlled human clamp experiments, swinging blood sugar triggered more blood vessel stress and free-radical byproducts than steady high sugar at the same average.
+  - Glucose swings overwork cell power plants (mitochondria), reducing nitric oxide—the signal blood vessels need to relax smoothly.
+  - In hospitalized non-ICU patients, wider daily blood sugar swings were linked to longer hospital stays and higher low-blood-sugar risk.
+  - Scientists still debate how much targeting swings alone—beyond lowering overall A1c—reduces long-term heart events in clinical trials.
   everyday_terms:
-    - "blood sugar spikes and crashes"
-    - "blood sugar roller coaster"
-    - "glucose swings and blood vessels"
-    - "why spikes matter even with good A1c"
-    - "endothelial damage from sugar swings"
+  - blood sugar spikes and crashes
+  - blood sugar roller coaster
+  - glucose swings and blood vessels
+  - why spikes matter even with good A1c
+  - endothelial damage from sugar swings
 sources:
-  - title: "Oscillating glucose is more deleterious to endothelial function and oxidative stress than mean glucose in humans"
-    authors: "Ceriello A, Esposito K, Piconi L, et al."
-    year: 2008
-    study_type: "Randomized Controlled Trial (RCT)"
-    sample_or_scope: "n=65 subjects evaluating vascular endothelial responses under steady vs. fluctuating glucose clamp protocols"
-    url_or_doi: "https://doi.org/10.2337/db08-0063"
-  - title: "Activation of oxidative stress by acute glucose fluctuations in patients with diabetes: Free radical overproduction assessed by 8-iso-PGF2alpha"
-    authors: "Monnier L, Mas E, Ginet C, et al."
-    year: 2006
-    study_type: "Prospective Cohort Study"
-    sample_or_scope: "n=130 continuous glucose monitoring (CGM) evaluations correlating MAGE with urinary isoprostane excretion"
-    url_or_doi: "https://doi.org/10.1001/jama.295.14.1681"
-  - title: "Glycemic variability correlates strongly with postprandial beta-cell dysfunction in a segment of type 2 diabetic patients using oral hypoglycemic agents"
-    authors: "Kohnert KD, Augstein P, Zander E, et al."
-    year: 2009
-    study_type: "Observational / Cross-Sectional"
-    sample_or_scope: "n=59 T2D outpatients (34 OHA users, 25 diet-only) undergoing 3-day CGM and standardized mixed-meal tolerance tests"
-    url_or_doi: "https://doi.org/10.2337/dc08-1956"
-  - title: "Increased glycemic variability is independently associated with length of stay and mortality in noncritically ill hospitalized patients"
-    authors: "Mendez CE, Mok KT, Ata A, et al."
-    year: 2013
-    study_type: "Observational / Cross-Sectional"
-    sample_or_scope: "n=935 non-ICU medical/surgical hospital admissions (620 patients; 85.7% with prior diabetes) with ≥2 point-of-care glucose values/day"
-    url_or_doi: "https://doi.org/10.2337/dc12-2430"
-  - title: "Postprandial hyperglycemia and glycemic variability: should we care?"
-    authors: "Standl E, Schnell O, Ceriello A"
-    year: 2011
-    study_type: "Pathophysiology Review"
-    sample_or_scope: "Critical synthesis of mechanistic, epidemiological, and prospective intervention trial evidence on PPG and GV"
-    url_or_doi: "https://doi.org/10.2337/dc11-s206"
+- title: Oscillating glucose is more deleterious to endothelial function and oxidative stress than mean glucose in humans
+  authors: Ceriello A, Esposito K, Piconi L, et al.
+  year: 2008
+  study_type: Randomized Controlled Trial (RCT)
+  sample_or_scope: n=65 subjects evaluating vascular endothelial responses under steady vs. fluctuating glucose clamp protocols
+  url_or_doi: https://doi.org/10.2337/db08-0063
+- title: 'Activation of oxidative stress by acute glucose fluctuations in patients with diabetes: Free radical overproduction assessed by 8-iso-PGF2alpha'
+  authors: Monnier L, Mas E, Ginet C, et al.
+  year: 2006
+  study_type: Prospective Cohort Study
+  sample_or_scope: n=130 continuous glucose monitoring (CGM) evaluations correlating MAGE with urinary isoprostane excretion
+  url_or_doi: https://doi.org/10.1001/jama.295.14.1681
+- title: Glycemic variability correlates strongly with postprandial beta-cell dysfunction in a segment of type 2 diabetic patients using oral hypoglycemic agents
+  authors: Kohnert KD, Augstein P, Zander E, et al.
+  year: 2009
+  study_type: Observational / Cross-Sectional
+  sample_or_scope: n=59 T2D outpatients (34 OHA users, 25 diet-only) undergoing 3-day CGM and standardized mixed-meal tolerance tests
+  url_or_doi: https://doi.org/10.2337/dc08-1956
+- title: Increased glycemic variability is independently associated with length of stay and mortality in noncritically ill hospitalized patients
+  authors: Mendez CE, Mok KT, Ata A, et al.
+  year: 2013
+  study_type: Observational / Cross-Sectional
+  sample_or_scope: n=935 non-ICU medical/surgical hospital admissions (620 patients; 85.7% with prior diabetes) with ≥2 point-of-care glucose values/day
+  url_or_doi: https://doi.org/10.2337/dc12-2430
+- title: 'Postprandial hyperglycemia and glycemic variability: should we care?'
+  authors: Standl E, Schnell O, Ceriello A
+  year: 2011
+  study_type: Pathophysiology Review
+  sample_or_scope: Critical synthesis of mechanistic, epidemiological, and prospective intervention trial evidence on PPG and GV
+  url_or_doi: https://doi.org/10.2337/dc11-s206
 related_pages:
-  - "/subtypes/lada-pathophysiology/"
-  - "/mechanisms/beta-cell-dysfunction-dedifferentiation/"
-  - "/mechanisms/hba1c-cgm-biomarkers/"
-  - "/comorbidities/autoimmune-thyroid-celiac-overlap/"
-  - "/comorbidities/diabetic-peripheral-neuropathy/"
+- /subtypes/lada-pathophysiology/
+- /mechanisms/beta-cell-dysfunction-dedifferentiation/
+- /mechanisms/hba1c-cgm-biomarkers/
+- /comorbidities/autoimmune-thyroid-celiac-overlap/
+- /comorbidities/diabetic-peripheral-neuropathy/
+- /mechanisms/age-rage-polyol-pathways/
+- /mechanisms/islet-autoantibodies-c-peptide/
 ---
 
 ## Definition and Quantification of Glycemic Variability

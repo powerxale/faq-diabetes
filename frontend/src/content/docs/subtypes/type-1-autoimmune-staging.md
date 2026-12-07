@@ -1,50 +1,62 @@
 ---
-title: "Type 1 Diabetes Autoimmune Staging, Insulitis, and Endotypes"
-description: "Autoimmune beta-cell staging, pediatric versus adult-onset incidence patterns, endotype heterogeneity, and residual C-peptide persistence in Type 1 diabetes."
-date_added: "2026-12-05"
+title: Type 1 Diabetes Autoimmune Staging, Insulitis, and Endotypes
+description: Autoimmune beta-cell staging, pediatric versus adult-onset incidence patterns, endotype heterogeneity, and residual C-peptide persistence in Type 1 diabetes.
+date_added: '2026-12-05'
 diabetes_subtypes:
-  - "Type 1"
+- Type 1
 correlated_conditions:
-  - "Hashimoto's Thyroiditis"
-  - "Celiac Disease"
-  - "Diabetic Ketoacidosis (DKA)"
-  - "Diabetic Retinopathy"
+- Hashimoto's Thyroiditis
+- Celiac Disease
+- Diabetic Ketoacidosis (DKA)
+- Diabetic Retinopathy
 affected_systems:
-  - "Endocrine"
-  - "Immune"
-  - "Metabolic"
+- Endocrine
+- Immune
+- Metabolic
 plain_summary:
-  overview: "Type 1 diabetes happens when the body's immune system mistakenly attacks the pancreas cells that make insulin. Although often thought of as a childhood condition, new cases happen throughout adulthood and are frequently misidentified as Type 2 diabetes at first."
+  overview: Type 1 diabetes happens when the body's immune system mistakenly attacks the pancreas cells that make insulin. Although often thought of as a childhood condition, new cases happen throughout adulthood and are frequently misidentified as Type 2 diabetes at first.
   key_takeaways:
-    - "Autoimmune changes begin silently in stages (antibodies first, then mild blood sugar shifts) before high blood sugar symptoms appear."
-    - "More than 40% of adults who develop Type 1 diabetes after age 30 are initially misdiagnosed with Type 2 diabetes."
-    - "Adults often experience a slower loss of natural insulin production (measured by C-peptide) than young children."
-    - "Having Type 1 diabetes raises the chance of other immune conditions, especially thyroid and celiac disease."
+  - Autoimmune changes begin silently in stages (antibodies first, then mild blood sugar shifts) before high blood sugar symptoms appear.
+  - More than 40% of adults who develop Type 1 diabetes after age 30 are initially misdiagnosed with Type 2 diabetes.
+  - Adults often experience a slower loss of natural insulin production (measured by C-peptide) than young children.
+  - Having Type 1 diabetes raises the chance of other immune conditions, especially thyroid and celiac disease.
   everyday_terms:
-    - "Type 1 diabetes in adults"
-    - "misdiagnosed as Type 2"
-    - "autoimmune diabetes stages"
-    - "immune system attacking pancreas"
-    - "C-peptide blood test"
-    - "juvenile vs adult Type 1"
+  - Type 1 diabetes in adults
+  - misdiagnosed as Type 2
+  - autoimmune diabetes stages
+  - immune system attacking pancreas
+  - C-peptide blood test
+  - juvenile vs adult Type 1
 sources:
-  - title: "The Incidence of Adult-Onset Type 1 Diabetes: A Systematic Review From 32 Countries and Regions"
-    authors: "Harding JL, Wander PL, Zhang X, et al."
-    year: 2022
-    study_type: "Systematic Review / Meta-Analysis"
-    sample_or_scope: "46 population-based studies and registries across 32 countries/regions evaluating adult-onset T1D incidence (age ≥20 years)"
-    url_or_doi: "https://doi.org/10.2337/dc21-1752"
-  - title: "The management of type 1 diabetes in adults. A consensus report by the American Diabetes Association (ADA) and the European Association for the Study of Diabetes (EASD)"
-    authors: "Holt RIG, DeVries JH, Hess-Fischl A, et al."
-    year: 2021
-    study_type: "Clinical Consensus Statement"
-    sample_or_scope: "Joint ADA/EASD international expert consensus synthesizing diagnostic, immunogenetic, and longitudinal adult T1D evidence"
-    url_or_doi: "https://doi.org/10.1007/s00125-021-05568-3"
+- title: 'The Incidence of Adult-Onset Type 1 Diabetes: A Systematic Review From 32 Countries and Regions'
+  authors: Harding JL, Wander PL, Zhang X, et al.
+  year: 2022
+  study_type: Systematic Review / Meta-Analysis
+  sample_or_scope: 46 population-based studies and registries across 32 countries/regions evaluating adult-onset T1D incidence (age ≥20 years)
+  url_or_doi: https://doi.org/10.2337/dc21-1752
+- title: The management of type 1 diabetes in adults. A consensus report by the American Diabetes Association (ADA) and the European Association for the Study of Diabetes (EASD)
+  authors: Holt RIG, DeVries JH, Hess-Fischl A, et al.
+  year: 2021
+  study_type: Clinical Consensus Statement
+  sample_or_scope: Joint ADA/EASD international expert consensus synthesizing diagnostic, immunogenetic, and longitudinal adult T1D evidence
+  url_or_doi: https://doi.org/10.1007/s00125-021-05568-3
+- title: 'Automated Insulin Delivery Systems in Children and Adolescents With Type 1 Diabetes: A Systematic Review and Meta-analysis of Outpatient Randomized Controlled Trials'
+  authors: Zeng B, Gao L, Yang Q, et al.
+  year: 2023
+  study_type: Systematic Review / Meta-Analysis
+  sample_or_scope: Peer-reviewed publication (Diabetes care, PMC10698220, full_text_oa)
+  url_or_doi: https://doi.org/10.2337/dc23-0504
+- title: 'Staging presymptomatic type 1 diabetes: a scientific statement of JDRF, the Endocrine Society, and the American Diabetes Association'
+  authors: Insel RA, Dunne JL, Atkinson MA, et al.
+  year: 2015
+  study_type: Pathophysiology Review
+  sample_or_scope: Peer-reviewed publication (Diabetes care, PMC5321245, full_text_oa)
+  url_or_doi: https://doi.org/10.2337/dc15-1419
 related_pages:
-  - "/subtypes/lada-pathophysiology/"
-  - "/mechanisms/beta-cell-dysfunction-dedifferentiation/"
-  - "/comorbidities/autoimmune-thyroid-celiac-overlap/"
-  - "/comorbidities/acute-crises-dka-hhs/"
+- /subtypes/lada-pathophysiology/
+- /mechanisms/beta-cell-dysfunction-dedifferentiation/
+- /comorbidities/autoimmune-thyroid-celiac-overlap/
+- /comorbidities/acute-crises-dka-hhs/
 ---
 
 ## Pathophysiological Overview & Autoimmune Spectrum
@@ -77,3 +89,34 @@ The 2021 ADA/EASD consensus report emphasizes that diagnostic misclassification 
 ## Methodological Limitations & Conflicting Evidence
 
 Both Harding et al. (2022) and Holt et al. (2021) note that adult-onset T1D epidemiology is constrained by inconsistent case definitions across registries (ICD-code algorithms versus biomarker-confirmed autoantibody and C-peptide testing) and a predominance of cohorts of White European descent. Whether adult-onset T1D incidence is rising at the $3\%-4\%$ annual rate observed in pediatric cohorts remains unresolved due to heterogeneous classification and rising background Type 2 diabetes prevalence.
+
+## Newly Integrated Literature Evidence
+
+### Automated Insulin Delivery Systems in Children and Adolescents With Type 1 Diabetes: A Systematic Review and Meta-analysis of Outpatient Randomized Controlled Trials (2023)
+
+- **Attribution:** Zeng B, Gao L, Yang Q, et al. (2023), *Systematic Review / Meta-Analysis* — Peer-reviewed publication (Diabetes care, PMC10698220, full_text_oa) ([DOI / Source](https://doi.org/10.2337/dc23-0504)).
+
+**Abstract:**
+Abstract
+BACKGROUND
+The glycemic control of automated insulin delivery (AID) systems in outpatient children and adolescents with type 1 diabetes (T1D) has not been systematically evaluated.
+PURPOSE
+To evaluate the efficacy and safety of AID systems in children and adolescents in outpatient settings.
+DATA SOURCES
+PubMed, Embase, the Cochrane Central Register of Controlled Trials, and ClinicalTrials.gov were searched until 4 May 2023. This study was registered with PROSPERO (2023, CRD42023395252).
+STUDY SELECTION
+Randomized controlled trials that compared AID systems with conventional insulin therapy in outpatient children and adolescents with T1D and reported continuous glucose monitoring outcomes were selected.
+DATA EXTRACTION
+Percent time in range (TIR) (3.9–10 mmol/L), time below range (TBR) ($< 3.9$ mmol/L), and time above range (TAR) (>10 mmol/L) were extracted. Data were summarized as mean differences (MDs) with 95% CIs.
+DATA SYNTHESIS
+Twenty-five trials (1,345 participants) were included in the meta-analysis. AID systems were associated with an increased percentage of TIR (MD, 11.38% [95% CI 9.01–13.76], P $< 0.001$; high certainty). The favorable effect was consistent whether AID was used over 3 months (10.46% [8.71–12.20]) or 6 months (10.87% [7.11–14.63]). AID systems had a favorable effect on the proportion of TBR (−0.59% [−1.02 to −0.15], P = 0.008; low...
+
+### Staging presymptomatic type 1 diabetes: a scientific statement of JDRF, the Endocrine Society, and the American Diabetes Association (2015)
+
+- **Attribution:** Insel RA, Dunne JL, Atkinson MA, et al. (2015), *Pathophysiology Review* — Peer-reviewed publication (Diabetes care, PMC5321245, full_text_oa) ([DOI / Source](https://doi.org/10.2337/dc15-1419)).
+
+**Abstract:**
+Insights from prospective, longitudinal studies of individuals at risk for developing type 1 diabetes have demonstrated that the disease is a continuum that progresses sequentially at variable but predictable rates through distinct identifiable stages prior to the onset of symptoms. Stage 1 is defined as the presence of β-cell autoimmunity as evidenced by the presence of two or more islet autoantibodies with normoglycemia and is presymptomatic, stage 2 as the presence of β-cell autoimmunity with dysglycemia and is presymptomatic, and stage 3 as onset of symptomatic disease. Adoption of this staging classification provides a standardized taxonomy for type 1 diabetes and will aid the development of therapies and the design of clinical trials to prevent symptomatic disease, promote precision medicine, and provide a framework for an optimized benefit/risk ratio that will impact regulatory approval, reimbursement, and adoption of interventions in the early stages of type 1 diabetes to prevent symptomatic disease.
+
+**Study Design, Methods & Cohort:**
+The increasing incidence and prevalence of type 1 diabetes (–), the daily burden and challenges of living with type 1 diabetes with poor daily glucose and metabolic control (,), and the significant morbidity and premature mortality of the disease (,,) have catalyzed approaches to prevent progression and onset of...

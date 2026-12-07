@@ -1,58 +1,64 @@
 ---
-title: "Acute Hyperglycemic Crises: DKA and HHS Pathophysiology"
-description: "Insulinopenic ketogenesis in DKA, hyperosmolar non-ketotic HHS pathophysiology, SGLT2-associated euglycemic DKA, and diagnostic/CKD vulnerabilities."
-date_added: "2026-12-05"
+title: 'Acute Hyperglycemic Crises: DKA and HHS Pathophysiology'
+description: Insulinopenic ketogenesis in DKA, hyperosmolar non-ketotic HHS pathophysiology, SGLT2-associated euglycemic DKA, and diagnostic/CKD vulnerabilities.
+date_added: '2026-12-05'
 diabetes_subtypes:
-  - "Type 1"
-  - "Type 2"
+- Type 1
+- Type 2
 correlated_conditions:
-  - "Diabetic Ketoacidosis (DKA)"
-  - "Hyperosmolar Hyperglycemic State (HHS)"
-  - "Diabetic Kidney Disease"
-  - "Ketosis-Prone Diabetes"
+- Diabetic Ketoacidosis (DKA)
+- Hyperosmolar Hyperglycemic State (HHS)
+- Diabetic Kidney Disease
+- Ketosis-Prone Diabetes
 affected_systems:
-  - "Metabolic"
-  - "Endocrine"
-  - "Renal"
-  - "Nervous"
+- Metabolic
+- Endocrine
+- Renal
+- Nervous
 plain_summary:
-  overview: "DKA (diabetic ketoacidosis) and HHS (hyperosmolar hyperglycemic state) are sudden, life-threatening diabetes emergencies caused by severe lack of effective insulin. In DKA, the body breaks down fat so fast that acidic ketones build up in the blood; in HHS, extreme dehydration and very high blood sugar develop without major acid buildup."
+  overview: DKA (diabetic ketoacidosis) and HHS (hyperosmolar hyperglycemic state) are sudden, life-threatening diabetes emergencies caused by severe lack of effective insulin. In DKA, the body breaks down fat so fast that acidic ketones build up in the blood; in HHS, extreme dehydration and very high blood sugar develop without major acid buildup.
   key_takeaways:
-    - "Classic DKA happens when insulin drops critically low (often in Type 1 diabetes or severe stress), turning on rapid fat breakdown and toxic blood acidity."
-    - "HHS occurs mostly in older adults with Type 2 diabetes who still have just enough insulin to block ketones, leading instead to extreme blood sugar (often over 600 mg/dL) and severe dehydration."
-    - "People taking SGLT2 inhibitor medications can rarely develop 'euglycemic DKA'—acidic ketones even when blood sugar readings look normal or only mildly high."
-    - "Kidney disease and overactive thyroid hormone surges can amplify the risk of sudden metabolic crises."
+  - Classic DKA happens when insulin drops critically low (often in Type 1 diabetes or severe stress), turning on rapid fat breakdown and toxic blood acidity.
+  - HHS occurs mostly in older adults with Type 2 diabetes who still have just enough insulin to block ketones, leading instead to extreme blood sugar (often over 600 mg/dL) and severe dehydration.
+  - People taking SGLT2 inhibitor medications can rarely develop 'euglycemic DKA'—acidic ketones even when blood sugar readings look normal or only mildly high.
+  - Kidney disease and overactive thyroid hormone surges can amplify the risk of sudden metabolic crises.
   everyday_terms:
-    - "what is DKA"
-    - "diabetic ketoacidosis explained"
-    - "what are ketones"
-    - "difference between DKA and HHS"
-    - "hyperosmolar crisis"
-    - "euglycemic DKA with SGLT2"
-    - "acid in the blood from diabetes"
+  - what is DKA
+  - diabetic ketoacidosis explained
+  - what are ketones
+  - difference between DKA and HHS
+  - hyperosmolar crisis
+  - euglycemic DKA with SGLT2
+  - acid in the blood from diabetes
 sources:
-  - title: "Management of hyperglycaemia in type 2 diabetes, 2022. A consensus report by the American Diabetes Association (ADA) and the European Association for the Study of Diabetes (EASD)"
-    authors: "Davies MJ, Aroda VR, Collins BS, et al."
-    year: 2022
-    study_type: "Clinical Consensus Statement"
-    sample_or_scope: "2022 ADA/EASD consensus report synthesizing cardiorenal trial evidence, glycemic emergencies, and SGLT2 safety profiles"
-    url_or_doi: "https://doi.org/10.1007/s00125-022-05787-2"
-  - title: "Diabetes Management in Chronic Kidney Disease: A Consensus Report by the American Diabetes Association (ADA) and Kidney Disease: Improving Global Outcomes (KDIGO)"
-    authors: "de Boer IH, Khunti K, Sadusky T, et al."
-    year: 2022
-    study_type: "Clinical Consensus Statement"
-    sample_or_scope: "Joint ADA/KDIGO consensus report detailing metabolic risk mitigation across CKD stages in T1D and T2D"
-    url_or_doi: "https://doi.org/10.2337/dci22-0027"
-  - title: "Standards of medical care in diabetes--2013"
-    authors: "American Diabetes Association"
-    year: 2013
-    study_type: "Clinical Consensus Statement"
-    sample_or_scope: "ADA diagnostic classification and acute metabolic decompensation criteria"
-    url_or_doi: "https://doi.org/10.2337/dc13-s011"
+- title: Management of hyperglycaemia in type 2 diabetes, 2022. A consensus report by the American Diabetes Association (ADA) and the European Association for the Study of Diabetes (EASD)
+  authors: Davies MJ, Aroda VR, Collins BS, et al.
+  year: 2022
+  study_type: Clinical Consensus Statement
+  sample_or_scope: 2022 ADA/EASD consensus report synthesizing cardiorenal trial evidence, glycemic emergencies, and SGLT2 safety profiles
+  url_or_doi: https://doi.org/10.1007/s00125-022-05787-2
+- title: 'Diabetes Management in Chronic Kidney Disease: A Consensus Report by the American Diabetes Association (ADA) and Kidney Disease: Improving Global Outcomes (KDIGO)'
+  authors: de Boer IH, Khunti K, Sadusky T, et al.
+  year: 2022
+  study_type: Clinical Consensus Statement
+  sample_or_scope: Joint ADA/KDIGO consensus report detailing metabolic risk mitigation across CKD stages in T1D and T2D
+  url_or_doi: https://doi.org/10.2337/dci22-0027
+- title: Standards of medical care in diabetes--2013
+  authors: American Diabetes Association
+  year: 2013
+  study_type: Clinical Consensus Statement
+  sample_or_scope: ADA diagnostic classification and acute metabolic decompensation criteria
+  url_or_doi: https://doi.org/10.2337/dc13-s011
 related_pages:
-  - "/subtypes/type-1-autoimmune-staging/"
-  - "/comorbidities/diabetic-kidney-disease/"
-  - "/comorbidities/autoimmune-thyroid-celiac-overlap/"
+- /subtypes/type-1-autoimmune-staging/
+- /comorbidities/diabetic-kidney-disease/
+- /comorbidities/autoimmune-thyroid-celiac-overlap/
+- /subtypes/mody-monogenic-subtypes/
+- /subtypes/type-3c-pancreatogenic-diabetes/
+- /mechanisms/age-rage-polyol-pathways/
+- /mechanisms/genetics-epigenetics-diabetes/
+- /mechanisms/incretin-axis-glp1-gip-glucagon/
+- /mechanisms/sglt2-incretin-pharmacology/
 ---
 
 ## Pathophysiological Divergence: Classic DKA vs. HHS

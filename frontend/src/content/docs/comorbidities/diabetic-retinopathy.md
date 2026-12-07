@@ -1,57 +1,58 @@
 ---
-title: "Diabetic Retinopathy and Diabetic Macular Edema Pathophysiology"
-description: "Neurovascular unit degeneration, blood-retinal barrier breakdown, VEGF-mediated neovascularization, and paradoxical early worsening during rapid HbA1c reduction."
-date_added: "2026-12-05"
+title: Diabetic Retinopathy and Diabetic Macular Edema Pathophysiology
+description: Neurovascular unit degeneration, blood-retinal barrier breakdown, VEGF-mediated neovascularization, and paradoxical early worsening during rapid HbA1c reduction.
+date_added: '2026-12-05'
 diabetes_subtypes:
-  - "Type 1"
-  - "Type 2"
+- Type 1
+- Type 2
 correlated_conditions:
-  - "Diabetic Macular Edema"
-  - "Diabetic Kidney Disease"
-  - "Cardiovascular Disease"
-  - "Cognitive Decline"
+- Diabetic Macular Edema
+- Diabetic Kidney Disease
+- Cardiovascular Disease
+- Cognitive Decline
 affected_systems:
-  - "Ocular"
-  - "Cardiovascular"
-  - "Nervous"
+- Ocular
+- Cardiovascular
+- Nervous
 plain_summary:
-  overview: "Diabetic retinopathy affects the light-sensing tissue at the back of the eye (the retina). Scientists now view it as both a tiny blood vessel problem and a nerve-support problem, which is why subtle retinal changes can begin even before standard eye exam spots appear."
+  overview: Diabetic retinopathy affects the light-sensing tissue at the back of the eye (the retina). Scientists now view it as both a tiny blood vessel problem and a nerve-support problem, which is why subtle retinal changes can begin even before standard eye exam spots appear.
   key_takeaways:
-    - "Healthy eye blood vessels rely on supportive nerve and glial cells; high blood sugar stresses both, eventually causing tiny leaks or abnormal new blood vessels (driven by VEGF)."
-    - "Fluid swelling in the center of the retina (macular edema) is a major cause of blurry central vision."
-    - "Modern blood sugar and blood pressure care has reduced 4-year progression rates compared with older 1970s studies."
-    - "Paradoxically, dropping A1c very rapidly over a few months can temporarily trigger short-term retinopathy worsening before long-term protection kicks in."
+  - Healthy eye blood vessels rely on supportive nerve and glial cells; high blood sugar stresses both, eventually causing tiny leaks or abnormal new blood vessels (driven by VEGF).
+  - Fluid swelling in the center of the retina (macular edema) is a major cause of blurry central vision.
+  - Modern blood sugar and blood pressure care has reduced 4-year progression rates compared with older 1970s studies.
+  - Paradoxically, dropping A1c very rapidly over a few months can temporarily trigger short-term retinopathy worsening before long-term protection kicks in.
   everyday_terms:
-    - "diabetes eye damage"
-    - "blurry vision from diabetes"
-    - "diabetic retinopathy"
-    - "macular edema swelling in eye"
-    - "vision changes when lowering A1c fast"
-    - "diabetes and blindness"
+  - diabetes eye damage
+  - blurry vision from diabetes
+  - diabetic retinopathy
+  - macular edema swelling in eye
+  - vision changes when lowering A1c fast
+  - diabetes and blindness
 sources:
-  - title: "Diabetic Retinopathy: A Position Statement by the American Diabetes Association"
-    authors: "Solomon SD, Chew E, Duh EJ, et al."
-    year: 2017
-    study_type: "Clinical Consensus Statement"
-    sample_or_scope: "ADA position statement synthesizing WESDR, DCCT, ACCORD, and anti-VEGF/OCT retinopathy evidence"
-    url_or_doi: "https://doi.org/10.2337/dc16-2641"
-  - title: "HbA1c Change and Diabetic Retinopathy During GLP-1 Receptor Agonist Cardiovascular Outcome Trials: A Meta-analysis and Meta-regression"
-    authors: "Bethel MA, Diaz R, Castellana N, et al."
-    year: 2021
-    study_type: "Systematic Review / Meta-Analysis"
-    sample_or_scope: "Meta-analysis and meta-regression of 6 placebo-controlled GLP-1RA CVOTs totaling n=49,936 participants (median follow-up 3.4 years)"
-    url_or_doi: "https://doi.org/10.2337/dc20-1815"
-  - title: "Neurodegeneration in diabetic retinopathy: does it really matter?"
-    authors: "Simó R, Stitt AW, Gardner TW"
-    year: 2018
-    study_type: "Pathophysiology Review"
-    sample_or_scope: "Mechanistic review of retinal neurovascular unit impairment, glial coupling, and early neuronal apoptosis"
-    url_or_doi: "https://doi.org/10.1007/s00125-018-4692-1"
+- title: 'Diabetic Retinopathy: A Position Statement by the American Diabetes Association'
+  authors: Solomon SD, Chew E, Duh EJ, et al.
+  year: 2017
+  study_type: Clinical Consensus Statement
+  sample_or_scope: ADA position statement synthesizing WESDR, DCCT, ACCORD, and anti-VEGF/OCT retinopathy evidence
+  url_or_doi: https://doi.org/10.2337/dc16-2641
+- title: 'HbA1c Change and Diabetic Retinopathy During GLP-1 Receptor Agonist Cardiovascular Outcome Trials: A Meta-analysis and Meta-regression'
+  authors: Bethel MA, Diaz R, Castellana N, et al.
+  year: 2021
+  study_type: Systematic Review / Meta-Analysis
+  sample_or_scope: Meta-analysis and meta-regression of 6 placebo-controlled GLP-1RA CVOTs totaling n=49,936 participants (median follow-up 3.4 years)
+  url_or_doi: https://doi.org/10.2337/dc20-1815
+- title: 'Neurodegeneration in diabetic retinopathy: does it really matter?'
+  authors: Simó R, Stitt AW, Gardner TW
+  year: 2018
+  study_type: Pathophysiology Review
+  sample_or_scope: Mechanistic review of retinal neurovascular unit impairment, glial coupling, and early neuronal apoptosis
+  url_or_doi: https://doi.org/10.1007/s00125-018-4692-1
 related_pages:
-  - "/mechanisms/hba1c-cgm-biomarkers/"
-  - "/comorbidities/diabetic-kidney-disease/"
-  - "/comorbidities/diabetic-peripheral-neuropathy/"
-  - "/comorbidities/cardiovascular-atherosclerosis/"
+- /mechanisms/hba1c-cgm-biomarkers/
+- /comorbidities/diabetic-kidney-disease/
+- /comorbidities/diabetic-peripheral-neuropathy/
+- /comorbidities/cardiovascular-atherosclerosis/
+- /mechanisms/age-rage-polyol-pathways/
 ---
 
 ## Neurovascular Unit (NVU) Pathophysiology

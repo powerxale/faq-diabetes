@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-07T05:31:09Z",
+  "updated_at": "2026-12-07T05:32:14Z",
   "entries": {
     "10.2337/dc21-1752": {
       "doi": "10.2337/dc21-1752",
@@ -972,8 +972,10 @@
       "topic_ids": [
         "type-1-autoimmune-staging"
       ],
-      "ingest_status": "pending",
-      "ingested_into_slugs": []
+      "ingest_status": "ingested",
+      "ingested_into_slugs": [
+        "/subtypes/type-1-autoimmune-staging/"
+      ]
     },
     "10.2337/dc15-1419": {
       "doi": "10.2337/dc15-1419",
@@ -992,8 +994,10 @@
       "topic_ids": [
         "type-1-autoimmune-staging"
       ],
-      "ingest_status": "pending",
-      "ingested_into_slugs": []
+      "ingest_status": "ingested",
+      "ingested_into_slugs": [
+        "/subtypes/type-1-autoimmune-staging/"
+      ]
     },
     "10.2337/db10-1181": {
       "doi": "10.2337/db10-1181",
@@ -1012,8 +1016,10 @@
       "topic_ids": [
         "diabetic-kidney-disease-nephropathy"
       ],
-      "ingest_status": "pending",
-      "ingested_into_slugs": []
+      "ingest_status": "ingested",
+      "ingested_into_slugs": [
+        "/comorbidities/diabetic-kidney-disease/"
+      ]
     },
     "10.2337/db11-0807": {
       "doi": "10.2337/db11-0807",
@@ -1032,8 +1038,10 @@
       "topic_ids": [
         "diabetic-kidney-disease-nephropathy"
       ],
-      "ingest_status": "pending",
-      "ingested_into_slugs": []
+      "ingest_status": "ingested",
+      "ingested_into_slugs": [
+        "/comorbidities/diabetic-kidney-disease/"
+      ]
     },
     "10.2337/db09-1342": {
       "doi": "10.2337/db09-1342",
@@ -1052,8 +1060,10 @@
       "topic_ids": [
         "diabetic-kidney-disease-nephropathy"
       ],
-      "ingest_status": "pending",
-      "ingested_into_slugs": []
+      "ingest_status": "ingested",
+      "ingested_into_slugs": [
+        "/comorbidities/diabetic-kidney-disease/"
+      ]
     },
     "10.2337/dci20-0065": {
       "doi": "10.2337/dci20-0065",
@@ -1072,8 +1082,10 @@
       "topic_ids": [
         "mody-monogenic-subtypes"
       ],
-      "ingest_status": "pending",
-      "ingested_into_slugs": []
+      "ingest_status": "ingested",
+      "ingested_into_slugs": [
+        "/subtypes/mody-monogenic-subtypes/"
+      ]
     },
     "10.2337/dc19-0747": {
       "doi": "10.2337/dc19-0747",
@@ -1092,8 +1104,10 @@
       "topic_ids": [
         "mody-monogenic-subtypes"
       ],
-      "ingest_status": "pending",
-      "ingested_into_slugs": []
+      "ingest_status": "ingested",
+      "ingested_into_slugs": [
+        "/subtypes/mody-monogenic-subtypes/"
+      ]
     },
     "10.2337/dc11-0035": {
       "doi": "10.2337/dc11-0035",
@@ -1112,8 +1126,10 @@
       "topic_ids": [
         "mody-monogenic-subtypes"
       ],
-      "ingest_status": "pending",
-      "ingested_into_slugs": []
+      "ingest_status": "ingested",
+      "ingested_into_slugs": [
+        "/subtypes/mody-monogenic-subtypes/"
+      ]
     },
     "10.1007/s00125-011-2418-8": {
       "doi": "10.1007/s00125-011-2418-8",
@@ -1132,8 +1148,10 @@
       "topic_ids": [
         "mody-monogenic-subtypes"
       ],
-      "ingest_status": "pending",
-      "ingested_into_slugs": []
+      "ingest_status": "ingested",
+      "ingested_into_slugs": [
+        "/subtypes/mody-monogenic-subtypes/"
+      ]
     },
     "10.1007/s00125-017-4226-2": {
       "doi": "10.1007/s00125-017-4226-2",
@@ -1152,8 +1170,10 @@
       "topic_ids": [
         "mody-monogenic-subtypes"
       ],
-      "ingest_status": "pending",
-      "ingested_into_slugs": []
+      "ingest_status": "ingested",
+      "ingested_into_slugs": [
+        "/subtypes/mody-monogenic-subtypes/"
+      ]
     },
     "10.2337/dc10-1303": {
       "doi": "10.2337/dc10-1303",
@@ -1173,8 +1193,10 @@
         "type-3c-pancreatogenic-diabetes",
         "age-rage-polyol-microvascular-pathways"
       ],
-      "ingest_status": "pending",
-      "ingested_into_slugs": []
+      "ingest_status": "ingested",
+      "ingested_into_slugs": [
+        "/subtypes/type-3c-pancreatogenic-diabetes/"
+      ]
     },
     "10.1038/s41591-019-0495-2": {
       "doi": "10.1038/s41591-019-0495-2",
@@ -1194,8 +1216,10 @@
         "type-3c-pancreatogenic-diabetes",
         "incretin-axis-glp1-gip-glucagon"
       ],
-      "ingest_status": "pending",
-      "ingested_into_slugs": []
+      "ingest_status": "ingested",
+      "ingested_into_slugs": [
+        "/subtypes/type-3c-pancreatogenic-diabetes/"
+      ]
     },
     "10.1038/s41392-022-00974-4": {
       "doi": "10.1038/s41392-022-00974-4",
@@ -1214,8 +1238,10 @@
       "topic_ids": [
         "type-3c-pancreatogenic-diabetes"
       ],
-      "ingest_status": "pending",
-      "ingested_into_slugs": []
+      "ingest_status": "ingested",
+      "ingested_into_slugs": [
+        "/subtypes/type-3c-pancreatogenic-diabetes/"
+      ]
     },
     "10.1093/nar/gkae1010": {
       "doi": "10.1093/nar/gkae1010",
@@ -1234,8 +1260,10 @@
       "topic_ids": [
         "type-3c-pancreatogenic-diabetes"
       ],
-      "ingest_status": "pending",
-      "ingested_into_slugs": []
+      "ingest_status": "ingested",
+      "ingested_into_slugs": [
+        "/subtypes/type-3c-pancreatogenic-diabetes/"
+      ]
     },
     "10.1007/s00125-017-4342-z": {
       "doi": "10.1007/s00125-017-4342-z",
@@ -1254,8 +1282,10 @@
       "topic_ids": [
         "incretin-axis-glp1-gip-glucagon"
       ],
-      "ingest_status": "pending",
-      "ingested_into_slugs": []
+      "ingest_status": "ingested",
+      "ingested_into_slugs": [
+        "/mechanisms/incretin-axis-glp1-gip-glucagon/"
+      ]
     },
     "10.2337/dc09-s302": {
       "doi": "10.2337/dc09-s302",
@@ -1274,8 +1304,10 @@
       "topic_ids": [
         "incretin-axis-glp1-gip-glucagon"
       ],
-      "ingest_status": "pending",
-      "ingested_into_slugs": []
+      "ingest_status": "ingested",
+      "ingested_into_slugs": [
+        "/mechanisms/incretin-axis-glp1-gip-glucagon/"
+      ]
     },
     "10.1210/clinem/dgaa285": {
       "doi": "10.1210/clinem/dgaa285",
@@ -1294,8 +1326,10 @@
       "topic_ids": [
         "incretin-axis-glp1-gip-glucagon"
       ],
-      "ingest_status": "pending",
-      "ingested_into_slugs": []
+      "ingest_status": "ingested",
+      "ingested_into_slugs": [
+        "/mechanisms/incretin-axis-glp1-gip-glucagon/"
+      ]
     },
     "10.1016/j.cmet.2011.12.018": {
       "doi": "10.1016/j.cmet.2011.12.018",
@@ -1314,8 +1348,10 @@
       "topic_ids": [
         "lipotoxicity-ectopic-fat-metabolism"
       ],
-      "ingest_status": "pending",
-      "ingested_into_slugs": []
+      "ingest_status": "ingested",
+      "ingested_into_slugs": [
+        "/mechanisms/lipotoxicity-ectopic-fat/"
+      ]
     },
     "10.1038/s41392-024-01931-z": {
       "doi": "10.1038/s41392-024-01931-z",
@@ -1334,8 +1370,10 @@
       "topic_ids": [
         "lipotoxicity-ectopic-fat-metabolism"
       ],
-      "ingest_status": "pending",
-      "ingested_into_slugs": []
+      "ingest_status": "ingested",
+      "ingested_into_slugs": [
+        "/mechanisms/lipotoxicity-ectopic-fat/"
+      ]
     },
     "10.3390/ijms21176275": {
       "doi": "10.3390/ijms21176275",
@@ -1356,8 +1394,10 @@
         "age-rage-polyol-microvascular-pathways",
         "genetics-epigenetics-diabetes-risk"
       ],
-      "ingest_status": "pending",
-      "ingested_into_slugs": []
+      "ingest_status": "ingested",
+      "ingested_into_slugs": [
+        "/mechanisms/lipotoxicity-ectopic-fat/"
+      ]
     },
     "10.1016/j.molmet.2019.09.010": {
       "doi": "10.1016/j.molmet.2019.09.010",
@@ -1376,8 +1416,10 @@
       "topic_ids": [
         "lipotoxicity-ectopic-fat-metabolism"
       ],
-      "ingest_status": "pending",
-      "ingested_into_slugs": []
+      "ingest_status": "ingested",
+      "ingested_into_slugs": [
+        "/mechanisms/lipotoxicity-ectopic-fat/"
+      ]
     },
     "10.3390/antiox11122345": {
       "doi": "10.3390/antiox11122345",
@@ -1396,8 +1438,10 @@
       "topic_ids": [
         "age-rage-polyol-microvascular-pathways"
       ],
-      "ingest_status": "pending",
-      "ingested_into_slugs": []
+      "ingest_status": "ingested",
+      "ingested_into_slugs": [
+        "/mechanisms/age-rage-polyol-pathways/"
+      ]
     },
     "10.3390/biom12040542": {
       "doi": "10.3390/biom12040542",
@@ -1416,8 +1460,10 @@
       "topic_ids": [
         "age-rage-polyol-microvascular-pathways"
       ],
-      "ingest_status": "pending",
-      "ingested_into_slugs": []
+      "ingest_status": "ingested",
+      "ingested_into_slugs": [
+        "/mechanisms/age-rage-polyol-pathways/"
+      ]
     },
     "10.1210/er.2015-1137": {
       "doi": "10.1210/er.2015-1137",
@@ -1436,8 +1482,10 @@
       "topic_ids": [
         "genetics-epigenetics-diabetes-risk"
       ],
-      "ingest_status": "pending",
-      "ingested_into_slugs": []
+      "ingest_status": "ingested",
+      "ingested_into_slugs": [
+        "/mechanisms/genetics-epigenetics-diabetes/"
+      ]
     },
     "10.1007/s00125-023-05964-x": {
       "doi": "10.1007/s00125-023-05964-x",
@@ -1456,8 +1504,10 @@
       "topic_ids": [
         "genetics-epigenetics-diabetes-risk"
       ],
-      "ingest_status": "pending",
-      "ingested_into_slugs": []
+      "ingest_status": "ingested",
+      "ingested_into_slugs": [
+        "/mechanisms/genetics-epigenetics-diabetes/"
+      ]
     },
     "10.3390/molecules25245789": {
       "doi": "10.3390/molecules25245789",
@@ -1476,8 +1526,10 @@
       "topic_ids": [
         "genetics-epigenetics-diabetes-risk"
       ],
-      "ingest_status": "pending",
-      "ingested_into_slugs": []
+      "ingest_status": "ingested",
+      "ingested_into_slugs": [
+        "/mechanisms/genetics-epigenetics-diabetes/"
+      ]
     },
     "10.14740/wjon1191": {
       "doi": "10.14740/wjon1191",
@@ -1496,8 +1548,10 @@
       "topic_ids": [
         "genetics-epigenetics-diabetes-risk"
       ],
-      "ingest_status": "pending",
-      "ingested_into_slugs": []
+      "ingest_status": "ingested",
+      "ingested_into_slugs": [
+        "/mechanisms/genetics-epigenetics-diabetes/"
+      ]
     },
     "10.2337/dc10-s062": {
       "doi": "10.2337/dc10-s062",
@@ -1516,8 +1570,10 @@
       "topic_ids": [
         "islet-autoantibodies-c-peptide-diagnostics"
       ],
-      "ingest_status": "pending",
-      "ingested_into_slugs": []
+      "ingest_status": "ingested",
+      "ingested_into_slugs": [
+        "/mechanisms/islet-autoantibodies-c-peptide/"
+      ]
     },
     "10.2337/dc09-1848": {
       "doi": "10.2337/dc09-1848",
@@ -1536,8 +1592,10 @@
       "topic_ids": [
         "islet-autoantibodies-c-peptide-diagnostics"
       ],
-      "ingest_status": "pending",
-      "ingested_into_slugs": []
+      "ingest_status": "ingested",
+      "ingested_into_slugs": [
+        "/mechanisms/islet-autoantibodies-c-peptide/"
+      ]
     },
     "10.2337/dc11-s062": {
       "doi": "10.2337/dc11-s062",
@@ -1556,8 +1614,10 @@
       "topic_ids": [
         "islet-autoantibodies-c-peptide-diagnostics"
       ],
-      "ingest_status": "pending",
-      "ingested_into_slugs": []
+      "ingest_status": "ingested",
+      "ingested_into_slugs": [
+        "/mechanisms/islet-autoantibodies-c-peptide/"
+      ]
     },
     "10.2337/dc10-s011": {
       "doi": "10.2337/dc10-s011",
@@ -1576,8 +1636,10 @@
       "topic_ids": [
         "islet-autoantibodies-c-peptide-diagnostics"
       ],
-      "ingest_status": "pending",
-      "ingested_into_slugs": []
+      "ingest_status": "ingested",
+      "ingested_into_slugs": [
+        "/mechanisms/islet-autoantibodies-c-peptide/"
+      ]
     },
     "10.1161/circulationaha.122.061732": {
       "doi": "10.1161/circulationaha.122.061732",
@@ -1596,8 +1658,10 @@
       "topic_ids": [
         "pharmacologic-mechanisms-incretin-sglt2"
       ],
-      "ingest_status": "pending",
-      "ingested_into_slugs": []
+      "ingest_status": "ingested",
+      "ingested_into_slugs": [
+        "/mechanisms/sglt2-incretin-pharmacology/"
+      ]
     },
     "10.3389/fendo.2024.1431292": {
       "doi": "10.3389/fendo.2024.1431292",
@@ -1616,8 +1680,10 @@
       "topic_ids": [
         "pharmacologic-mechanisms-incretin-sglt2"
       ],
-      "ingest_status": "pending",
-      "ingested_into_slugs": []
+      "ingest_status": "ingested",
+      "ingested_into_slugs": [
+        "/mechanisms/sglt2-incretin-pharmacology/"
+      ]
     },
     "10.3390/ijms23073651": {
       "doi": "10.3390/ijms23073651",
@@ -1636,8 +1702,10 @@
       "topic_ids": [
         "pharmacologic-mechanisms-incretin-sglt2"
       ],
-      "ingest_status": "pending",
-      "ingested_into_slugs": []
+      "ingest_status": "ingested",
+      "ingested_into_slugs": [
+        "/mechanisms/sglt2-incretin-pharmacology/"
+      ]
     },
     "10.1016/j.jacbts.2020.02.004": {
       "doi": "10.1016/j.jacbts.2020.02.004",
@@ -1656,8 +1724,10 @@
       "topic_ids": [
         "pharmacologic-mechanisms-incretin-sglt2"
       ],
-      "ingest_status": "pending",
-      "ingested_into_slugs": []
+      "ingest_status": "ingested",
+      "ingested_into_slugs": [
+        "/mechanisms/sglt2-incretin-pharmacology/"
+      ]
     },
     "10.1186/s12933-022-01474-z": {
       "doi": "10.1186/s12933-022-01474-z",
@@ -1676,8 +1746,10 @@
       "topic_ids": [
         "pharmacologic-mechanisms-incretin-sglt2"
       ],
-      "ingest_status": "pending",
-      "ingested_into_slugs": []
+      "ingest_status": "ingested",
+      "ingested_into_slugs": [
+        "/mechanisms/sglt2-incretin-pharmacology/"
+      ]
     }
   }
 }

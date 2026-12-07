@@ -1,58 +1,60 @@
 ---
-title: "Pancreatic Beta-Cell Dysfunction, ER Stress, and Dedifferentiation"
-description: "Genetic architecture of islet vulnerability, mitochondrial ROS oxidative distress, NF-κB inflammatory cascades, and beta-cell apoptosis versus reversible dedifferentiation."
-date_added: "2026-12-05"
+title: Pancreatic Beta-Cell Dysfunction, ER Stress, and Dedifferentiation
+description: Genetic architecture of islet vulnerability, mitochondrial ROS oxidative distress, NF-κB inflammatory cascades, and beta-cell apoptosis versus reversible dedifferentiation.
+date_added: '2026-12-05'
 diabetes_subtypes:
-  - "Type 1"
-  - "Type 2"
-  - "LADA"
+- Type 1
+- Type 2
+- LADA
 correlated_conditions:
-  - "Metabolic Syndrome"
-  - "Atherosclerosis"
-  - "Autoimmune Insulitis"
+- Metabolic Syndrome
+- Atherosclerosis
+- Autoimmune Insulitis
 affected_systems:
-  - "Endocrine"
-  - "Metabolic"
-  - "Immune"
+- Endocrine
+- Metabolic
+- Immune
 plain_summary:
-  overview: "Pancreatic beta cells are the tiny hormone factories in the pancreas that sense blood sugar and release insulin. Overwork, immune attack, and chemical stress inside these cells can cause them to wear down, lose their specialized identity, or die off."
+  overview: Pancreatic beta cells are the tiny hormone factories in the pancreas that sense blood sugar and release insulin. Overwork, immune attack, and chemical stress inside these cells can cause them to wear down, lose their specialized identity, or die off.
   key_takeaways:
-    - "Large genetic studies (such as FinnGen with 224,737 participants) show inherited gene differences influence how well beta cells handle long-term metabolic stress."
-    - "Beta cells naturally have low levels of internal antioxidant defenses, making them vulnerable when high sugar and fats overload their energy-making mitochondria."
-    - "Inflammatory signals (especially the NF-κB pathway) link immune attacks in Type 1 diabetes and metabolic stress in Type 2 diabetes."
-    - "Not all lost insulin production means dead cells: some stressed beta cells enter a reversible 'dedifferentiated' standby state early on."
+  - Large genetic studies (such as FinnGen with 224,737 participants) show inherited gene differences influence how well beta cells handle long-term metabolic stress.
+  - Beta cells naturally have low levels of internal antioxidant defenses, making them vulnerable when high sugar and fats overload their energy-making mitochondria.
+  - Inflammatory signals (especially the NF-κB pathway) link immune attacks in Type 1 diabetes and metabolic stress in Type 2 diabetes.
+  - 'Not all lost insulin production means dead cells: some stressed beta cells enter a reversible ''dedifferentiated'' standby state early on.'
   everyday_terms:
-    - "pancreas beta cells"
-    - "why the pancreas stops making insulin"
-    - "beta cell burnout"
-    - "can beta cells recover"
-    - "pancreas inflammation and oxidative stress"
+  - pancreas beta cells
+  - why the pancreas stops making insulin
+  - beta cell burnout
+  - can beta cells recover
+  - pancreas inflammation and oxidative stress
 sources:
-  - title: "FinnGen provides genetic insights from a well-phenotyped isolated population"
-    authors: "Kurki MI, Karjalainen J, Palta P, et al."
-    year: 2023
-    study_type: "Observational / Cross-Sectional"
-    sample_or_scope: "n=224,737 genotyped Finnish biobank participants across 1,932 health-registry disease endpoints with UKBB/Estonia meta-analyses"
-    url_or_doi: "https://doi.org/10.1038/s41586-022-05473-8"
-  - title: "Reactive oxygen species, toxicity, oxidative stress, and antioxidants: chronic diseases and aging"
-    authors: "Jomova K, Raptova R, Alomar SY, et al."
-    year: 2023
-    study_type: "Pathophysiology Review"
-    sample_or_scope: "Mechanistic biochemical review of mitochondrial ROS/RNS, redox signaling, and antioxidant defense systems"
-    url_or_doi: "https://doi.org/10.1007/s00204-023-03562-9"
-  - title: "NF-κB in biology and targeted therapy: new insights and translational implications"
-    authors: "Guo Q, Jin Y, Chen X, et al."
-    year: 2024
-    study_type: "Pathophysiology Review"
-    sample_or_scope: "Comprehensive review of canonical/non-canonical NF-κB signaling, IKK crosstalk, and metabolic/autoimmune pathology"
-    url_or_doi: "https://doi.org/10.1038/s41392-024-01757-9"
+- title: FinnGen provides genetic insights from a well-phenotyped isolated population
+  authors: Kurki MI, Karjalainen J, Palta P, et al.
+  year: 2023
+  study_type: Observational / Cross-Sectional
+  sample_or_scope: n=224,737 genotyped Finnish biobank participants across 1,932 health-registry disease endpoints with UKBB/Estonia meta-analyses
+  url_or_doi: https://doi.org/10.1038/s41586-022-05473-8
+- title: 'Reactive oxygen species, toxicity, oxidative stress, and antioxidants: chronic diseases and aging'
+  authors: Jomova K, Raptova R, Alomar SY, et al.
+  year: 2023
+  study_type: Pathophysiology Review
+  sample_or_scope: Mechanistic biochemical review of mitochondrial ROS/RNS, redox signaling, and antioxidant defense systems
+  url_or_doi: https://doi.org/10.1007/s00204-023-03562-9
+- title: 'NF-κB in biology and targeted therapy: new insights and translational implications'
+  authors: Guo Q, Jin Y, Chen X, et al.
+  year: 2024
+  study_type: Pathophysiology Review
+  sample_or_scope: Comprehensive review of canonical/non-canonical NF-κB signaling, IKK crosstalk, and metabolic/autoimmune pathology
+  url_or_doi: https://doi.org/10.1038/s41392-024-01757-9
 related_pages:
-  - "/subtypes/type-1-autoimmune-staging/"
-  - "/subtypes/type-2-phenotypes-heterogeneity/"
-  - "/subtypes/lada-pathophysiology/"
-  - "/mechanisms/insulin-signaling-and-resistance/"
-  - "/mechanisms/glycemic-variability-endothelium/"
-  - "/comorbidities/cardiovascular-atherosclerosis/"
+- /subtypes/type-1-autoimmune-staging/
+- /subtypes/type-2-phenotypes-heterogeneity/
+- /subtypes/lada-pathophysiology/
+- /mechanisms/insulin-signaling-and-resistance/
+- /mechanisms/glycemic-variability-endothelium/
+- /comorbidities/cardiovascular-atherosclerosis/
+- /mechanisms/genetics-epigenetics-diabetes/
+- /mechanisms/islet-autoantibodies-c-peptide/
 ---
 
 ## Genetic Susceptibility and Islet Vulnerability

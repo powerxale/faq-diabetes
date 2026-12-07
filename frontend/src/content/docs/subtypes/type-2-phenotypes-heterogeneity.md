@@ -1,59 +1,60 @@
 ---
-title: "Type 2 Diabetes Phenotypic Clusters and Pathophysiological Heterogeneity"
-description: "Data-driven clinical clusters (SIDD, SIRD, MOD, MD, MDH), multi-omic molecular signatures, and disaggregated demographic risk factor heterogeneity in Type 2 diabetes."
-date_added: "2026-12-05"
+title: Type 2 Diabetes Phenotypic Clusters and Pathophysiological Heterogeneity
+description: Data-driven clinical clusters (SIDD, SIRD, MOD, MD, MDH), multi-omic molecular signatures, and disaggregated demographic risk factor heterogeneity in Type 2 diabetes.
+date_added: '2026-12-05'
 diabetes_subtypes:
-  - "Type 2"
+- Type 2
 correlated_conditions:
-  - "Diabetic Kidney Disease"
-  - "MASLD / Hepatic Steatosis"
-  - "Diabetic Retinopathy"
-  - "Atherosclerosis"
+- Diabetic Kidney Disease
+- MASLD / Hepatic Steatosis
+- Diabetic Retinopathy
+- Atherosclerosis
 affected_systems:
-  - "Endocrine"
-  - "Metabolic"
-  - "Cardiovascular"
-  - "Hepatic"
+- Endocrine
+- Metabolic
+- Cardiovascular
+- Hepatic
 plain_summary:
-  overview: "Type 2 diabetes is not a single identical condition for everyone. Large research studies show people fall into distinct patterns—some mainly struggle to make enough insulin, while others mainly struggle with how strongly their body resists insulin."
+  overview: Type 2 diabetes is not a single identical condition for everyone. Large research studies show people fall into distinct patterns—some mainly struggle to make enough insulin, while others mainly struggle with how strongly their body resists insulin.
   key_takeaways:
-    - "European studies of 15,940 adults grouped Type 2 diabetes into five clusters, including insulin-deficient (SIDD), insulin-resistant (SIRD), obesity-related (MOD), and milder age-related forms."
-    - "People in the insulin-resistant group face higher rates of fatty liver and faster kidney strain, even if their A1c starts lower."
-    - "People in the insulin-deficient group tend to need insulin sooner despite lower body weight."
-    - "U.S. survey data across 3.4 million adults show risk factors like weight thresholds and blood pressure differ widely across specific ethnic subgroups."
+  - European studies of 15,940 adults grouped Type 2 diabetes into five clusters, including insulin-deficient (SIDD), insulin-resistant (SIRD), obesity-related (MOD), and milder age-related forms.
+  - People in the insulin-resistant group face higher rates of fatty liver and faster kidney strain, even if their A1c starts lower.
+  - People in the insulin-deficient group tend to need insulin sooner despite lower body weight.
+  - U.S. survey data across 3.4 million adults show risk factors like weight thresholds and blood pressure differ widely across specific ethnic subgroups.
   everyday_terms:
-    - "types of Type 2 diabetes"
-    - "why Type 2 diabetes is different for everyone"
-    - "insulin resistant vs low insulin Type 2"
-    - "fatty liver and Type 2 diabetes"
-    - "diabetes subgroups"
+  - types of Type 2 diabetes
+  - why Type 2 diabetes is different for everyone
+  - insulin resistant vs low insulin Type 2
+  - fatty liver and Type 2 diabetes
+  - diabetes subgroups
 sources:
-  - title: "Replication and cross-validation of type 2 diabetes subtypes based on clinical variables: an IMI-RHAPSODY study"
-    authors: "Slieker RC, Donnelly LA, Fitipaldi H, et al."
-    year: 2021
-    study_type: "Observational / Cross-Sectional"
-    sample_or_scope: "n=15,940 individuals with T2D across three European cohorts (DCS, GoDARTS, ANDIS)"
-    url_or_doi: "https://doi.org/10.1007/s00125-021-05490-8"
-  - title: "Distinct Molecular Signatures of Clinical Clusters in People With Type 2 Diabetes: An IMI-RHAPSODY Study"
-    authors: "Slieker RC, Donnelly LA, Fitipaldi H, et al."
-    year: 2021
-    study_type: "Observational / Cross-Sectional"
-    sample_or_scope: "Multi-omic profiling in n=15,940 clustered T2D participants (GWAS n=12,828; metabolomics n=2,945; lipidomics n=2,593; proteomics n=1,170)"
-    url_or_doi: "https://doi.org/10.2337/db20-1281"
-  - title: "Risk Factors Amenable to Primary Prevention of Type 2 Diabetes Among Disaggregated Racial and Ethnic Subgroups in the U.S."
-    authors: "Koyama AK, Bullard KM, Onufrak S, et al."
-    year: 2023
-    study_type: "Observational / Cross-Sectional"
-    sample_or_scope: "n=3,437,640 U.S. adults without diagnosed diabetes (BRFSS 2013–2021)"
-    url_or_doi: "https://doi.org/10.2337/dci23-0056"
+- title: 'Replication and cross-validation of type 2 diabetes subtypes based on clinical variables: an IMI-RHAPSODY study'
+  authors: Slieker RC, Donnelly LA, Fitipaldi H, et al.
+  year: 2021
+  study_type: Observational / Cross-Sectional
+  sample_or_scope: n=15,940 individuals with T2D across three European cohorts (DCS, GoDARTS, ANDIS)
+  url_or_doi: https://doi.org/10.1007/s00125-021-05490-8
+- title: 'Distinct Molecular Signatures of Clinical Clusters in People With Type 2 Diabetes: An IMI-RHAPSODY Study'
+  authors: Slieker RC, Donnelly LA, Fitipaldi H, et al.
+  year: 2021
+  study_type: Observational / Cross-Sectional
+  sample_or_scope: Multi-omic profiling in n=15,940 clustered T2D participants (GWAS n=12,828; metabolomics n=2,945; lipidomics n=2,593; proteomics n=1,170)
+  url_or_doi: https://doi.org/10.2337/db20-1281
+- title: Risk Factors Amenable to Primary Prevention of Type 2 Diabetes Among Disaggregated Racial and Ethnic Subgroups in the U.S.
+  authors: Koyama AK, Bullard KM, Onufrak S, et al.
+  year: 2023
+  study_type: Observational / Cross-Sectional
+  sample_or_scope: n=3,437,640 U.S. adults without diagnosed diabetes (BRFSS 2013–2021)
+  url_or_doi: https://doi.org/10.2337/dci23-0056
 related_pages:
-  - "/subtypes/type-1-autoimmune-staging/"
-  - "/subtypes/lada-pathophysiology/"
-  - "/subtypes/gestational-diabetes-pathophysiology/"
-  - "/subtypes/prediabetes-igt-ifg-progression/"
-  - "/mechanisms/insulin-signaling-and-resistance/"
-  - "/mechanisms/beta-cell-dysfunction-dedifferentiation/"
-  - "/comorbidities/diabetic-kidney-disease/"
+- /subtypes/type-1-autoimmune-staging/
+- /subtypes/lada-pathophysiology/
+- /subtypes/gestational-diabetes-pathophysiology/
+- /subtypes/prediabetes-igt-ifg-progression/
+- /mechanisms/insulin-signaling-and-resistance/
+- /mechanisms/beta-cell-dysfunction-dedifferentiation/
+- /comorbidities/diabetic-kidney-disease/
+- /mechanisms/lipotoxicity-ectopic-fat/
 ---
 
 ## Beyond a Monolithic Entity: Clinical Subtype Clustering

@@ -1,57 +1,58 @@
 ---
-title: "Diabetic Macrovascular Disease: Accelerated Atherosclerosis, CAD, and PAD"
-description: "Cardiorenal mortality nexus, gut microbiota L-carnitine/TMAO atherogenesis, genetic biobank loci, and non-glycemic SGLT2 cardiorenal protection mechanisms."
-date_added: "2026-12-05"
+title: 'Diabetic Macrovascular Disease: Accelerated Atherosclerosis, CAD, and PAD'
+description: Cardiorenal mortality nexus, gut microbiota L-carnitine/TMAO atherogenesis, genetic biobank loci, and non-glycemic SGLT2 cardiorenal protection mechanisms.
+date_added: '2026-12-05'
 diabetes_subtypes:
-  - "Type 1"
-  - "Type 2"
+- Type 1
+- Type 2
 correlated_conditions:
-  - "Atherosclerotic Cardiovascular Disease"
-  - "Heart Failure"
-  - "Diabetic Kidney Disease"
-  - "Peripheral Arterial Disease"
+- Atherosclerotic Cardiovascular Disease
+- Heart Failure
+- Diabetic Kidney Disease
+- Peripheral Arterial Disease
 affected_systems:
-  - "Cardiovascular"
-  - "Metabolic"
-  - "Immune"
+- Cardiovascular
+- Metabolic
+- Immune
 plain_summary:
-  overview: "Diabetes speeds up plaque buildup in large arteries (atherosclerosis) and strains the heart muscle, raising risks of heart attack, stroke, heart failure, and poor leg circulation. Heart and kidney health are closely tied together—protecting one helps protect the other."
+  overview: Diabetes speeds up plaque buildup in large arteries (atherosclerosis) and strains the heart muscle, raising risks of heart attack, stroke, heart failure, and poor leg circulation. Heart and kidney health are closely tied together—protecting one helps protect the other.
   key_takeaways:
-    - "People with both Type 2 diabetes and kidney disease face higher risk from heart disease and heart failure than from reaching dialysis."
-    - "Clinical trials show SGLT2 inhibitors protect the heart and kidneys largely through pressure, oxygen, and fluid effects rather than blood sugar lowering alone."
-    - "Research in 2,595 cardiac patients showed gut bacteria convert red-meat L-carnitine into TMAO, a compound linked to clogged arteries when elevated."
-    - "Large biobank genetics (FinnGen, n=224,737) are pinpointing inherited variants that influence heart and metabolic risk."
+  - People with both Type 2 diabetes and kidney disease face higher risk from heart disease and heart failure than from reaching dialysis.
+  - Clinical trials show SGLT2 inhibitors protect the heart and kidneys largely through pressure, oxygen, and fluid effects rather than blood sugar lowering alone.
+  - Research in 2,595 cardiac patients showed gut bacteria convert red-meat L-carnitine into TMAO, a compound linked to clogged arteries when elevated.
+  - Large biobank genetics (FinnGen, n=224,737) are pinpointing inherited variants that influence heart and metabolic risk.
   everyday_terms:
-    - "diabetes heart disease"
-    - "clogged arteries and diabetes"
-    - "heart failure and diabetes"
-    - "poor circulation in legs PAD"
-    - "gut bacteria TMAO and heart risk"
+  - diabetes heart disease
+  - clogged arteries and diabetes
+  - heart failure and diabetes
+  - poor circulation in legs PAD
+  - gut bacteria TMAO and heart risk
 sources:
-  - title: "SGLT2 Inhibition for CKD and Cardiovascular Disease in Type 2 Diabetes: Report of a Scientific Workshop Sponsored by the National Kidney Foundation"
-    authors: "Tuttle KR, Brosius FC, Cavender MA, et al."
-    year: 2021
-    study_type: "Clinical Consensus Statement"
-    sample_or_scope: "National Kidney Foundation scientific workshop of >80 experts synthesizing EMPA-REG OUTCOME, CREDENCE, DAPA-HF, and hemodynamic mechanisms"
-    url_or_doi: "https://doi.org/10.2337/dbi20-0040"
-  - title: "Intestinal microbiota metabolism of L-carnitine, a nutrient in red meat, promotes atherosclerosis"
-    authors: "Koeth RA, Wang Z, Levison BS, et al."
-    year: 2013
-    study_type: "Observational / Cross-Sectional"
-    sample_or_scope: "n=2,595 GeneBank cardiac evaluation cohort plus human L-carnitine challenge tests (n=74) and murine mechanistic models"
-    url_or_doi: "https://doi.org/10.1038/nm.3145"
-  - title: "FinnGen provides genetic insights from a well-phenotyped isolated population"
-    authors: "Kurki MI, Karjalainen J, Palta P, et al."
-    year: 2023
-    study_type: "Observational / Cross-Sectional"
-    sample_or_scope: "n=224,737 genotyped Finnish biobank participants across 1,932 health-registry endpoints including cardiometabolic traits"
-    url_or_doi: "https://doi.org/10.1038/s41586-022-05473-8"
+- title: 'SGLT2 Inhibition for CKD and Cardiovascular Disease in Type 2 Diabetes: Report of a Scientific Workshop Sponsored by the National Kidney Foundation'
+  authors: Tuttle KR, Brosius FC, Cavender MA, et al.
+  year: 2021
+  study_type: Clinical Consensus Statement
+  sample_or_scope: National Kidney Foundation scientific workshop of >80 experts synthesizing EMPA-REG OUTCOME, CREDENCE, DAPA-HF, and hemodynamic mechanisms
+  url_or_doi: https://doi.org/10.2337/dbi20-0040
+- title: Intestinal microbiota metabolism of L-carnitine, a nutrient in red meat, promotes atherosclerosis
+  authors: Koeth RA, Wang Z, Levison BS, et al.
+  year: 2013
+  study_type: Observational / Cross-Sectional
+  sample_or_scope: n=2,595 GeneBank cardiac evaluation cohort plus human L-carnitine challenge tests (n=74) and murine mechanistic models
+  url_or_doi: https://doi.org/10.1038/nm.3145
+- title: FinnGen provides genetic insights from a well-phenotyped isolated population
+  authors: Kurki MI, Karjalainen J, Palta P, et al.
+  year: 2023
+  study_type: Observational / Cross-Sectional
+  sample_or_scope: n=224,737 genotyped Finnish biobank participants across 1,932 health-registry endpoints including cardiometabolic traits
+  url_or_doi: https://doi.org/10.1038/s41586-022-05473-8
 related_pages:
-  - "/subtypes/prediabetes-igt-ifg-progression/"
-  - "/mechanisms/beta-cell-dysfunction-dedifferentiation/"
-  - "/comorbidities/diabetic-kidney-disease/"
-  - "/comorbidities/diabetic-retinopathy/"
-  - "/comorbidities/diabetic-peripheral-neuropathy/"
+- /subtypes/prediabetes-igt-ifg-progression/
+- /mechanisms/beta-cell-dysfunction-dedifferentiation/
+- /comorbidities/diabetic-kidney-disease/
+- /comorbidities/diabetic-retinopathy/
+- /comorbidities/diabetic-peripheral-neuropathy/
+- /mechanisms/genetics-epigenetics-diabetes/
 ---
 
 ## The Cardiorenal–Atherosclerotic Nexus in Diabetes
