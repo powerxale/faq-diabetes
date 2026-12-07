@@ -6,8 +6,8 @@ on:
   pull_request:
     branches: [main]
   schedule:
-    # Twice-weekly regression verification (Mondays and Thursdays at 02:00 UTC)
-    - cron: '0 2 * * 1,4'
+    # Twice-weekly regression verification (Mondays and Thursdays at 02:11 UTC, off-minute to avoid top-of-hour queue congestion)
+    - cron: '11 2 * * 1,4'
   workflow_dispatch:
 
 permissions:
@@ -49,6 +49,7 @@ jobs:
 
       - name: Verify CSP meta tag, WASM policy, and HTTP security _headers artifact
         run: |
+          set -euo pipefail
           test -f dist/_headers
           grep -qi 'Content-Security-Policy:' dist/_headers
           grep -q 'http-equiv="content-security-policy"' dist/index.html
@@ -76,6 +77,7 @@ jobs:
 
       - name: Install locked backend and dev dependencies
         run: |
+          set -euo pipefail
           python -m pip install -r backend/requirements-dev.lock
           python -m pip install --no-deps -e ./backend
 
