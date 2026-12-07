@@ -228,8 +228,8 @@ class RateLimitedClient:
     def __init__(
         self,
         min_interval: float = 0.35,
-        timeout: float = 30.0,
-        max_retries: int = 3,
+        timeout: float | httpx.Timeout | None = None,
+        max_retries: int = 4,
     ) -> None:
         contact = os.environ.get("HARVESTER_CONTACT_EMAIL", "").strip()
         ua = "DiabetesLiteratureWikiHarvester/1.0"
@@ -239,8 +239,9 @@ class RateLimitedClient:
         self.min_interval = min_interval
         self.max_retries = max_retries
         self._last_request_ts = 0.0
+        effective_timeout = timeout if timeout is not None else httpx.Timeout(60.0, connect=15.0)
         self._client = httpx.Client(
-            timeout=timeout,
+            timeout=effective_timeout,
             follow_redirects=True,
             headers={"User-Agent": ua},
             event_hooks={"response": [_enforce_https_redirect]},
@@ -1154,33 +1155,43 @@ def main() -> int:
         return 0
 
     totals = {"saved": 0, "reused": 0, "skipped_no_xml": 0, "rejected": 0}
+    failed_topics = 0
     with RateLimitedClient() as http:
         epmc = EuropePMCClient(http)
         openalex = OpenAlexClient(http)
         crossref = CrossrefClient(http)
         for topic in selected_topics:
-            stats = harvest_topic(
-                topic,
-                epmc,
-                openalex,
-                crossref,
-                manifest,
-                RAW_DIR,
-                limit=args.limit,
-                open_access_only=open_access_only,
-                allow_preprints=args.allow_preprints,
-                dry_run=args.dry_run,
-            )
+            try:
+                stats = harvest_topic(
+                    topic,
+                    epmc,
+                    openalex,
+                    crossref,
+                    manifest,
+                    RAW_DIR,
+                    limit=args.limit,
+                    open_access_only=open_access_only,
+                    allow_preprints=args.allow_preprints,
+                    dry_run=args.dry_run,
+                )
+            except (httpx.HTTPError, ValueError) as exc:
+                failed_topics += 1
+                logger.warning("Topic %s failed (%s); continuing remaining topics.", topic.get("id"), exc)
+                continue
             for k in totals:
                 totals[k] += stats[k]
+            if not args.dry_run and stats["saved"] > 0:
+                save_manifest(MANIFEST_PATH, manifest)
 
     if not args.dry_run:
         save_manifest(MANIFEST_PATH, manifest)
 
     print(
-        f"\n[DONE] Topics={len(selected_topics)} | Saved={totals['saved']} | "
+        f"\n[DONE] Topics={len(selected_topics)} | Failed={failed_topics} | Saved={totals['saved']} | "
         f"Reused={totals['reused']} | Skipped(no XML)={totals['skipped_no_xml']} | Rejected={totals['rejected']}"
     )
+    if failed_topics == len(selected_topics) and totals["saved"] == 0:
+        return 1
     return 0
 
 

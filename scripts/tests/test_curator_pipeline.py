@@ -517,3 +517,38 @@ sources:
     assert any("Pure .md policy violation" in e for e in errors)
     assert any("Unsafe raw HTML" in e for e in errors)
     assert any("Non-HTTPS or unsafe markdown link scheme" in e for e in errors)
+
+
+def test_fetch_sources_main_continues_after_topic_timeout(monkeypatch, tmp_path):
+    """main() must continue harvesting remaining topics and save manifest if one topic times out."""
+    import httpx
+
+    raw_dir = tmp_path / "raw"
+    raw_dir.mkdir()
+    manifest_path = raw_dir / "manifest.json"
+    manifest_path.write_text('{"entries": {}}', encoding="utf-8")
+
+    t1 = _make_sample_topic(id="topic-one")
+    t2 = _make_sample_topic(id="topic-two")
+    monkeypatch.setattr(fetch_sources, "RAW_DIR", raw_dir)
+    monkeypatch.setattr(fetch_sources, "MANIFEST_PATH", manifest_path)
+    monkeypatch.setattr(fetch_sources, "load_taxonomy", lambda _: [t1, t2])
+
+    calls: list[str] = []
+
+    def fake_harvest(topic, *_args, **_kwargs):
+        calls.append(topic["id"])
+        if topic["id"] == "topic-one":
+            raise httpx.ReadTimeout("timed out")
+        return {"saved": 2, "reused": 0, "skipped_no_xml": 0, "rejected": 0}
+
+    saved_manifests: list[dict] = []
+    monkeypatch.setattr(fetch_sources, "harvest_topic", fake_harvest)
+    monkeypatch.setattr(fetch_sources, "save_manifest", lambda _p, m: saved_manifests.append(dict(m)))
+    monkeypatch.setattr(sys, "argv", ["fetch_sources.py", "--topic", "topic-one", "--topic", "topic-two"])
+
+    rc = fetch_sources.main()
+    assert rc == 0
+    assert calls == ["topic-one", "topic-two"]
+    assert len(saved_manifests) >= 1
+
