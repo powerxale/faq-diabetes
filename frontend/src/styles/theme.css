@@ -1,0 +1,451 @@
+/*
+ * Calm Editorial Health Journal Design System
+ * Unlayered overrides cleanly supersede Starlight's internal @layer starlight rules
+ * while keeping all assets 100% self-hosted ('self') with zero external requests.
+ */
+
+:root,
+::backdrop {
+  --wiki-font-serif: 'Newsreader Variable', 'Iowan Old Style', Georgia, serif;
+  --wiki-font-sans: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, sans-serif;
+
+  /* Starlight typography tokens */
+  --sl-font: var(--wiki-font-sans);
+  --sl-line-height: 1.68;
+  --sl-line-height-headings: 1.18;
+  --sl-content-width: 48rem;
+
+  /* Dark mode Starlight palette (slate-pine + mint-teal) */
+  --sl-color-white: #f5f9f7;
+  --sl-color-gray-1: #eaf0ed;
+  --sl-color-gray-2: #c8d4cf;
+  --sl-color-gray-3: #8da098;
+  --sl-color-gray-4: #4d5e58;
+  --sl-color-gray-5: #25322e;
+  --sl-color-gray-6: #17201d;
+  --sl-color-gray-7: #121816;
+  --sl-color-black: #0f1413;
+
+  --sl-color-accent-low: #123127;
+  --sl-color-accent: #2e9b77;
+  --sl-color-accent-high: #8ce0c2;
+
+  --sl-color-bg: #0f1413;
+  --sl-color-bg-nav: #131a18;
+  --sl-color-bg-sidebar: #121816;
+  --sl-color-bg-inline-code: #17201d;
+  --sl-color-bg-accent: #8ce0c2;
+  --sl-color-hairline-light: #202b27;
+  --sl-color-hairline: #1c2622;
+  --sl-color-hairline-shade: #222e2a;
+  --sl-color-text: #c8d4cf;
+  --sl-color-text-accent: #8ce0c2;
+  --sl-color-text-invert: #0b1612;
+
+  /* Semantic Editorial Tokens (Dark Mode) */
+  --wiki-canvas: #0f1413;
+  --wiki-surface: #151e1b;
+  --wiki-surface-subtle: #1a2521;
+  --wiki-surface-accent: rgba(46, 155, 119, 0.11);
+  --wiki-border: rgba(200, 212, 207, 0.14);
+  --wiki-border-strong: rgba(140, 224, 194, 0.34);
+
+  --wiki-ink: #f5f9f7;
+  --wiki-ink-2: #c8d4cf;
+  --wiki-ink-3: #8da098;
+
+  --wiki-accent-900: #0f3d2e;
+  --wiki-accent-600: #1e7a5c;
+  --wiki-accent-600-hover: #176249;
+  --wiki-accent-text: #8ce0c2;
+  --wiki-accent-100: rgba(46, 155, 119, 0.16);
+  --wiki-accent-200: rgba(140, 224, 194, 0.3);
+
+  /* Calm non-clinical warning tone (muted amber indicator) */
+  --wiki-warn-dot: #f59e0b;
+  --wiki-warn-text: #fcd34d;
+  --wiki-warn-bg: rgba(245, 158, 11, 0.08);
+  --wiki-warn-border: rgba(245, 158, 11, 0.28);
+
+  /* High-contrast emergency alert tones (strictly isolated from forest accent) */
+  --wiki-danger-text: #fecaca;
+  --wiki-danger-bg: rgba(220, 38, 38, 0.18);
+  --wiki-danger-border: #f87171;
+
+  /* Flat surfaces in dark mode (zero outer shadows) */
+  --wiki-shadow-1: none;
+  --wiki-shadow-2: none;
+
+  --wiki-radius-card: 16px;
+  --wiki-radius-control: 10px;
+  --wiki-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:root[data-theme='light'],
+[data-theme='light'] ::backdrop {
+  /* Light mode Starlight palette (airy stone + forest-teal) */
+  --sl-color-white: #141b18;
+  --sl-color-gray-1: #18201d;
+  --sl-color-gray-2: #333d39;
+  --sl-color-gray-3: #525e59;
+  --sl-color-gray-4: #87938e;
+  --sl-color-gray-5: #dce3df;
+  --sl-color-gray-6: #eef2f0;
+  --sl-color-gray-7: #f6f8f7;
+  --sl-color-black: #ffffff;
+
+  --sl-color-accent-low: #e6f3ee;
+  --sl-color-accent: #1a6b52;
+  --sl-color-accent-high: #0f3d2e;
+
+  --sl-color-bg: #fcfdfc;
+  --sl-color-bg-nav: #fcfdfc;
+  --sl-color-bg-sidebar: #f6f8f7;
+  --sl-color-bg-inline-code: #eef2f0;
+  --sl-color-bg-accent: #145943;
+  --sl-color-hairline-light: #e5ebe8;
+  --sl-color-hairline: #e5ebe8;
+  --sl-color-hairline-shade: #dce3df;
+  --sl-color-text: #333d39;
+  --sl-color-text-accent: #145943;
+  --sl-color-text-invert: #ffffff;
+
+  /* Semantic Editorial Tokens (Light Mode) */
+  --wiki-canvas: #fcfdfc;
+  --wiki-surface: #ffffff;
+  --wiki-surface-subtle: #f3f6f4;
+  --wiki-surface-accent: #f1f7f4;
+  --wiki-border: rgba(20, 27, 24, 0.1);
+  --wiki-border-strong: rgba(15, 61, 46, 0.28);
+
+  --wiki-ink: #141b18;
+  --wiki-ink-2: #333d39;
+  --wiki-ink-3: #56635d;
+
+  --wiki-accent-900: #0f3d2e;
+  --wiki-accent-600: #1a6b52;
+  --wiki-accent-600-hover: #13533f;
+  --wiki-accent-text: #0f3d2e;
+  --wiki-accent-100: #e6f3ee;
+  --wiki-accent-200: #b7ddd0;
+
+  --wiki-warn-dot: #b45309;
+  --wiki-warn-text: #92400e;
+  --wiki-warn-bg: #fbf8f1;
+  --wiki-warn-border: #e7d7b8;
+
+  --wiki-danger-text: #991b1b;
+  --wiki-danger-bg: #fef2f2;
+  --wiki-danger-border: #dc2626;
+
+  /* Soft, subtle outer elevation on light surfaces only */
+  --wiki-shadow-1: 0 1px 2px rgba(15, 30, 24, 0.04), 0 10px 26px -16px rgba(15, 30, 24, 0.08);
+  --wiki-shadow-2: 0 2px 4px rgba(15, 30, 24, 0.05), 0 18px 36px -20px rgba(15, 30, 24, 0.14);
+}
+
+/* Global typography & optical sizing */
+html {
+  font-family: var(--wiki-font-sans);
+  font-optical-sizing: auto;
+}
+
+body {
+  background-color: var(--sl-color-bg);
+  color: var(--sl-color-text);
+  overflow-x: clip;
+}
+
+/* Editorial serif headings */
+h1,
+.sl-markdown-content h2:not(:where(.not-content *)),
+.wiki-serif-title {
+  font-family: var(--wiki-font-serif);
+  font-weight: 400;
+  font-optical-sizing: auto;
+  letter-spacing: -0.015em;
+  line-height: 1.18;
+  text-wrap: balance;
+}
+
+.sl-markdown-content h2:not(:where(.not-content *)) {
+  font-size: clamp(1.45rem, 2.5vw, 1.85rem);
+  margin-top: 2.1rem;
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid var(--wiki-border);
+}
+
+.sl-markdown-content h3:not(:where(.not-content *)) {
+  font-family: var(--wiki-font-sans);
+  font-weight: 600;
+  font-size: clamp(1.1rem, 1.8vw, 1.25rem);
+  letter-spacing: -0.01em;
+}
+
+.sl-markdown-content p:not(:where(.not-content *)),
+.sl-markdown-content li:not(:where(.not-content *)) {
+  font-size: 1rem;
+  line-height: 1.68;
+  text-wrap: pretty;
+}
+
+.sl-markdown-content strong:not(:where(.not-content *)) {
+  font-weight: 600;
+  color: var(--wiki-ink);
+}
+
+.sl-markdown-content a:not(:where(.not-content *)) {
+  text-underline-offset: 0.18em;
+  text-decoration-thickness: 1px;
+}
+
+/* Mobile-safe tables and horizontal scroll containment */
+.sl-markdown-content table:not(:where(.not-content *)) {
+  display: block;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  max-width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.sl-markdown-content :is(th, td):not(:where(.not-content *)) {
+  font-size: 0.9rem;
+  line-height: 1.5;
+  padding: 0.65rem 0.85rem;
+}
+
+/* Starlight header & mobile drawer polish */
+header.header {
+  border-bottom: 1px solid var(--wiki-border);
+  backdrop-filter: blur(8px);
+}
+
+.sl-menu-button {
+  border: 1px solid var(--wiki-border) !important;
+  box-shadow: var(--wiki-shadow-1) !important;
+}
+
+.sidebar-pane a {
+  border-radius: 8px;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.sidebar-pane summary {
+  border-radius: 8px;
+  padding-block: 0.35rem;
+}
+
+/* Splash homepage container spacing so masthead + AI Guide fit cleanly on mobile */
+[data-has-hero] .content-panel {
+  padding-top: 1.1rem;
+}
+
+@media (min-width: 50rem) {
+  [data-has-hero] .content-panel {
+    padding-top: 2rem;
+  }
+}
+
+/* Raw catalog disclosure styling on /catalog/ */
+.raw-catalog-disclosure {
+  margin-top: 2.25rem;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  border: 1px solid var(--wiki-border);
+  border-radius: var(--wiki-radius-control);
+  background: var(--wiki-surface-subtle);
+}
+
+.raw-catalog-disclosure > summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 0.9rem 1.1rem;
+  min-height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--wiki-ink-2);
+}
+
+.raw-catalog-disclosure > summary::-webkit-details-marker {
+  display: none;
+}
+
+.raw-catalog-disclosure > summary::after {
+  content: '+';
+  font-size: 1.15rem;
+  font-weight: 400;
+  color: var(--wiki-ink-3);
+  flex-shrink: 0;
+}
+
+.raw-catalog-disclosure[open] > summary {
+  border-bottom: 1px solid var(--wiki-border);
+  color: var(--wiki-ink);
+}
+
+.raw-catalog-disclosure[open] > summary::after {
+  content: '−';
+}
+
+.raw-catalog-body {
+  padding: 1.15rem;
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: auto;
+  background: var(--wiki-surface);
+  border-radius: 0 0 var(--wiki-radius-control) var(--wiki-radius-control);
+}
+
+.raw-catalog-body h1 {
+  margin: 0 0 0.75rem;
+  font-size: 1.35rem;
+  line-height: 1.25;
+  overflow-wrap: break-word;
+}
+
+.raw-catalog-body h2 {
+  font-size: 1.15rem;
+  margin-top: 1.5rem;
+}
+
+.raw-catalog-body h3 {
+  font-size: 0.98rem;
+  margin-top: 1.25rem;
+  overflow-wrap: anywhere;
+}
+
+.raw-catalog-body p,
+.raw-catalog-body li {
+  font-size: 0.9rem;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.raw-catalog-body table {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border-collapse: collapse;
+  margin: 1rem 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.raw-catalog-body :is(th, td) {
+  padding: 0.55rem 0.75rem;
+  border-bottom: 1px solid var(--wiki-border);
+  font-size: 0.84rem;
+  line-height: 1.45;
+  text-align: start;
+  vertical-align: top;
+}
+
+.raw-catalog-body th {
+  font-weight: 600;
+  color: var(--wiki-ink);
+}
+
+.raw-catalog-body a {
+  color: var(--wiki-accent-text);
+  text-underline-offset: 0.18em;
+}
+
+/* Homepage archival methodology strip */
+.wiki-methodology {
+  margin-top: 2.5rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid var(--wiki-border);
+}
+
+.methodology-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  margin-bottom: 1rem;
+}
+
+.methodology-header h2 {
+  margin: 0;
+  font-family: var(--wiki-font-serif);
+  font-weight: 400;
+  font-size: clamp(1.25rem, 2.2vw, 1.48rem);
+  color: var(--wiki-ink);
+}
+
+.methodology-links {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  color: var(--wiki-ink-3);
+}
+
+.methodology-links a {
+  color: var(--wiki-accent-text);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.methodology-links a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.methodology-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+@media (min-width: 48rem) {
+  .methodology-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+}
+
+.methodology-item {
+  padding: 0.95rem 0;
+  border-top: 1px solid var(--wiki-border);
+}
+
+.methodology-item h3 {
+  margin: 0 0 0.35rem;
+  font-family: var(--wiki-font-sans);
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: var(--wiki-ink);
+}
+
+.methodology-item p {
+  margin: 0;
+  font-size: 0.86rem;
+  line-height: 1.55;
+  color: var(--wiki-ink-2);
+}
+
+/* Accessible focus outlines across interactive elements */
+:is(a, button, input, select, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--wiki-accent-600);
+  outline-offset: 2px;
+}
+
+/* Reduced-motion safeguard */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

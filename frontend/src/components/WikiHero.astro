@@ -1,0 +1,90 @@
+---
+import { getWikiCatalog } from '../lib/wikiCatalog';
+
+const { data } = Astro.locals.starlightRoute.entry;
+const tagline = data.hero?.tagline;
+const catalog = await getWikiCatalog();
+---
+
+<header class="wiki-hero not-content" data-pagefind-ignore>
+  <p class="wiki-hero-overline">Open-Access Diabetes Literature Archive</p>
+  <h1 id="_top" class="wiki-hero-title">
+    Plain-English guides to peer-reviewed <em>diabetes</em> research
+  </h1>
+  {tagline && <p class="wiki-hero-tagline">{tagline}</p>}
+  <div class="wiki-hero-meta" aria-label="Archive summary">
+    <span><strong>{catalog.totalArticles}</strong> curated guides</span>
+    <span class="meta-sep" aria-hidden="true">·</span>
+    <span><strong>{catalog.uniqueSourceCount}</strong> primary studies</span>
+    <span class="meta-sep" aria-hidden="true">·</span>
+    <span>Non-clinical educational reference</span>
+  </div>
+</header>
+
+<style>
+  .wiki-hero {
+    padding: 0.25rem 0 1rem;
+    border-bottom: 1px solid var(--wiki-border);
+  }
+
+  .wiki-hero-overline {
+    margin: 0 0 0.45rem;
+    font-size: 0.72rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--wiki-accent-text);
+  }
+
+  .wiki-hero-title {
+    margin: 0;
+    font-family: var(--wiki-font-serif);
+    font-weight: 400;
+    font-size: clamp(1.8rem, 4.6vw, 2.75rem);
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+    max-width: 22ch;
+    color: var(--wiki-ink);
+    text-wrap: balance;
+  }
+
+  .wiki-hero-title em {
+    font-style: italic;
+    color: var(--wiki-accent-text);
+  }
+
+  .wiki-hero-tagline {
+    margin: 0.6rem 0 0;
+    font-size: clamp(0.95rem, 1.8vw, 1.08rem);
+    line-height: 1.5;
+    max-width: 56ch;
+    color: var(--wiki-ink-2);
+    text-wrap: pretty;
+  }
+
+  .wiki-hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem 0.6rem;
+    margin-top: 0.85rem;
+    font-size: 0.82rem;
+    color: var(--wiki-ink-3);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .wiki-hero-meta strong {
+    font-weight: 500;
+    color: var(--wiki-ink);
+  }
+
+  .meta-sep {
+    opacity: 0.55;
+  }
+
+  @media (min-width: 50rem) {
+    .wiki-hero {
+      padding: 0.75rem 0 1.35rem;
+    }
+  }
+</style>

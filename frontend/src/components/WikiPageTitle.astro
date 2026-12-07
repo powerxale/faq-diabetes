@@ -1,0 +1,160 @@
+---
+import { buildCatalogUrl, getWikiCatalog, normalizeCanonicalSlug } from '../lib/wikiCatalog';
+
+const { entry } = Astro.locals.starlightRoute;
+const cleanId = entry.id.replace(/\.(md|mdx)$/i, '');
+const isCurated = /^(subtypes|mechanisms|comorbidities)\//.test(cleanId);
+const isCatalog = cleanId === 'catalog';
+
+const catalog = isCurated || isCatalog ? await getWikiCatalog() : null;
+const slug = isCurated ? normalizeCanonicalSlug(cleanId) : null;
+const article = slug && catalog ? catalog.bySlug.get(slug) ?? null : null;
+---
+
+{article ? (
+  <div class="wiki-page-header">
+    <nav class="wiki-breadcrumb not-content" aria-label="Article category" data-pagefind-ignore>
+      <a href="/catalog/">All Topics</a>
+      <span aria-hidden="true">/</span>
+      <a href={buildCatalogUrl({ category: article.category })}>{article.categoryLabel}</a>
+    </nav>
+    <h1 id="_top" class="wiki-page-title">{entry.data.title}</h1>
+    <div class="wiki-article-meta not-content" data-pagefind-ignore>
+      <div class="wiki-meta-chips">
+        {article.subtypes.map((subtype) => (
+          <a href={buildCatalogUrl({ subtype })} class="wiki-meta-pill is-accent">
+            {subtype}
+          </a>
+        ))}
+        {article.systems.slice(0, 4).map((system) => (
+          <a href={buildCatalogUrl({ system })} class="wiki-meta-pill">
+            {system}
+          </a>
+        ))}
+      </div>
+      <div class="wiki-meta-stats">
+        <span>{article.sourceCount} primary {article.sourceCount === 1 ? 'study' : 'studies'}</span>
+        <span aria-hidden="true">·</span>
+        <span>~{article.readingMinutes} min read</span>
+      </div>
+    </div>
+  </div>
+) : isCatalog && catalog ? (
+  <div class="wiki-page-header">
+    <p class="wiki-page-overline not-content" data-pagefind-ignore>Complete Directory</p>
+    <h1 id="_top" class="wiki-page-title">Topic Explorer</h1>
+    <p class="wiki-catalog-lead not-content" data-pagefind-ignore>
+      Browse {catalog.totalArticles} peer-reviewed diabetes guides across{' '}
+      {catalog.categoryCounts.subtypes} subtypes, {catalog.categoryCounts.mechanisms} mechanisms, and{' '}
+      {catalog.categoryCounts.comorbidities} complications ({catalog.uniqueSourceCount} unique primary studies).
+    </p>
+  </div>
+) : (
+  <h1 id="_top" class="wiki-page-title">{entry.data.title}</h1>
+)}
+
+<style>
+  .wiki-page-header {
+    margin-top: 0.35rem;
+  }
+
+  .wiki-breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem;
+    margin-bottom: 0.65rem;
+    font-size: 0.82rem;
+    color: var(--wiki-ink-3);
+  }
+
+  .wiki-breadcrumb a {
+    color: var(--wiki-accent-text);
+    text-decoration: none;
+    font-weight: 500;
+  }
+
+  .wiki-breadcrumb a:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .wiki-page-overline {
+    margin: 0 0 0.4rem;
+    font-size: 0.72rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--wiki-accent-text);
+  }
+
+  .wiki-page-title {
+    margin: 0.35rem 0 0;
+    font-family: var(--wiki-font-serif);
+    font-weight: 400;
+    font-size: clamp(1.75rem, 3.6vw, 2.45rem);
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+    color: var(--wiki-ink);
+    text-wrap: balance;
+  }
+
+  .wiki-catalog-lead {
+    margin: 0.6rem 0 0;
+    font-size: 0.96rem;
+    line-height: 1.55;
+    color: var(--wiki-ink-2);
+    max-width: 60ch;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .wiki-article-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.65rem 1rem;
+    margin-top: 0.9rem;
+  }
+
+  .wiki-meta-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .wiki-meta-pill {
+    display: inline-flex;
+    align-items: center;
+    min-height: 28px;
+    padding: 0.15rem 0.6rem;
+    border-radius: 999px;
+    border: 1px solid var(--wiki-border);
+    background: var(--wiki-surface-subtle);
+    color: var(--wiki-ink-2);
+    font-size: 0.76rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: border-color 150ms ease, background-color 150ms ease, color 150ms ease;
+  }
+
+  .wiki-meta-pill.is-accent {
+    background: var(--wiki-accent-100);
+    border-color: var(--wiki-accent-200);
+    color: var(--wiki-accent-text);
+  }
+
+  .wiki-meta-pill:hover {
+    border-color: var(--wiki-border-strong);
+    color: var(--wiki-accent-text);
+  }
+
+  .wiki-meta-stats {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.82rem;
+    color: var(--wiki-ink-3);
+    font-variant-numeric: tabular-nums;
+  }
+</style>

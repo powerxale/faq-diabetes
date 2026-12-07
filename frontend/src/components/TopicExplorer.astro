@@ -1,0 +1,819 @@
+---
+import { CATEGORY_META, CATEGORY_ORDER, getWikiCatalog } from '../lib/wikiCatalog';
+
+const catalog = await getWikiCatalog();
+const tabs = [
+  { id: 'all', label: 'All Topics', count: catalog.categoryCounts.all },
+  ...CATEGORY_ORDER.map((catId) => ({
+    id: catId,
+    label: CATEGORY_META[catId].shortLabel,
+    count: catalog.categoryCounts[catId],
+  })),
+];
+---
+
+<section class="topic-explorer not-content" data-role="topic-explorer" data-pagefind-ignore aria-label="Interactive Diabetes Topic Explorer">
+  <div class="explorer-toolbar">
+    <div class="explorer-tabs" role="group" aria-label="Filter by topic category">
+      {tabs.map((tab, idx) => (
+        <button
+          type="button"
+          class:list={['explorer-tab', { 'is-active': idx === 0 }]}
+          data-filter-category={tab.id}
+          aria-pressed={idx === 0 ? 'true' : 'false'}
+        >
+          <span>{tab.label}</span>
+          <span class="tab-count">{tab.count}</span>
+        </button>
+      ))}
+    </div>
+
+    <div class="explorer-search-row">
+      <div class="explorer-input-wrap">
+        <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8" />
+          <path d="m21 21-4.3-4.3" />
+        </svg>
+        <label class="sr-only" for="topic-explorer-search">Filter topics by keyword, symptom, or term</label>
+        <input
+          id="topic-explorer-search"
+          type="search"
+          data-role="filter-input"
+          placeholder="Filter by keyword or symptom (e.g., Type 1.5, tingling feet, A1c)..."
+          maxlength="80"
+          autocomplete="off"
+        />
+        <button type="button" class="clear-input-btn" data-role="clear-input" hidden aria-label="Clear search filter">
+          Clear
+        </button>
+      </div>
+
+      <button
+        type="button"
+        class="facet-toggle-btn"
+        data-role="facet-toggle"
+        aria-expanded="false"
+        aria-controls="explorer-facet-panel"
+      >
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 6h18" />
+          <path d="M7 12h10" />
+          <path d="M10 18h4" />
+        </svg>
+        <span>Filter by Type or Organ</span>
+        <span class="active-facet-badge" data-role="active-count" hidden>0</span>
+      </button>
+    </div>
+
+    <div id="explorer-facet-panel" class="explorer-facet-panel" data-role="facet-panel" hidden>
+      <div class="facet-group">
+        <p class="facet-label">Diabetes Subtype</p>
+        <div class="facet-chips">
+          {catalog.subtypes.map((st) => (
+            <button
+              type="button"
+              class="facet-chip"
+              data-filter-subtype={st.name}
+              aria-pressed="false"
+            >
+              <span>{st.name}</span>
+              <span class="chip-count">{st.count}</span>
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div class="facet-group">
+        <p class="facet-label">Affected Body System</p>
+        <div class="facet-chips">
+          {catalog.systems.map((sys) => (
+            <button
+              type="button"
+              class="facet-chip"
+              data-filter-system={sys.name}
+              aria-pressed="false"
+            >
+              <span>{sys.name}</span>
+              <span class="chip-count">{sys.count}</span>
+            </button>
+          ))}
+        </div>
+      </div>
+    </div>
+
+    <div class="explorer-status-row">
+      <p class="result-count" data-role="result-count" aria-live="polite">
+        Showing {catalog.totalArticles} of {catalog.totalArticles} topics
+      </p>
+      <button type="button" class="reset-link-btn" data-role="reset-filters" hidden>
+        Reset filters
+      </button>
+    </div>
+  </div>
+
+  <div class="explorer-grid" data-role="card-grid">
+    {catalog.articles.map((article) => (
+      <a
+        href={article.slug}
+        class="topic-card"
+        data-category={article.category}
+        data-subtypes={`|${article.subtypes.join('|')}|`}
+        data-systems={`|${article.systems.join('|')}|`}
+        data-search={article.searchBlob}
+      >
+        <div class="topic-card-top">
+          <span class="topic-card-cat">{article.shortCategoryLabel}</span>
+          <span class="topic-card-studies">
+            {article.sourceCount} {article.sourceCount === 1 ? 'study' : 'studies'}
+          </span>
+        </div>
+        <h2 class="topic-card-title">{article.title}</h2>
+        <p class="topic-card-overview">{article.overview}</p>
+        <div class="topic-card-footer">
+          <div class="topic-card-tags">
+            {article.subtypes.slice(0, 2).map((st) => (
+              <span class="card-tag is-accent">{st}</span>
+            ))}
+            {article.systems.slice(0, 2).map((sys) => (
+              <span class="card-tag">{sys}</span>
+            ))}
+          </div>
+          <span class="card-arrow" aria-hidden="true">→</span>
+        </div>
+      </a>
+    ))}
+  </div>
+
+  <div class="explorer-empty" data-role="empty-state" hidden>
+    <div class="empty-icon" aria-hidden="true">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z" />
+        <path d="M8 7h8" />
+        <path d="M8 11h5" />
+      </svg>
+    </div>
+    <h3>No matching topics found</h3>
+    <p>
+      Try clearing one of your active filters, searching with a broader everyday term, or asking the AI Guide on the home page.
+    </p>
+    <div class="empty-actions">
+      <button type="button" class="empty-reset-btn" data-role="empty-reset">Reset all filters</button>
+      <a href="/" class="empty-home-link">Ask the AI Guide →</a>
+    </div>
+  </div>
+</section>
+
+<script>
+  const CONTROL_AND_INVISIBLE_RE = /[\u00ad\u200b-\u200f\u202a-\u202e\u2060-\u206f\ufeff\x00-\x1f\x7f]/g;
+
+  function sanitizeSearchInput(raw: string): string {
+    return raw
+      .normalize('NFKC')
+      .replace(CONTROL_AND_INVISIBLE_RE, '')
+      .trim()
+      .slice(0, 80);
+  }
+
+  function setupExplorer(root: HTMLElement): void {
+    if (root.getAttribute('data-initialized') === 'true') return;
+    root.setAttribute('data-initialized', 'true');
+
+    const categoryButtons = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-filter-category]'));
+    const subtypeButtons = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-filter-subtype]'));
+    const systemButtons = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-filter-system]'));
+    const cards = Array.from(root.querySelectorAll<HTMLAnchorElement>('.topic-card'));
+
+    const searchInput = root.querySelector<HTMLInputElement>('[data-role="filter-input"]');
+    const clearInputBtn = root.querySelector<HTMLButtonElement>('[data-role="clear-input"]');
+    const facetToggleBtn = root.querySelector<HTMLButtonElement>('[data-role="facet-toggle"]');
+    const facetPanel = root.querySelector<HTMLElement>('[data-role="facet-panel"]');
+    const activeCountBadge = root.querySelector<HTMLElement>('[data-role="active-count"]');
+    const resultCountEl = root.querySelector<HTMLElement>('[data-role="result-count"]');
+    const resetBtn = root.querySelector<HTMLButtonElement>('[data-role="reset-filters"]');
+    const emptyStateEl = root.querySelector<HTMLElement>('[data-role="empty-state"]');
+    const emptyResetBtn = root.querySelector<HTMLButtonElement>('[data-role="empty-reset"]');
+
+    if (!searchInput || !resultCountEl || !emptyStateEl) return;
+
+    const validCategories = new Set<string>(
+      categoryButtons.map((btn) => btn.dataset.filterCategory || '').filter(Boolean)
+    );
+    const validSubtypes = new Set<string>(
+      subtypeButtons.map((btn) => btn.dataset.filterSubtype || '').filter(Boolean)
+    );
+    const validSystems = new Set<string>(
+      systemButtons.map((btn) => btn.dataset.filterSystem || '').filter(Boolean)
+    );
+
+    let activeCategory = 'all';
+    let activeSubtype = '';
+    let activeSystem = '';
+    let activeQuery = '';
+
+    const params = new URLSearchParams(window.location.search);
+    const initialCat = (params.get('category') || '').trim();
+    const initialSubtype = (params.get('subtype') || '').trim();
+    const initialSystem = (params.get('system') || '').trim();
+    const initialQ = sanitizeSearchInput(params.get('q') || '');
+
+    if (validCategories.has(initialCat)) activeCategory = initialCat;
+    if (validSubtypes.has(initialSubtype)) activeSubtype = initialSubtype;
+    if (validSystems.has(initialSystem)) activeSystem = initialSystem;
+    if (initialQ) {
+      activeQuery = initialQ;
+      searchInput.value = initialQ;
+    }
+
+    if ((activeSubtype || activeSystem) && facetPanel && facetToggleBtn) {
+      facetPanel.hidden = false;
+      facetToggleBtn.setAttribute('aria-expanded', 'true');
+    }
+
+    const syncUrl = () => {
+      const nextUrl = new URL(window.location.href);
+      const nextParams = new URLSearchParams();
+      if (activeCategory !== 'all') nextParams.set('category', activeCategory);
+      if (activeSubtype) nextParams.set('subtype', activeSubtype);
+      if (activeSystem) nextParams.set('system', activeSystem);
+      if (activeQuery) nextParams.set('q', activeQuery);
+      nextUrl.search = nextParams.toString();
+      window.history.replaceState(null, '', nextUrl.pathname + nextUrl.search);
+    };
+
+    const applyFilters = (shouldSyncUrl: boolean) => {
+      const tokens = activeQuery.toLowerCase().split(/\s+/).filter(Boolean);
+      let visibleCount = 0;
+
+      for (const card of cards) {
+        const cardCat = card.dataset.category || '';
+        const cardSubtypes = card.dataset.subtypes || '';
+        const cardSystems = card.dataset.systems || '';
+        const cardSearch = card.dataset.search || '';
+
+        const matchCat = activeCategory === 'all' || cardCat === activeCategory;
+        const matchSub = !activeSubtype || cardSubtypes.includes(`|${activeSubtype}|`);
+        const matchSys = !activeSystem || cardSystems.includes(`|${activeSystem}|`);
+        const matchQ = tokens.length === 0 || tokens.every((tok) => cardSearch.includes(tok));
+
+        const visible = matchCat && matchSub && matchSys && matchQ;
+        card.hidden = !visible;
+        if (visible) visibleCount += 1;
+      }
+
+      for (const btn of categoryButtons) {
+        const isCurrent = (btn.dataset.filterCategory || '') === activeCategory;
+        btn.classList.toggle('is-active', isCurrent);
+        btn.setAttribute('aria-pressed', isCurrent ? 'true' : 'false');
+      }
+
+      for (const btn of subtypeButtons) {
+        const isCurrent = (btn.dataset.filterSubtype || '') === activeSubtype;
+        btn.classList.toggle('is-active', isCurrent);
+        btn.setAttribute('aria-pressed', isCurrent ? 'true' : 'false');
+      }
+
+      for (const btn of systemButtons) {
+        const isCurrent = (btn.dataset.filterSystem || '') === activeSystem;
+        btn.classList.toggle('is-active', isCurrent);
+        btn.setAttribute('aria-pressed', isCurrent ? 'true' : 'false');
+      }
+
+      const facetCount = (activeSubtype ? 1 : 0) + (activeSystem ? 1 : 0);
+      if (activeCountBadge) {
+        activeCountBadge.hidden = facetCount === 0;
+        activeCountBadge.textContent = String(facetCount);
+      }
+
+      const hasAnyFilter = activeCategory !== 'all' || facetCount > 0 || activeQuery.length > 0;
+      if (resetBtn) resetBtn.hidden = !hasAnyFilter;
+      if (clearInputBtn) clearInputBtn.hidden = searchInput.value.length === 0;
+
+      resultCountEl.textContent = `Showing ${visibleCount} of ${cards.length} topics`;
+      emptyStateEl.hidden = visibleCount > 0;
+
+      if (shouldSyncUrl) {
+        syncUrl();
+      }
+    };
+
+    const resetAllFilters = () => {
+      activeCategory = 'all';
+      activeSubtype = '';
+      activeSystem = '';
+      activeQuery = '';
+      searchInput.value = '';
+      applyFilters(true);
+    };
+
+    for (const btn of categoryButtons) {
+      btn.addEventListener('click', () => {
+        const cat = btn.dataset.filterCategory || 'all';
+        activeCategory = validCategories.has(cat) ? cat : 'all';
+        applyFilters(true);
+      });
+    }
+
+    for (const btn of subtypeButtons) {
+      btn.addEventListener('click', () => {
+        const val = btn.dataset.filterSubtype || '';
+        if (!validSubtypes.has(val)) return;
+        activeSubtype = activeSubtype === val ? '' : val;
+        applyFilters(true);
+      });
+    }
+
+    for (const btn of systemButtons) {
+      btn.addEventListener('click', () => {
+        const val = btn.dataset.filterSystem || '';
+        if (!validSystems.has(val)) return;
+        activeSystem = activeSystem === val ? '' : val;
+        applyFilters(true);
+      });
+    }
+
+    searchInput.addEventListener('input', () => {
+      activeQuery = sanitizeSearchInput(searchInput.value);
+      applyFilters(true);
+    });
+
+    clearInputBtn?.addEventListener('click', () => {
+      searchInput.value = '';
+      activeQuery = '';
+      applyFilters(true);
+      searchInput.focus();
+    });
+
+    facetToggleBtn?.addEventListener('click', () => {
+      if (!facetPanel) return;
+      const nextOpen = facetPanel.hidden;
+      facetPanel.hidden = !nextOpen;
+      facetToggleBtn.setAttribute('aria-expanded', nextOpen ? 'true' : 'false');
+    });
+
+    resetBtn?.addEventListener('click', resetAllFilters);
+    emptyResetBtn?.addEventListener('click', resetAllFilters);
+
+    applyFilters(false);
+  }
+
+  function initTopicExplorers(): void {
+    document.querySelectorAll<HTMLElement>('[data-role="topic-explorer"]').forEach(setupExplorer);
+  }
+
+  initTopicExplorers();
+  document.addEventListener('astro:page-load', initTopicExplorers);
+</script>
+
+<style>
+  [hidden] {
+    display: none !important;
+  }
+
+  .topic-explorer {
+    margin: 1.25rem 0 0;
+  }
+
+  .explorer-toolbar {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .explorer-tabs {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    overflow-x: auto;
+    padding-bottom: 0.25rem;
+    scrollbar-width: none;
+    border-bottom: 1px solid var(--wiki-border);
+  }
+
+  .explorer-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .explorer-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    min-height: 44px;
+    padding: 0.5rem 0.85rem;
+    border: none;
+    border-bottom: 2px solid transparent;
+    background: transparent;
+    color: var(--wiki-ink-3);
+    font-family: var(--wiki-font-sans);
+    font-size: 0.9rem;
+    font-weight: 500;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: color 150ms ease, border-color 150ms ease;
+  }
+
+  .explorer-tab:hover {
+    color: var(--wiki-ink);
+  }
+
+  .explorer-tab.is-active {
+    color: var(--wiki-ink);
+    border-bottom-color: var(--wiki-accent-600);
+  }
+
+  .tab-count {
+    font-size: 0.78rem;
+    color: var(--wiki-ink-3);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .explorer-search-row {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+
+  @media (min-width: 44rem) {
+    .explorer-search-row {
+      flex-direction: row;
+      align-items: stretch;
+    }
+  }
+
+  .explorer-input-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+    flex: 1;
+    min-width: 0;
+    border: 1px solid var(--wiki-border);
+    border-radius: var(--wiki-radius-control);
+    background: var(--wiki-surface);
+    padding-inline: 0.8rem 0.5rem;
+    min-height: 46px;
+    transition: border-color 150ms ease;
+  }
+
+  .explorer-input-wrap:focus-within {
+    border-color: var(--wiki-accent-600);
+  }
+
+  .search-icon {
+    flex-shrink: 0;
+    color: var(--wiki-ink-3);
+    margin-right: 0.55rem;
+  }
+
+  .explorer-input-wrap input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    background: transparent;
+    color: var(--wiki-ink);
+    font-family: var(--wiki-font-sans);
+    font-size: 0.94rem;
+    padding: 0.55rem 0.25rem;
+    outline: none;
+  }
+
+  .explorer-input-wrap input::placeholder {
+    color: var(--wiki-ink-3);
+  }
+
+  .clear-input-btn {
+    border: none;
+    background: var(--wiki-surface-subtle);
+    color: var(--wiki-ink-2);
+    border-radius: 6px;
+    padding: 0.3rem 0.6rem;
+    font-size: 0.78rem;
+    font-weight: 500;
+    cursor: pointer;
+    min-height: 32px;
+  }
+
+  .facet-toggle-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 46px;
+    padding: 0.5rem 0.95rem;
+    border: 1px solid var(--wiki-border);
+    border-radius: var(--wiki-radius-control);
+    background: var(--wiki-surface);
+    color: var(--wiki-ink-2);
+    font-family: var(--wiki-font-sans);
+    font-size: 0.88rem;
+    font-weight: 500;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: border-color 150ms ease, background-color 150ms ease, color 150ms ease;
+  }
+
+  .facet-toggle-btn:hover,
+  .facet-toggle-btn[aria-expanded='true'] {
+    border-color: var(--wiki-border-strong);
+    color: var(--wiki-accent-text);
+    background: var(--wiki-surface-accent);
+  }
+
+  .active-facet-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 20px;
+    height: 20px;
+    padding-inline: 0.35rem;
+    border-radius: 999px;
+    background: var(--wiki-accent-600);
+    color: #ffffff;
+    font-size: 0.72rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .explorer-facet-panel {
+    padding: 1rem 1.1rem;
+    border: 1px solid var(--wiki-border);
+    border-radius: var(--wiki-radius-control);
+    background: var(--wiki-surface-subtle);
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .facet-label {
+    margin: 0 0 0.5rem;
+    font-size: 0.74rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: var(--wiki-ink-3);
+  }
+
+  .facet-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  .facet-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 40px;
+    padding: 0.35rem 0.78rem;
+    border-radius: 999px;
+    border: 1px solid var(--wiki-border);
+    background: var(--wiki-surface);
+    color: var(--wiki-ink-2);
+    font-family: var(--wiki-font-sans);
+    font-size: 0.83rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+  }
+
+  .facet-chip:hover {
+    border-color: var(--wiki-border-strong);
+    color: var(--wiki-ink);
+  }
+
+  .facet-chip.is-active {
+    background: var(--wiki-accent-600);
+    border-color: var(--wiki-accent-600);
+    color: #ffffff;
+  }
+
+  .facet-chip.is-active .chip-count {
+    color: rgba(255, 255, 255, 0.82);
+  }
+
+  .chip-count {
+    font-size: 0.74rem;
+    color: var(--wiki-ink-3);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .explorer-status-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+  }
+
+  .result-count {
+    margin: 0;
+    font-size: 0.84rem;
+    color: var(--wiki-ink-3);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .reset-link-btn {
+    border: none;
+    background: transparent;
+    padding: 0.25rem 0;
+    font-size: 0.84rem;
+    font-weight: 500;
+    color: var(--wiki-accent-text);
+    cursor: pointer;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .explorer-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.95rem;
+  }
+
+  @media (min-width: 44rem) {
+    .explorer-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.1rem;
+    }
+  }
+
+  .topic-card {
+    display: flex;
+    flex-direction: column;
+    padding: 1.15rem 1.2rem;
+    border-radius: var(--wiki-radius-card);
+    border: 1px solid var(--wiki-border);
+    background: var(--wiki-surface);
+    box-shadow: var(--wiki-shadow-1);
+    text-decoration: none;
+    color: inherit;
+    transition: transform 200ms var(--wiki-ease-out), box-shadow 200ms var(--wiki-ease-out), border-color 180ms ease;
+  }
+
+  @media (hover: hover) {
+    .topic-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--wiki-shadow-2);
+      border-color: var(--wiki-border-strong);
+    }
+  }
+
+  .topic-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 0.45rem;
+  }
+
+  .topic-card-cat {
+    font-size: 0.72rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: var(--wiki-accent-text);
+  }
+
+  .topic-card-studies {
+    font-size: 0.78rem;
+    color: var(--wiki-ink-3);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .topic-card-title {
+    margin: 0 0 0.45rem;
+    font-family: var(--wiki-font-sans);
+    font-size: 1.02rem;
+    font-weight: 500;
+    line-height: 1.35;
+    letter-spacing: -0.005em;
+    color: var(--wiki-ink);
+  }
+
+  .topic-card-overview {
+    margin: 0 0 0.9rem;
+    font-size: 0.88rem;
+    line-height: 1.52;
+    color: var(--wiki-ink-2);
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .topic-card-footer {
+    margin-top: auto;
+    padding-top: 0.7rem;
+    border-top: 1px solid var(--wiki-border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .topic-card-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+
+  .card-tag {
+    display: inline-block;
+    padding: 0.14rem 0.5rem;
+    border-radius: 999px;
+    background: var(--wiki-surface-subtle);
+    color: var(--wiki-ink-3);
+    font-size: 0.74rem;
+    font-weight: 500;
+  }
+
+  .card-tag.is-accent {
+    background: var(--wiki-accent-100);
+    color: var(--wiki-accent-text);
+  }
+
+  .card-arrow {
+    color: var(--wiki-accent-text);
+    font-size: 0.95rem;
+    flex-shrink: 0;
+    transition: transform 180ms ease;
+  }
+
+  @media (hover: hover) {
+    .topic-card:hover .card-arrow {
+      transform: translateX(2px);
+    }
+  }
+
+  .explorer-empty {
+    margin: 2rem 0;
+    padding: 2.5rem 1.25rem;
+    border: 1px solid var(--wiki-border);
+    border-radius: var(--wiki-radius-card);
+    background: var(--wiki-surface);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .empty-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--wiki-surface-subtle);
+    color: var(--wiki-ink-3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 0.85rem;
+  }
+
+  .explorer-empty h3 {
+    margin: 0 0 0.45rem;
+    font-family: var(--wiki-font-serif);
+    font-size: 1.35rem;
+    font-weight: 400;
+    color: var(--wiki-ink);
+  }
+
+  .explorer-empty p {
+    margin: 0 0 1.15rem;
+    max-width: 44ch;
+    font-size: 0.92rem;
+    line-height: 1.55;
+    color: var(--wiki-ink-2);
+  }
+
+  .empty-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem 1.25rem;
+  }
+
+  .empty-reset-btn {
+    min-height: 42px;
+    padding: 0.5rem 1rem;
+    border-radius: var(--wiki-radius-control);
+    border: 1px solid var(--wiki-border);
+    background: var(--wiki-surface-subtle);
+    color: var(--wiki-ink);
+    font-family: var(--wiki-font-sans);
+    font-size: 0.88rem;
+    font-weight: 500;
+    cursor: pointer;
+  }
+
+  .empty-home-link {
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: var(--wiki-accent-text);
+    text-decoration: none;
+  }
+
+  .empty-home-link:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+</style>

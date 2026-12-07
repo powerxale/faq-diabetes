@@ -16,8 +16,7 @@ const takeaways = Array.isArray(summary.key_takeaways) ? summary.key_takeaways :
 
 <section class="plain-summary-card not-content" aria-label="In Plain English Summary">
   <div class="plain-summary-header">
-    <span class="plain-summary-badge">In Plain English</span>
-    <span class="plain-summary-subtitle">Quick Guide</span>
+    <span class="plain-summary-overline">In Plain English · Quick Guide</span>
   </div>
   <p class="plain-summary-overview">{summary.overview}</p>
   {takeaways.length > 0 && (
@@ -31,86 +30,74 @@ const takeaways = Array.isArray(summary.key_takeaways) ? summary.key_takeaways :
     </div>
   )}
   <p class="plain-summary-footer">
-    Detailed scientific breakdown and primary studies follow below.
+    Detailed pathophysiology and primary peer-reviewed citations follow below.
   </p>
 </section>
 
 <style>
   .plain-summary-card {
-    margin: 1.25rem 0;
-    padding: 1.15rem 1.35rem;
-    border-radius: 10px;
-    border: 1px solid var(--sl-color-green, #16a34a);
-    background: var(--sl-color-green-low, rgba(22, 163, 74, 0.08));
-    color: var(--sl-color-text, #1e293b);
-  }
-
-  :global([data-theme='dark']) .plain-summary-card {
-    background: rgba(22, 163, 74, 0.12);
-    border-color: var(--sl-color-green-high, #22c55e);
+    margin: 1rem 0;
+    padding: 1.15rem 1.25rem;
+    border-radius: var(--wiki-radius-card);
+    border: 1px solid var(--wiki-accent-200);
+    background: var(--wiki-surface-accent);
+    box-shadow: var(--wiki-shadow-1);
+    color: var(--wiki-ink-2);
   }
 
   .plain-summary-header {
     display: flex;
     align-items: center;
-    gap: 0.6rem;
-    margin-bottom: 0.65rem;
+    gap: 0.5rem;
+    margin-bottom: 0.55rem;
   }
 
-  .plain-summary-badge {
-    font-size: 0.78rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    padding: 0.2rem 0.6rem;
-    border-radius: 999px;
-    background: var(--sl-color-green, #16a34a);
-    color: #ffffff;
-  }
-
-  .plain-summary-subtitle {
-    font-size: 0.85rem;
+  .plain-summary-overline {
+    font-size: 0.74rem;
     font-weight: 600;
-    color: var(--sl-color-green-high, #15803d);
-  }
-
-  :global([data-theme='dark']) .plain-summary-subtitle {
-    color: var(--sl-color-green-high, #86efac);
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: var(--wiki-accent-text);
   }
 
   .plain-summary-overview {
-    margin: 0 0 0.85rem;
+    margin: 0 0 0.9rem;
     font-size: 0.98rem;
-    line-height: 1.55;
+    line-height: 1.58;
+    color: var(--wiki-ink);
   }
 
   .plain-summary-takeaways h3 {
-    margin: 0 0 0.4rem;
-    font-size: 0.88rem;
+    margin: 0 0 0.45rem;
+    font-family: var(--wiki-font-sans);
+    font-size: 0.76rem;
+    font-weight: 600;
     text-transform: uppercase;
-    letter-spacing: 0.04em;
-    color: var(--sl-color-gray-2, #475569);
-  }
-
-  :global([data-theme='dark']) .plain-summary-takeaways h3 {
-    color: var(--sl-color-gray-2, #cbd5e1);
+    letter-spacing: 0.06em;
+    color: var(--wiki-ink-3);
   }
 
   .plain-summary-takeaways ul {
     margin: 0;
-    padding-left: 1.25rem;
+    padding-left: 1.15rem;
     font-size: 0.92rem;
-    line-height: 1.5;
+    line-height: 1.55;
+    color: var(--wiki-ink-2);
   }
 
   .plain-summary-takeaways li {
-    margin-bottom: 0.35rem;
+    margin-bottom: 0.4rem;
+  }
+
+  .plain-summary-takeaways li::marker {
+    color: var(--wiki-accent-600);
   }
 
   .plain-summary-footer {
-    margin: 0.75rem 0 0;
+    margin: 0.8rem 0 0;
+    padding-top: 0.65rem;
+    border-top: 1px solid var(--wiki-border);
     font-size: 0.8rem;
-    font-style: italic;
-    color: var(--sl-color-gray-3, #64748b);
+    color: var(--wiki-ink-3);
   }
 </style>

@@ -2,60 +2,48 @@
 title: "Diabetes Literature Wiki & AI Librarian"
 description: "Clear, evidence-backed answers to everyday questions about diabetes types, how diabetes affects the body, and related health conditions."
 template: splash
+tableOfContents: false
 hero:
-  tagline: "Plain-English answers to complex diabetes questions—grounded in peer-reviewed medical studies."
-  actions:
-    - text: "Browse All Topics"
-      link: /catalog/
-      icon: right-arrow
-      variant: primary
-    - text: "Curation Log"
-      link: /log/
-      icon: open-book
-      variant: secondary
+  tagline: "Clear plain-English takeaways paired with peer-reviewed clinical studies, mechanisms, and DOIs."
 ---
 
 import DisclaimerBanner from '../../components/DisclaimerBanner.astro';
 import LibrarianChat from '../../components/LibrarianChat.astro';
-import { Card, CardGrid } from '@astrojs/starlight/components';
+import HomeTopicHubs from '../../components/HomeTopicHubs.astro';
 
-<DisclaimerBanner />
+<DisclaimerBanner compact />
 
 <LibrarianChat />
 
-## Explore by Topic
+<HomeTopicHubs />
 
-<CardGrid stagger>
-  <Card title="Types of Diabetes" icon="document">
-    Clear guides explaining Type 1, Type 2, prediabetes, gestational diabetes, and adult-onset Type 1.5 (LADA)—including why they behave differently.
-    <br/>
-    👉 **Start here:** [What is Type 1.5 (LADA)?](/subtypes/lada-pathophysiology/)
-  </Card>
-
-  <Card title="How Blood Sugar & Insulin Work" icon="puzzle">
-    Everyday explanations of insulin resistance, overworked beta cells, A1c vs. continuous glucose monitors, and why daily blood sugar swings matter.
-    <br/>
-    👉 **Start here:** [Why Blood Sugar Swings Matter](/mechanisms/glycemic-variability-endothelium/)
-  </Card>
-
-  <Card title="Eyes, Kidneys, Nerves & Related Conditions" icon="random">
-    How diabetes interacts with the eyes, kidneys, heart, nerves, thyroid, and celiac disease—plus what studies show about reducing long-term strain.
-    <br/>
-    👉 **Start here:** [Thyroid & Celiac Overlap](/comorbidities/autoimmune-thyroid-celiac-overlap/)
-  </Card>
-
-  <Card title="Complete Topic Directory" icon="list-format">
-    Browse every curated article in one place, complete with plain-language summaries and direct links to the underlying clinical studies.
-    <br/>
-    👉 **Browse:** [Master Catalog Index](/catalog/)
-  </Card>
-</CardGrid>
-
----
-
-## Archival Methodology & Non-Clinical Notice
-
-This repository operates under the **Karpathy `llm-wiki`** architecture:
-1. **Deterministic Grounding:** The AI Librarian retrieves content solely from verified, curated Markdown pages in this archive without ungrounded hallucination.
-2. **Explicit Attribution:** Every finding is cited with primary study design (RCT, Cohort, Meta-Analysis), publication year, cohort size, and persistent DOIs.
-3. **Strict Non-Clinical Boundary:** This platform does not provide diagnostic directives or drug dosing calculations.
+<section class="wiki-methodology not-content" aria-label="Archival Methodology and Non-Clinical Boundary">
+  <div class="methodology-header">
+    <h2>Archival Methodology &amp; Non-Clinical Boundary</h2>
+    <div class="methodology-links">
+      <a href="/catalog/">Topic Explorer</a>
+      <span aria-hidden="true">·</span>
+      <a href="/log/">Curation Log</a>
+    </div>
+  </div>
+  <div class="methodology-grid">
+    <div class="methodology-item">
+      <h3>Deterministic Grounding</h3>
+      <p>
+        The AI Guide routes and synthesizes strictly from verified Markdown entries in this archive without ungrounded memory.
+      </p>
+    </div>
+    <div class="methodology-item">
+      <h3>Explicit Study Attribution</h3>
+      <p>
+        Findings cite primary study design (RCT, Prospective Cohort, Meta-Analysis), year, sample size, and persistent HTTPS DOIs.
+      </p>
+    </div>
+    <div class="methodology-item">
+      <h3>Strict Non-Clinical Scope</h3>
+      <p>
+        Educational scientific reference only—never diagnostic triage, personalized medical advice, or drug dosing directives.
+      </p>
+    </div>
+  </div>
+</section>

@@ -4,19 +4,41 @@ import DisclaimerBanner from './DisclaimerBanner.astro';
 import PlainSummaryCard from './PlainSummaryCard.astro';
 import LibrarianChat from './LibrarianChat.astro';
 import SourceCard from './SourceCard.astro';
+import TopicExplorer from './TopicExplorer.astro';
+import RelatedArticles from './RelatedArticles.astro';
 
 const { entry } = Astro.locals.starlightRoute;
-const isCuratedArticle = /^(subtypes|mechanisms|comorbidities)\//.test(entry.id);
 const cleanId = entry.id.replace(/\.(md|mdx)$/i, '');
+const isCuratedArticle = /^(subtypes|mechanisms|comorbidities)\//.test(cleanId);
+const isCatalogPage = cleanId === 'catalog';
 const articleSlug = `/${cleanId}/`;
 const plainSummary = entry.data.plain_summary;
 const sources = entry.data.sources ?? [];
+const relatedPages = entry.data.related_pages ?? [];
 ---
 
 <Default>
-  {isCuratedArticle && <DisclaimerBanner />}
-  {isCuratedArticle && plainSummary && <PlainSummaryCard summary={plainSummary} />}
-  {isCuratedArticle && <LibrarianChat compact articleSlug={articleSlug} articleTitle={entry.data.title} />}
-  <slot />
-  {isCuratedArticle && sources.length > 0 && <SourceCard sources={sources} />}
+  {isCuratedArticle && (
+    <>
+      <DisclaimerBanner compact />
+      {plainSummary && <PlainSummaryCard summary={plainSummary} />}
+      <LibrarianChat compact collapsible articleSlug={articleSlug} articleTitle={entry.data.title} />
+      <slot />
+      {sources.length > 0 && <SourceCard sources={sources} />}
+      {relatedPages.length > 0 && <RelatedArticles slugs={relatedPages} />}
+    </>
+  )}
+  {isCatalogPage && (
+    <>
+      <DisclaimerBanner compact />
+      <TopicExplorer />
+      <details class="raw-catalog-disclosure not-content" data-pagefind-ignore>
+        <summary>View machine-readable catalog table &amp; detailed index</summary>
+        <div class="raw-catalog-body sl-markdown-content">
+          <slot />
+        </div>
+      </details>
+    </>
+  )}
+  {!isCuratedArticle && !isCatalogPage && <slot />}
 </Default>

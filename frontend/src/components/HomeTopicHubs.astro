@@ -1,0 +1,305 @@
+---
+import { CATEGORY_META, CATEGORY_ORDER, buildCatalogUrl, getWikiCatalog } from '../lib/wikiCatalog';
+import type { WikiArticleItem } from '../lib/wikiCatalog';
+
+const catalog = await getWikiCatalog();
+
+const sections = CATEGORY_ORDER.map((catId) => {
+  const meta = CATEGORY_META[catId];
+  const inCat = catalog.articles.filter((a) => a.category === catId);
+  const picks: WikiArticleItem[] = [];
+  for (const slug of meta.featuredSlugs) {
+    const found = catalog.bySlug.get(slug);
+    if (found && !picks.some((p) => p.slug === found.slug)) {
+      picks.push(found);
+    }
+  }
+  for (const item of inCat) {
+    if (picks.length >= 3) break;
+    if (!picks.some((p) => p.slug === item.slug)) {
+      picks.push(item);
+    }
+  }
+  return {
+    meta,
+    count: inCat.length,
+    picks,
+  };
+});
+---
+
+<section class="home-hubs not-content" data-pagefind-ignore aria-label="Explore Diabetes Topics">
+  {sections.map((section) => (
+    <div class="hub-section">
+      <div class="hub-header">
+        <div>
+          <div class="hub-title-row">
+            <h2 class="hub-title">{section.meta.homeTitle}</h2>
+            <span class="hub-count">{section.count} guides</span>
+          </div>
+          <p class="hub-desc">{section.meta.description}</p>
+        </div>
+        <a href={buildCatalogUrl({ category: section.meta.id })} class="hub-view-all">
+          <span>Browse all {section.count} {section.meta.shortLabel.toLowerCase()}</span>
+          <span class="arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+
+      <div class="hub-cards">
+        {section.picks.map((article) => (
+          <a href={article.slug} class="hub-card">
+            <div class="hub-card-meta">
+              <span>{article.subtypes[0] || section.meta.shortLabel}</span>
+              <span>{article.sourceCount} studies</span>
+            </div>
+            <h3 class="hub-card-title">{article.title}</h3>
+            <p class="hub-card-overview">{article.overview}</p>
+            <span class="hub-card-cta">
+              Read guide <span aria-hidden="true">→</span>
+            </span>
+          </a>
+        ))}
+      </div>
+    </div>
+  ))}
+
+  <div class="systems-strip">
+    <div class="systems-header">
+      <h2 class="systems-title">Explore by Body System</h2>
+      <a href="/catalog/" class="hub-view-all">
+        <span>Open full Topic Explorer</span>
+        <span class="arrow" aria-hidden="true">→</span>
+      </a>
+    </div>
+    <div class="systems-pills">
+      {catalog.systems.map((sys) => (
+        <a href={buildCatalogUrl({ system: sys.name })} class="system-pill">
+          <span>{sys.name}</span>
+          <span class="pill-count">{sys.count}</span>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .home-hubs {
+    margin: 2.25rem 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+  }
+
+  .hub-section {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .hub-header {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--wiki-border);
+  }
+
+  @media (min-width: 48rem) {
+    .hub-header {
+      flex-direction: row;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+  }
+
+  .hub-title-row {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+  }
+
+  .hub-title {
+    margin: 0;
+    font-family: var(--wiki-font-serif);
+    font-weight: 400;
+    font-size: clamp(1.38rem, 2.5vw, 1.72rem);
+    line-height: 1.2;
+    letter-spacing: -0.012em;
+    color: var(--wiki-ink);
+  }
+
+  .hub-count {
+    font-size: 0.82rem;
+    color: var(--wiki-ink-3);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .hub-desc {
+    margin: 0.35rem 0 0;
+    font-size: 0.92rem;
+    line-height: 1.5;
+    color: var(--wiki-ink-2);
+    max-width: 58ch;
+  }
+
+  .hub-view-all {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.86rem;
+    font-weight: 500;
+    color: var(--wiki-accent-text);
+    text-decoration: none;
+    white-space: nowrap;
+    flex-shrink: 0;
+    min-height: 36px;
+  }
+
+  .hub-view-all:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .hub-view-all .arrow {
+    transition: transform 160ms ease;
+  }
+
+  @media (hover: hover) {
+    .hub-view-all:hover .arrow {
+      transform: translateX(2px);
+    }
+  }
+
+  .hub-cards {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.9rem;
+  }
+
+  @media (min-width: 48rem) {
+    .hub-cards {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+    }
+  }
+
+  .hub-card {
+    display: flex;
+    flex-direction: column;
+    padding: 1.1rem 1.15rem;
+    border-radius: var(--wiki-radius-card);
+    border: 1px solid var(--wiki-border);
+    background: var(--wiki-surface);
+    box-shadow: var(--wiki-shadow-1);
+    text-decoration: none;
+    color: inherit;
+    transition: transform 200ms var(--wiki-ease-out), box-shadow 200ms var(--wiki-ease-out), border-color 180ms ease;
+  }
+
+  @media (hover: hover) {
+    .hub-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--wiki-shadow-2);
+      border-color: var(--wiki-border-strong);
+    }
+  }
+
+  .hub-card-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.4rem;
+    font-size: 0.74rem;
+    font-weight: 500;
+    color: var(--wiki-ink-3);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .hub-card-title {
+    margin: 0 0 0.45rem;
+    font-family: var(--wiki-font-sans);
+    font-size: 0.98rem;
+    font-weight: 500;
+    line-height: 1.35;
+    color: var(--wiki-ink);
+  }
+
+  .hub-card-overview {
+    margin: 0 0 0.85rem;
+    font-size: 0.86rem;
+    line-height: 1.5;
+    color: var(--wiki-ink-2);
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .hub-card-cta {
+    margin-top: auto;
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--wiki-accent-text);
+  }
+
+  .systems-strip {
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--wiki-border);
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+  }
+
+  .systems-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+  }
+
+  .systems-title {
+    margin: 0;
+    font-family: var(--wiki-font-serif);
+    font-weight: 400;
+    font-size: clamp(1.25rem, 2.2vw, 1.5rem);
+    color: var(--wiki-ink);
+  }
+
+  .systems-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  .system-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 38px;
+    padding: 0.3rem 0.78rem;
+    border-radius: 999px;
+    border: 1px solid var(--wiki-border);
+    background: var(--wiki-surface);
+    color: var(--wiki-ink-2);
+    font-size: 0.84rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: border-color 150ms ease, background-color 150ms ease, color 150ms ease;
+  }
+
+  .system-pill:hover {
+    border-color: var(--wiki-border-strong);
+    background: var(--wiki-surface-accent);
+    color: var(--wiki-accent-text);
+  }
+
+  .pill-count {
+    font-size: 0.75rem;
+    color: var(--wiki-ink-3);
+    font-variant-numeric: tabular-nums;
+  }
+</style>
