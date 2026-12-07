@@ -63,6 +63,7 @@ related_pages:
 - /mechanisms/hba1c-cgm-biomarkers/
 - /comorbidities/acute-crises-dka-hhs/
 - /comorbidities/diabetic-kidney-disease/
+- /comorbidities/diabetic-cardiomyopathy-heart-failure/
 ---
 
 ## Pathophysiological Overview

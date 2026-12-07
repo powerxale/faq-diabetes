@@ -176,3 +176,23 @@ This document records chronological curation events, including `INGEST`, `LINT`,
   - `raw/2019-supplementation-with-akkermansia-muciniphila-in-overweight-and-obes.md`
   - `raw/2017-the-mechanisms-of-action-of-metformin.md`
   - `raw/2020-management-of-latent-autoimmune-diabetes-in-adults-a-consensus-stat.md`
+
+---
+
+### [2026-12-07 19:54] INGEST: Automated `raw/` Pipeline (9 source(s))
+- **Operation:** Automated `OPERATION 1: INGEST` (deterministic-fallback)
+- **Curator:** Automated Pipeline (`scripts/auto_ingest.py`)
+- **Files Created:**
+  - `comorbidities/autonomic-neuropathy-gastroparesis.md`
+  - `comorbidities/diabetic-cardiomyopathy-heart-failure.md`
+  - `mechanisms/exercise-nutrition-circadian.md`
+- **Raw Sources Marked Ingested:**
+  - `raw/2013-standards-of-medical-care-in-diabetes-2013.md`
+  - `raw/2010-diabetic-neuropathies-update-on-definitions-diagnostic-criteria-est.md`
+  - `raw/2009-standards-of-medical-care-in-diabetes-2009.md`
+  - `raw/2022-ferroptosis-is-essential-for-diabetic-cardiomyopathy-and-is-prevent.md`
+  - `raw/2022-pathophysiology-and-treatment-of-diabetic-cardiomyopathy-and-heart.md`
+  - `raw/2022-endothelial-dysfunction-and-diabetic-cardiomyopathy.md`
+  - `raw/2023-reactive-oxygen-species-toxicity-oxidative-stress-and-antioxidants.md`
+  - `raw/2020-muscle-organ-crosstalk-the-emerging-roles-of-myokines.md`
+  - `raw/2022-aging-and-aging-related-diseases-from-molecular-mechanisms-to-inter.md`

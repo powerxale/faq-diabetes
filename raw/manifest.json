@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-07T19:43:37Z",
+  "updated_at": "2026-12-07T19:54:36Z",
   "entries": {
     "10.2337/dc21-1752": {
       "doi": "10.2337/dc21-1752",
@@ -517,7 +517,8 @@
         "/mechanisms/incretin-axis-glp1-gip-glucagon/",
         "/mechanisms/islet-autoantibodies-c-peptide/",
         "/mechanisms/metformin-insulin-mechanisms/",
-        "/subtypes/type-3c-pancreatogenic-diabetes/"
+        "/subtypes/type-3c-pancreatogenic-diabetes/",
+        "/comorbidities/autonomic-neuropathy-gastroparesis/"
       ],
       "ingested_at": "2026-12-05T10:16:09Z"
     },
@@ -616,7 +617,8 @@
       "ingested_into_slugs": [
         "/mechanisms/beta-cell-dysfunction-dedifferentiation/",
         "/mechanisms/age-rage-polyol-pathways/",
-        "/mechanisms/lipotoxicity-ectopic-fat/"
+        "/mechanisms/lipotoxicity-ectopic-fat/",
+        "/mechanisms/exercise-nutrition-circadian/"
       ],
       "ingested_at": "2026-12-05T10:16:14Z"
     },
@@ -1207,7 +1209,8 @@
       "ingest_status": "ingested",
       "ingested_into_slugs": [
         "/subtypes/type-3c-pancreatogenic-diabetes/",
-        "/mechanisms/age-rage-polyol-pathways/"
+        "/mechanisms/age-rage-polyol-pathways/",
+        "/comorbidities/autonomic-neuropathy-gastroparesis/"
       ]
     },
     "10.1038/s41591-019-0495-2": {
@@ -1785,8 +1788,10 @@
       "topic_ids": [
         "exercise-nutrition-circadian-physiology"
       ],
-      "ingest_status": "pending",
-      "ingested_into_slugs": []
+      "ingest_status": "ingested",
+      "ingested_into_slugs": [
+        "/mechanisms/exercise-nutrition-circadian/"
+      ]
     },
     "10.1038/s41392-022-01251-0": {
       "doi": "10.1038/s41392-022-01251-0",
@@ -1805,8 +1810,10 @@
       "topic_ids": [
         "exercise-nutrition-circadian-physiology"
       ],
-      "ingest_status": "pending",
-      "ingested_into_slugs": []
+      "ingest_status": "ingested",
+      "ingested_into_slugs": [
+        "/mechanisms/exercise-nutrition-circadian/"
+      ]
     },
     "10.2337/dc09-s013": {
       "doi": "10.2337/dc09-s013",
@@ -1825,8 +1832,10 @@
       "topic_ids": [
         "diabetic-autonomic-neuropathy-gastroparesis"
       ],
-      "ingest_status": "pending",
-      "ingested_into_slugs": []
+      "ingest_status": "ingested",
+      "ingested_into_slugs": [
+        "/comorbidities/autonomic-neuropathy-gastroparesis/"
+      ]
     },
     "10.1016/j.apsb.2021.10.005": {
       "doi": "10.1016/j.apsb.2021.10.005",
@@ -1845,8 +1854,10 @@
       "topic_ids": [
         "diabetic-cardiomyopathy-heart-failure"
       ],
-      "ingest_status": "pending",
-      "ingested_into_slugs": []
+      "ingest_status": "ingested",
+      "ingested_into_slugs": [
+        "/comorbidities/diabetic-cardiomyopathy-heart-failure/"
+      ]
     },
     "10.3390/ijms23073587": {
       "doi": "10.3390/ijms23073587",
@@ -1865,8 +1876,10 @@
       "topic_ids": [
         "diabetic-cardiomyopathy-heart-failure"
       ],
-      "ingest_status": "pending",
-      "ingested_into_slugs": []
+      "ingest_status": "ingested",
+      "ingested_into_slugs": [
+        "/comorbidities/diabetic-cardiomyopathy-heart-failure/"
+      ]
     },
     "10.3389/fendo.2022.851941": {
       "doi": "10.3389/fendo.2022.851941",
@@ -1885,8 +1898,10 @@
       "topic_ids": [
         "diabetic-cardiomyopathy-heart-failure"
       ],
-      "ingest_status": "pending",
-      "ingested_into_slugs": []
+      "ingest_status": "ingested",
+      "ingested_into_slugs": [
+        "/comorbidities/diabetic-cardiomyopathy-heart-failure/"
+      ]
     }
   }
 }

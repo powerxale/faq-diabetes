@@ -53,6 +53,7 @@ related_pages:
 - /comorbidities/diabetic-peripheral-neuropathy/
 - /comorbidities/cardiovascular-atherosclerosis/
 - /mechanisms/age-rage-polyol-pathways/
+- /comorbidities/autonomic-neuropathy-gastroparesis/
 ---
 
 ## Neurovascular Unit (NVU) Pathophysiology

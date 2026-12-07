@@ -57,6 +57,7 @@ related_pages:
 - /mechanisms/insulin-signaling-and-resistance/
 - /subtypes/prediabetes-igt-ifg-progression/
 - /subtypes/type-2-phenotypes-heterogeneity/
+- /mechanisms/exercise-nutrition-circadian/
 ---
 
 ## Pathophysiological Overview

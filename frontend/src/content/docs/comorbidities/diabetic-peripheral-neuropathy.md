@@ -1,57 +1,58 @@
 ---
-title: "Diabetic Peripheral Neuropathy (DPN): Axonal, Schwann Cell, and Microvascular Injury"
-description: "Distal symmetric polyneuropathy classification, T1D vs. T2D glycemic trial divergence, painful neuropathy epidemiology, and hypertriglyceridemia-driven sural nerve fiber loss."
-date_added: "2026-12-05"
+title: 'Diabetic Peripheral Neuropathy (DPN): Axonal, Schwann Cell, and Microvascular Injury'
+description: Distal symmetric polyneuropathy classification, T1D vs. T2D glycemic trial divergence, painful neuropathy epidemiology, and hypertriglyceridemia-driven sural nerve fiber loss.
+date_added: '2026-12-05'
 diabetes_subtypes:
-  - "Type 1"
-  - "Type 2"
+- Type 1
+- Type 2
 correlated_conditions:
-  - "Painful Diabetic Neuropathy"
-  - "Peripheral Arterial Disease"
-  - "Diabetic Foot Ulceration"
-  - "Hypertriglyceridemia"
+- Painful Diabetic Neuropathy
+- Peripheral Arterial Disease
+- Diabetic Foot Ulceration
+- Hypertriglyceridemia
 affected_systems:
-  - "Nervous"
-  - "Cardiovascular"
-  - "Metabolic"
+- Nervous
+- Cardiovascular
+- Metabolic
 plain_summary:
-  overview: "Diabetic peripheral neuropathy is damage to the nerves outside the brain and spinal cord—most often affecting the feet and legs. It can cause tingling, burning pain, or quiet numbness that raises the risk of unnoticed foot injuries."
+  overview: Diabetic peripheral neuropathy is damage to the nerves outside the brain and spinal cord—most often affecting the feet and legs. It can cause tingling, burning pain, or quiet numbness that raises the risk of unnoticed foot injuries.
   key_takeaways:
-    - "Up to half of people with diabetic nerve damage feel no pain at all, making numbness easy to miss without foot checks."
-    - "In a U.K. study of 15,692 adults, 26% of people with normal basic reflex/vibration exams still reported painful small-fiber nerve symptoms."
-    - "Tight blood sugar control dramatically cut nerve damage by 78% in Type 1 diabetes (DCCT/EDIC), but reduced it by only 5%–9% in Type 2 trials."
-    - "A biopsy study of 427 participants found high blood triglycerides—not A1c alone—predicted faster loss of nerve fibers in Type 2 diabetes."
+  - Up to half of people with diabetic nerve damage feel no pain at all, making numbness easy to miss without foot checks.
+  - In a U.K. study of 15,692 adults, 26% of people with normal basic reflex/vibration exams still reported painful small-fiber nerve symptoms.
+  - Tight blood sugar control dramatically cut nerve damage by 78% in Type 1 diabetes (DCCT/EDIC), but reduced it by only 5%–9% in Type 2 trials.
+  - A biopsy study of 427 participants found high blood triglycerides—not A1c alone—predicted faster loss of nerve fibers in Type 2 diabetes.
   everyday_terms:
-    - "tingling feet diabetes"
-    - "numb toes and nerve pain"
-    - "diabetic neuropathy"
-    - "burning feet at night"
-    - "foot ulcers and nerve damage"
-    - "triglycerides and nerve loss"
+  - tingling feet diabetes
+  - numb toes and nerve pain
+  - diabetic neuropathy
+  - burning feet at night
+  - foot ulcers and nerve damage
+  - triglycerides and nerve loss
 sources:
-  - title: "Diabetic Neuropathy: A Position Statement by the American Diabetes Association"
-    authors: "Pop-Busui R, Boulton AJ, Feldman EL, et al."
-    year: 2017
-    study_type: "Clinical Consensus Statement"
-    sample_or_scope: "ADA position statement synthesizing DCCT/EDIC, ACCORD, BARI 2D, and Steno-2 neuropathy evidence"
-    url_or_doi: "https://doi.org/10.2337/dc16-2042"
-  - title: "Prevalence and characteristics of painful diabetic neuropathy in a large community-based diabetic population in the U.K."
-    authors: "Abbott CA, Malik RA, van Ross ER, et al."
-    year: 2011
-    study_type: "Observational / Cross-Sectional"
-    sample_or_scope: "n=15,692 community-based adults with diabetes in northwest England (NWDFCS)"
-    url_or_doi: "https://doi.org/10.2337/dc11-1108"
-  - title: "Elevated triglycerides correlate with progression of diabetic neuropathy"
-    authors: "Wiggin TD, Sullivan KA, Pop-Busui R, et al."
-    year: 2009
-    study_type: "Prospective Cohort Study"
-    sample_or_scope: "n=427 diabetic neuropathy trial participants with paired 52-week sural nerve biopsies (n=208 matched progressing vs. nonprogressing)"
-    url_or_doi: "https://doi.org/10.2337/db08-1771"
+- title: 'Diabetic Neuropathy: A Position Statement by the American Diabetes Association'
+  authors: Pop-Busui R, Boulton AJ, Feldman EL, et al.
+  year: 2017
+  study_type: Clinical Consensus Statement
+  sample_or_scope: ADA position statement synthesizing DCCT/EDIC, ACCORD, BARI 2D, and Steno-2 neuropathy evidence
+  url_or_doi: https://doi.org/10.2337/dc16-2042
+- title: Prevalence and characteristics of painful diabetic neuropathy in a large community-based diabetic population in the U.K.
+  authors: Abbott CA, Malik RA, van Ross ER, et al.
+  year: 2011
+  study_type: Observational / Cross-Sectional
+  sample_or_scope: n=15,692 community-based adults with diabetes in northwest England (NWDFCS)
+  url_or_doi: https://doi.org/10.2337/dc11-1108
+- title: Elevated triglycerides correlate with progression of diabetic neuropathy
+  authors: Wiggin TD, Sullivan KA, Pop-Busui R, et al.
+  year: 2009
+  study_type: Prospective Cohort Study
+  sample_or_scope: n=427 diabetic neuropathy trial participants with paired 52-week sural nerve biopsies (n=208 matched progressing vs. nonprogressing)
+  url_or_doi: https://doi.org/10.2337/db08-1771
 related_pages:
-  - "/subtypes/prediabetes-igt-ifg-progression/"
-  - "/mechanisms/glycemic-variability-endothelium/"
-  - "/comorbidities/diabetic-retinopathy/"
-  - "/comorbidities/cardiovascular-atherosclerosis/"
+- /subtypes/prediabetes-igt-ifg-progression/
+- /mechanisms/glycemic-variability-endothelium/
+- /comorbidities/diabetic-retinopathy/
+- /comorbidities/cardiovascular-atherosclerosis/
+- /comorbidities/autonomic-neuropathy-gastroparesis/
 ---
 
 ## Classification & Clinical Burden of Diabetic Neuropathies

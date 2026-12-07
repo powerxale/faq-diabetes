@@ -66,6 +66,7 @@ related_pages:
 - /comorbidities/cardiovascular-atherosclerosis/
 - /comorbidities/acute-crises-dka-hhs/
 - /mechanisms/sglt2-incretin-pharmacology/
+- /comorbidities/diabetic-cardiomyopathy-heart-failure/
 ---
 
 ## Epidemiology & Pathophysiological Trajectories
