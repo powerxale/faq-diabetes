@@ -7,9 +7,6 @@ diabetes_subtypes:
 - Prediabetes
 correlated_conditions:
 - Lipotoxicity, Ceramides, DAG, and Ectopic Fat in Metabolic Dysfunction
-- Lipotoxicity, Ceramides, DAG, and Ectopic Fat in Metabolic Dysfunction
-- Lipotoxicity, Ceramides, DAG, and Ectopic Fat in Metabolic Dysfunction
-- Lipotoxicity, Ceramides, DAG, and Ectopic Fat in Metabolic Dysfunction
 affected_systems:
 - Metabolic
 - Hepatic
@@ -50,6 +47,12 @@ sources:
   study_type: Pathophysiology Review
   sample_or_scope: Peer-reviewed publication (Molecular metabolism, PMC6812410, full_text_oa)
   url_or_doi: https://doi.org/10.1016/j.molmet.2019.09.010
+- title: 'Reactive oxygen species, toxicity, oxidative stress, and antioxidants: chronic diseases and aging'
+  authors: Jomova K, Raptova R, Alomar SY, et al.
+  year: 2023
+  study_type: Pathophysiology Review
+  sample_or_scope: Peer-reviewed publication (Archives of toxicology, PMC10475008, full_text_oa)
+  url_or_doi: https://doi.org/10.1007/s00204-023-03562-9
 related_pages:
 - /mechanisms/insulin-signaling-and-resistance/
 - /subtypes/prediabetes-igt-ifg-progression/
@@ -106,3 +109,13 @@ Major conclusions
 Since its discovery, GLP-1 has emerged as a pleiotropic hormone with a myriad of metabolic functions that go well beyond its classical identification as an incretin hormone. The numerous beneficial effects of GLP-1 render this hormone an interesting candidate for the development of pharmacotherapies to treat obesity, diabetes, and neurodegenerative disorders
 
 **Detailed Review & Mechanistic...
+
+## Newly Integrated Literature Evidence
+
+### Reactive oxygen species, toxicity, oxidative stress, and antioxidants: chronic diseases and aging (2023)
+
+- **Attribution:** Jomova K, Raptova R, Alomar SY, et al. (2023), *Pathophysiology Review* — Peer-reviewed publication (Archives of toxicology, PMC10475008, full_text_oa) ([DOI / Source](https://doi.org/10.1007/s00204-023-03562-9)).
+
+**Abstract:**
+Abstract
+A physiological level of oxygen/nitrogen free radicals and non-radical reactive species (collectively known as ROS/RNS) is termed oxidative eustress or “good stress” and is characterized by low to mild levels of oxidants involved in the regulation of various biochemical transformations such as carboxylation, hydroxylation, peroxidation, or modulation of signal transduction pathways such as Nuclear factor-κB (NF-κB), Mitogen-activated protein kinase (MAPK) cascade, phosphoinositide-3-kinase, nuclear factor erythroid 2–related factor 2 (Nrf2) and other processes. Increased levels of ROS/RNS, generated from both endogenous (mitochondria, NADPH oxidases) and/or exogenous sources (radiation, certain drugs, foods, cigarette smoking, pollution) result in a harmful condition termed oxidative stress (“bad stress”). Although it is widely accepted, that many chronic diseases are multifactorial in origin, they share oxidative stress as a common denominator. Here we review the importance of oxidative stress and the mechanisms through which oxidative stress contributes to the pathological states of an organism. Attention is focused on the chemistry of ROS and RNS (e.g. superoxide radical, hydrogen peroxide, hydroxyl radicals, peroxyl radicals, nitric oxide, peroxynitrite), and their role in oxidative damage of DNA, proteins, and membrane lipids. Quantitative and...

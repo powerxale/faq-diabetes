@@ -55,6 +55,7 @@ related_pages:
 - /comorbidities/cardiovascular-atherosclerosis/
 - /mechanisms/genetics-epigenetics-diabetes/
 - /mechanisms/islet-autoantibodies-c-peptide/
+- /mechanisms/metformin-insulin-mechanisms/
 ---
 
 ## Genetic Susceptibility and Islet Vulnerability

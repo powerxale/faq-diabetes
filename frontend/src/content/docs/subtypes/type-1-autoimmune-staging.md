@@ -52,6 +52,12 @@ sources:
   study_type: Pathophysiology Review
   sample_or_scope: Peer-reviewed publication (Diabetes care, PMC5321245, full_text_oa)
   url_or_doi: https://doi.org/10.2337/dc15-1419
+- title: 'Management of Latent Autoimmune Diabetes in Adults: A Consensus Statement From an International Expert Panel'
+  authors: Buzzetti R, Tuomi T, Mauricio D, et al.
+  year: 2020
+  study_type: Clinical Consensus Statement
+  sample_or_scope: Peer-reviewed publication (Diabetes, PMC7809717, full_text_oa)
+  url_or_doi: https://doi.org/10.2337/dbi20-0017
 related_pages:
 - /subtypes/lada-pathophysiology/
 - /mechanisms/beta-cell-dysfunction-dedifferentiation/
@@ -120,3 +126,13 @@ Insights from prospective, longitudinal studies of individuals at risk for devel
 
 **Study Design, Methods & Cohort:**
 The increasing incidence and prevalence of type 1 diabetes (–), the daily burden and challenges of living with type 1 diabetes with poor daily glucose and metabolic control (,), and the significant morbidity and premature mortality of the disease (,,) have catalyzed approaches to prevent progression and onset of...
+
+## Newly Integrated Literature Evidence
+
+### Management of Latent Autoimmune Diabetes in Adults: A Consensus Statement From an International Expert Panel (2020)
+
+- **Attribution:** Buzzetti R, Tuomi T, Mauricio D, et al. (2020), *Clinical Consensus Statement* — Peer-reviewed publication (Diabetes, PMC7809717, full_text_oa) ([DOI / Source](https://doi.org/10.2337/dbi20-0017)).
+
+**Abstract:**
+Abstract
+A substantial proportion of patients with adult-onset diabetes share features of both type 1 diabetes (T1D) and type 2 diabetes (T2D). These individuals, at diagnosis, clinically resemble T2D patients by not requiring insulin treatment, yet they have immunogenetic markers associated with T1D. Such a slowly evolving form of autoimmune diabetes, described as latent autoimmune diabetes of adults (LADA), accounts for 2–12% of all patients with adult-onset diabetes, though they show considerable variability according to their demographics and mode of ascertainment. While therapeutic strategies aim for metabolic control and preservation of residual insulin secretory capacity, endotype heterogeneity within LADA implies a personalized approach to treatment. Faced with a paucity of large-scale clinical trials in LADA, an expert panel reviewed data and delineated one therapeutic approach. Building on the 2020 American Diabetes Association (ADA)/European Association for the Study of Diabetes (EASD) consensus for T2D and heterogeneity within autoimmune diabetes, we propose “deviations” for LADA from those guidelines. Within LADA, C-peptide values, proxy for β-cell function, drive therapeutic decisions. Three broad categories of random C-peptide levels were introduced by the panel: 1) C-peptide levels $< 0.3$ nmol/L: a multiple-insulin regimen recommended as for T1D; 2)...
