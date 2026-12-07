@@ -20,12 +20,13 @@ Built on a hybrid **Karpathy `llm-wiki`** architecture: an immutable, machine-cu
 
 ## ✨ Key Capabilities
 
-- **Plain-Language Accessibility Layer:**
-  - Every curated article opens with an **"In Plain English"** quick-guide card (`PlainSummaryCard.astro`, backed by structured `plain_summary` frontmatter) before the full peer-reviewed breakdown.
-  - The AI Guide defaults to **Plain Language** (`mode: "simple"`)—leading with a direct takeaway, defining medical terms on first use, and citing studies naturally—with a one-click toggle to **Research Detail** (`mode: "research"`).
-- **Natural-Language Routing & Page-Scoped Assistant:**
+- **Calm Editorial & Mobile-First Reading Experience:**
+  - Built with self-hosted **Newsreader** and **Inter** variable typography (`font-src 'self'`), a forest-teal single-accent palette across Light and Dark modes, mobile-scrollable tables/KaTeX equations, category breadcrumbs, and **Continue Reading** cards (`RelatedArticles.astro`).
+  - Curated articles stay readable immediately on mobile: a slim non-clinical disclaimer and **"In Plain English"** quick-guide card (`PlainSummaryCard.astro`) lead straight into the research prose, with **"Ask About This Article"** tucked into a one-tap expandable bar.
+- **Interactive Topic Explorer & Natural-Language Routing:**
+  - `/catalog/` surfaces a mobile-friendly, filterable **Topic Explorer** (`TopicExplorer.astro`) with category tabs, collapsible Diabetes Type and Body System filter chips, and instant keyword filtering across `Everyday Search Terms` (keeping `catalog.md` intact inside a collapsible disclosure below).
   - Catalog routing and deterministic keyword fallback index `Everyday Search Terms` alongside `catalog.md`, bridging lay phrases (e.g., *"Type 1.5 diabetes"*, *"tingling feet"*, *"blurry vision"*) to the relevant clinical articles.
-  - Every curated page includes a compact **"Ask About This Article"** widget (`article_slug` fast-path skipping Step 1 routing) with one-click helper chips (*Break down the medical terms*, *Explain with an everyday analogy*, *Summarize the key studies*).
+  - The AI Guide defaults to **Plain Language** (`mode: "simple"`)—leading with a direct takeaway, defining medical terms on first use, and citing studies naturally—with a one-click toggle to **Research Detail** (`mode: "research"`), plus page-scoped `article_slug` fast-path helper chips.
 - **Automated Open-Access Curation Pipeline:**
   - `scripts/fetch_sources.py` harvests quality-gated, non-retracted Open Access papers from Europe PMC, OpenAlex, and Crossref into `raw/` and `raw/manifest.json`.
   - `scripts/auto_ingest.py` synthesizes or enriches pure `.md` articles (with `plain_summary`), rebuilds `catalog.md`, logs changes in `log.md`, enforces bidirectional links, and compiles `frontend/src/data/corpus.json`.
@@ -68,9 +69,9 @@ faq-diabetes/
 │   │   └── main.py                      # FastAPI routes, pure ASGI security & rate-limit middleware
 │   └── tests/
 │       └── test_safety_and_routing.py
-└── frontend/                            # Astro + Starlight site + Cloudflare Edge Worker
+└── frontend/                            # Astro + Starlight site & Cloudflare Edge Worker
     ├── package.json
-    ├── astro.config.mjs                 # Starlight config, KaTeX math & SHA-256 CSP policy
+    ├── astro.config.mjs                 # Starlight config, self-hosted fonts, KaTeX & SHA-256 CSP
     ├── wrangler.jsonc                   # Cloudflare Workers & rate-limiter configuration
     ├── public/
     │   ├── _headers                     # HTTP security headers (CSP, CORP, XFO, nosniff)
@@ -82,14 +83,25 @@ faq-diabetes/
         ├── worker.ts                    # Edge /api/ask, /api/health & static asset handler
         ├── worker.test.ts               # Edge security, routing, mode & parity test suite
         ├── data/corpus.json             # Compiled catalog & articles for Edge Worker
+        ├── lib/
+        │   └── wikiCatalog.ts           # Typed build-time catalog helper & validated slug links
+        ├── styles/
+        │   ├── katex.css                # KaTeX display math mobile scroll containment
+        │   └── theme.css                # Calm Editorial Health Journal tokens (Light + Dark)
         ├── components/
+        │   ├── WikiHeader.astro         # Starlight header override with 1-tap Browse link
+        │   ├── WikiHero.astro           # Compact editorial masthead with live archive stats
+        │   ├── WikiPageTitle.astro      # Category breadcrumbs, metadata pills & reading time
+        │   ├── HomeTopicHubs.astro      # Curated homepage category sections & body-system strip
+        │   ├── TopicExplorer.astro      # Interactive filterable /catalog/ directory
+        │   ├── RelatedArticles.astro    # Continue Reading cards resolved from related_pages
         │   ├── DisclaimerBanner.astro   # Persistent non-clinical literature disclaimer
         │   ├── PlainSummaryCard.astro   # Top "In Plain English" quick-guide card
-        │   ├── LibrarianChat.astro      # Global & page-scoped AI Guide widget (safe DOM)
+        │   ├── LibrarianChat.astro      # Global & collapsible page-scoped AI Guide (safe DOM)
         │   ├── SourceCard.astro         # Primary study DOIs, study design & cohort card
-        │   └── WikiMarkdownContent.astro# Starlight wrapper injecting banners, summary, chat & sources
+        │   └── WikiMarkdownContent.astro# Starlight wrapper orchestrating articles & /catalog/
         └── content/docs/
-            ├── index.mdx                # Site landing page & interactive explorer
+            ├── index.mdx                # Site landing page with above-the-fold AI Guide & hubs
             ├── catalog.md               # Machine-readable master index & Everyday Search Terms
             ├── log.md                   # Chronological curation audit log
             ├── mechanisms/              # Pure .md pathophysiological pathways

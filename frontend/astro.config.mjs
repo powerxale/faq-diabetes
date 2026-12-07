@@ -46,29 +46,40 @@ export default defineConfig({
       title: 'Diabetes Research Archive',
       description: 'Curated scientific literature archive on diabetes mechanisms and comorbidities',
       components: {
+        Header: './src/components/WikiHeader.astro',
+        Hero: './src/components/WikiHero.astro',
+        PageTitle: './src/components/WikiPageTitle.astro',
         MarkdownContent: './src/components/WikiMarkdownContent.astro',
       },
       customCss: [
+        '@fontsource-variable/inter/opsz.css',
+        '@fontsource-variable/inter/opsz-italic.css',
+        '@fontsource-variable/newsreader/opsz.css',
+        '@fontsource-variable/newsreader/opsz-italic.css',
         './src/styles/katex.css',
+        './src/styles/theme.css',
       ],
       sidebar: [
         {
           label: 'Overview',
           items: [
-            { label: 'Master Catalog', slug: 'catalog' },
+            { label: 'Topic Explorer', slug: 'catalog' },
             { label: 'Curation Log', slug: 'log' },
           ],
         },
         {
           label: 'Diabetes Subtypes',
+          collapsed: true,
           items: [{ autogenerate: { directory: 'subtypes' } }],
         },
         {
           label: 'Physiological Mechanisms',
+          collapsed: true,
           items: [{ autogenerate: { directory: 'mechanisms' } }],
         },
         {
           label: 'Comorbidities & Cross-Conditions',
+          collapsed: true,
           items: [{ autogenerate: { directory: 'comorbidities' } }],
         },
       ],

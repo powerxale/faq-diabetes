@@ -1,0 +1,159 @@
+---
+import { getWikiCatalog, normalizeCanonicalSlug } from '../lib/wikiCatalog';
+import type { WikiArticleItem } from '../lib/wikiCatalog';
+
+interface Props {
+  slugs?: string[];
+}
+
+const { slugs = [] } = Astro.props;
+const catalog = slugs.length > 0 ? await getWikiCatalog() : null;
+
+const relatedArticles: WikiArticleItem[] = [];
+if (catalog) {
+  for (const rawSlug of slugs) {
+    const normalized = normalizeCanonicalSlug(rawSlug);
+    if (!normalized) continue;
+    const found = catalog.bySlug.get(normalized);
+    if (found && !relatedArticles.some((item) => item.slug === found.slug)) {
+      relatedArticles.push(found);
+    }
+  }
+}
+---
+
+{relatedArticles.length > 0 && (
+  <section class="related-articles not-content" data-pagefind-ignore aria-label="Continue Reading">
+    <div class="related-header">
+      <h2 class="related-title">Continue Reading</h2>
+      <a href="/catalog/" class="related-browse-all">
+        All topics <span aria-hidden="true">→</span>
+      </a>
+    </div>
+    <div class="related-grid">
+      {relatedArticles.map((article) => (
+        <a href={article.slug} class="related-card">
+          <div class="related-card-top">
+            <span class="related-cat">{article.shortCategoryLabel}</span>
+            <span class="related-studies">{article.sourceCount} studies</span>
+          </div>
+          <h3 class="related-card-title">{article.title}</h3>
+          <p class="related-card-overview">{article.overview}</p>
+        </a>
+      ))}
+    </div>
+  </section>
+)}
+
+<style>
+  .related-articles {
+    margin-top: 2.25rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--wiki-border);
+  }
+
+  .related-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1rem;
+  }
+
+  .related-title {
+    margin: 0;
+    font-family: var(--wiki-font-serif);
+    font-weight: 400;
+    font-size: clamp(1.25rem, 2.2vw, 1.5rem);
+    color: var(--wiki-ink);
+  }
+
+  .related-browse-all {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--wiki-accent-text);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .related-browse-all:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .related-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.85rem;
+  }
+
+  @media (min-width: 42rem) {
+    .related-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
+  }
+
+  .related-card {
+    display: flex;
+    flex-direction: column;
+    padding: 1rem 1.1rem;
+    border-radius: var(--wiki-radius-control);
+    border: 1px solid var(--wiki-border);
+    background: var(--wiki-surface);
+    box-shadow: var(--wiki-shadow-1);
+    text-decoration: none;
+    color: inherit;
+    transition: transform 200ms var(--wiki-ease-out), box-shadow 200ms var(--wiki-ease-out), border-color 180ms ease;
+  }
+
+  @media (hover: hover) {
+    .related-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--wiki-shadow-2);
+      border-color: var(--wiki-border-strong);
+    }
+  }
+
+  .related-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 0.35rem;
+  }
+
+  .related-cat {
+    font-size: 0.7rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: var(--wiki-accent-text);
+  }
+
+  .related-studies {
+    font-size: 0.76rem;
+    color: var(--wiki-ink-3);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .related-card-title {
+    margin: 0 0 0.35rem;
+    font-family: var(--wiki-font-sans);
+    font-size: 0.96rem;
+    font-weight: 500;
+    line-height: 1.35;
+    color: var(--wiki-ink);
+  }
+
+  .related-card-overview {
+    margin: 0;
+    font-size: 0.84rem;
+    line-height: 1.5;
+    color: var(--wiki-ink-2);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+</style>

@@ -1,0 +1,151 @@
+---
+import LanguageSelect from '@astrojs/starlight/components/LanguageSelect.astro';
+import Search from '@astrojs/starlight/components/Search.astro';
+import SiteTitle from '@astrojs/starlight/components/SiteTitle.astro';
+import SocialIcons from '@astrojs/starlight/components/SocialIcons.astro';
+import ThemeSelect from '@astrojs/starlight/components/ThemeSelect.astro';
+
+const currentId = Astro.locals.starlightRoute.entry.id.replace(/\.(md|mdx)$/i, '');
+const isCatalog = currentId === 'catalog';
+---
+
+<div class="header">
+  <div class="title-wrapper sl-flex">
+    <SiteTitle />
+  </div>
+  <div class="header-actions sl-flex print:hidden">
+    <a
+      href="/catalog/"
+      class:list={['header-browse-link', { 'is-active': isCatalog }]}
+      aria-current={isCatalog ? 'page' : undefined}
+    >
+      Browse
+    </a>
+    <Search />
+  </div>
+  <div class="sl-hidden md:sl-flex print:hidden right-group">
+    <div class="sl-flex social-icons"><SocialIcons /></div>
+    <ThemeSelect />
+    <LanguageSelect />
+  </div>
+</div>
+
+<style>
+  @layer starlight.core {
+    .header {
+      display: flex;
+      gap: 0.6rem;
+      justify-content: space-between;
+      align-items: center;
+      height: 100%;
+    }
+
+    .title-wrapper {
+      overflow: clip;
+      padding: 0.25rem;
+      margin: -0.25rem;
+      min-width: 0;
+    }
+
+    .title-wrapper :global(.site-title) {
+      font-family: var(--wiki-font-serif);
+      font-weight: 400;
+      font-size: clamp(0.95rem, 3.6vw, 1.18rem);
+      letter-spacing: -0.01em;
+      color: var(--wiki-ink);
+    }
+
+    .title-wrapper :global(.site-title span) {
+      text-overflow: ellipsis;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-shrink: 0;
+    }
+
+    .header-browse-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 36px;
+      padding: 0.3rem 0.72rem;
+      border-radius: 999px;
+      border: 1px solid var(--wiki-border);
+      background: var(--wiki-surface-subtle);
+      color: var(--wiki-ink-2);
+      font-size: 0.84rem;
+      font-weight: 500;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+    }
+
+    .header-browse-link:hover {
+      background: var(--wiki-accent-100);
+      border-color: var(--wiki-border-strong);
+      color: var(--wiki-accent-text);
+    }
+
+    .header-browse-link.is-active {
+      background: var(--wiki-accent-600);
+      border-color: var(--wiki-accent-600);
+      color: #ffffff;
+    }
+
+    .right-group,
+    .social-icons {
+      gap: 1rem;
+      align-items: center;
+    }
+
+    .social-icons::after {
+      content: '';
+      height: 2rem;
+      border-inline-end: 1px solid var(--sl-color-gray-5);
+    }
+
+    @media (min-width: 50rem) {
+      :global(:root[data-has-sidebar]) {
+        --__sidebar-pad: calc(2 * var(--sl-nav-pad-x));
+      }
+      :global(:root:not([data-has-toc])) {
+        --__toc-width: 0rem;
+      }
+
+      .header {
+        --__sidebar-width: max(0rem, var(--sl-content-inline-start, 0rem) - var(--sl-nav-pad-x));
+        --__main-column-fr: calc(
+          (
+              100% + var(--__sidebar-pad, 0rem) - var(--__toc-width, var(--sl-sidebar-width)) -
+                (2 * var(--__toc-width, var(--sl-nav-pad-x))) - var(--sl-content-inline-start, 0rem) -
+                var(--sl-content-width)
+            ) / 2
+        );
+        display: grid;
+        gap: var(--sl-nav-gap);
+        grid-template-columns:
+          minmax(
+            calc(var(--__sidebar-width) + max(0rem, var(--__main-column-fr) - var(--sl-nav-gap))),
+            auto
+          )
+          1fr
+          auto;
+        align-content: center;
+      }
+
+      .header-actions {
+        gap: 0.75rem;
+        min-width: 0;
+        flex: 1;
+      }
+
+      .header-browse-link {
+        min-height: 38px;
+        padding: 0.35rem 0.85rem;
+      }
+    }
+  }
+</style>

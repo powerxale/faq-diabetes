@@ -5,6 +5,7 @@ interface Props {
   articleSlug?: string;
   articleTitle?: string;
   compact?: boolean;
+  collapsible?: boolean;
 }
 
 const {
@@ -12,9 +13,12 @@ const {
   articleSlug = '',
   articleTitle = '',
   compact = false,
+  collapsible = false,
 } = Astro.props;
 const turnstileSitekey = import.meta.env.PUBLIC_TURNSTILE_SITEKEY || '';
 const isScoped = Boolean(articleSlug);
+const panelSlugPart = articleSlug ? articleSlug.replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, '') : 'home';
+const panelId = `librarian-panel-${panelSlugPart || 'main'}`;
 
 const starterQuestions = isScoped
   ? [
@@ -40,85 +44,122 @@ const placeholderText = isScoped
 ---
 
 <div
-  class={`librarian-chat-card not-content ${compact ? 'is-compact' : ''}`}
+  class={`librarian-chat-card not-content ${compact ? 'is-compact' : ''} ${collapsible ? 'is-collapsible' : ''}`}
   data-api-endpoint={apiEndpoint}
   data-turnstile-sitekey={turnstileSitekey}
   data-article-slug={articleSlug}
   data-compact={compact ? 'true' : 'false'}
+  data-collapsible={collapsible ? 'true' : 'false'}
+  data-pagefind-ignore
 >
-  <div class="chat-header">
-    <div class="chat-title">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/>
-        <path d="M6 6h10"/>
-        <path d="M6 10h10"/>
-      </svg>
-      <span>{headingText}</span>
+  {collapsible && (
+    <button
+      type="button"
+      class="chat-collapse-trigger"
+      data-role="collapse-toggle"
+      aria-expanded="false"
+      aria-controls={panelId}
+    >
+      <span class="trigger-main">
+        <span class="trigger-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z" />
+            <path d="M8 7h8" />
+            <path d="M8 11h8" />
+          </svg>
+        </span>
+        <span class="trigger-copy">
+          <span class="trigger-title">{headingText}</span>
+          <span class="trigger-hint">Plain English or Research · Strictly from this page</span>
+        </span>
+      </span>
+      <span class="trigger-chevron" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m6 9 6 6 6-6" />
+        </svg>
+      </span>
+    </button>
+  )}
+
+  <div id={panelId} class={`chat-body ${collapsible ? 'is-collapsed' : ''}`} data-role="chat-body">
+    <div class="chat-header">
+      {!collapsible && (
+        <div class="chat-title">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z" />
+            <path d="M8 7h8" />
+            <path d="M8 11h8" />
+          </svg>
+          <span>{headingText}</span>
+        </div>
+      )}
+      <div class="chat-header-controls">
+        <div class="mode-toggle" role="group" aria-label="Explanation level">
+          <button type="button" class="mode-btn is-active" data-mode="simple" aria-pressed="true">
+            Plain Language
+          </button>
+          <button type="button" class="mode-btn" data-mode="research" aria-pressed="false">
+            Research Detail
+          </button>
+        </div>
+        <span class="chat-badge">{badgeText}</span>
+      </div>
     </div>
-    <div class="chat-header-controls">
-      <div class="mode-toggle" role="group" aria-label="Explanation level">
-        <button type="button" class="mode-btn is-active" data-mode="simple" aria-pressed="true">
-          Plain Language
+
+    <p class="chat-description">{descriptionText}</p>
+
+    <div class="starter-chips" aria-label="Suggested questions">
+      {starterQuestions.map((question) => (
+        <button type="button" class="starter-chip" data-question={question}>
+          {question}
         </button>
-        <button type="button" class="mode-btn" data-mode="research" aria-pressed="false">
-          Research Detail
+      ))}
+    </div>
+
+    <form class="chat-form" data-role="form">
+      <div class="chat-input-wrapper">
+        <input
+          type="text"
+          data-role="input"
+          placeholder={placeholderText}
+          aria-label={headingText}
+          minlength="2"
+          maxlength="1000"
+          required
+          autocomplete="off"
+        />
+        <button type="submit" data-role="submit">
+          <span>Ask</span>
         </button>
       </div>
-      <span class="chat-badge">{badgeText}</span>
-    </div>
-  </div>
+      <div data-role="turnstile" class="turnstile-container"></div>
+      <p data-role="turnstile-status" class="turnstile-status is-hidden" aria-live="polite"></p>
+    </form>
 
-  <p class="chat-description">{descriptionText}</p>
-
-  <div class="starter-chips" aria-label="Suggested questions">
-    {starterQuestions.map((question) => (
-      <button type="button" class="starter-chip" data-question={question}>
-        {question}
-      </button>
-    ))}
-  </div>
-
-  <form class="chat-form" data-role="form">
-    <div class="chat-input-wrapper">
-      <input
-        type="text"
-        data-role="input"
-        placeholder={placeholderText}
-        minlength="2"
-        maxlength="1000"
-        required
-        autocomplete="off"
-      />
-      <button type="submit" data-role="submit">
-        <span>Ask</span>
-      </button>
-    </div>
-    <div data-role="turnstile" class="turnstile-container"></div>
-  </form>
-
-  <div data-role="loading" class="chat-loading is-hidden">
-    <div class="spinner"></div>
-    <span>Looking up curated research and writing a clear explanation...</span>
-  </div>
-
-  <div data-role="error" class="chat-error is-hidden"></div>
-
-  <div data-role="response" class="chat-response is-hidden">
-    <div data-role="alert" class="response-alert is-hidden"></div>
-    <div data-role="safety-notice" class="response-safety-notice is-hidden" role="alert"></div>
-    <div data-role="answer" class="response-text"></div>
-
-    <div data-role="internal-box" class="response-section is-hidden">
-      <h4>Archived Wiki Pages Cited</h4>
-      <ul data-role="internal-list" class="wiki-link-list"></ul>
+    <div data-role="loading" class="chat-loading is-hidden">
+      <div class="spinner"></div>
+      <span>Looking up curated research and writing a clear explanation...</span>
     </div>
 
-    <div data-role="external-box" class="response-section is-hidden">
-      <h4>Primary Literature & DOIs</h4>
-      <ul data-role="external-list" class="external-source-list"></ul>
-    </div>
+    <div data-role="error" class="chat-error is-hidden"></div>
 
-    <div data-role="disclaimer" class="response-disclaimer"></div>
+    <div data-role="response" class="chat-response is-hidden">
+      <div data-role="alert" class="response-alert is-hidden"></div>
+      <div data-role="safety-notice" class="response-safety-notice is-hidden" role="alert"></div>
+      <div data-role="answer" class="response-text"></div>
+
+      <div data-role="internal-box" class="response-section is-hidden">
+        <h4>Archived Wiki Pages Cited</h4>
+        <ul data-role="internal-list" class="wiki-link-list"></ul>
+      </div>
+
+      <div data-role="external-box" class="response-section is-hidden">
+        <h4>Primary Literature &amp; DOIs</h4>
+        <ul data-role="external-list" class="external-source-list"></ul>
+      </div>
+
+      <div data-role="disclaimer" class="response-disclaimer"></div>
+    </div>
   </div>
 </div>
 
@@ -234,8 +275,12 @@ const placeholderText = isScoped
     const endpoint = container.getAttribute('data-api-endpoint') || '/api/ask';
     const turnstileSitekey = (container.getAttribute('data-turnstile-sitekey') || '').trim();
     const articleSlug = (container.getAttribute('data-article-slug') || '').trim();
+    const isCollapsible = container.getAttribute('data-collapsible') === 'true';
 
+    const collapseToggle = container.querySelector('[data-role="collapse-toggle"]') as HTMLButtonElement | null;
+    const chatBody = container.querySelector('[data-role="chat-body"]') as HTMLElement | null;
     const turnstileContainer = container.querySelector('[data-role="turnstile"]') as HTMLElement | null;
+    const turnstileStatus = container.querySelector('[data-role="turnstile-status"]') as HTMLElement | null;
     const form = container.querySelector('[data-role="form"]') as HTMLFormElement | null;
     const input = container.querySelector('[data-role="input"]') as HTMLInputElement | null;
     const submitBtn = container.querySelector('[data-role="submit"]') as HTMLButtonElement | null;
@@ -256,6 +301,13 @@ const placeholderText = isScoped
     if (!form || !input || !submitBtn) return;
 
     let currentMode: 'simple' | 'research' = 'simple';
+    let isExpanded = !isCollapsible;
+
+    const setStatusNote = (msg: string) => {
+      if (!turnstileStatus) return;
+      turnstileStatus.textContent = msg;
+      setVisible(turnstileStatus, msg.length > 0);
+    };
 
     modeButtons.forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -272,6 +324,16 @@ const placeholderText = isScoped
     const turnstileWindow = window as Window & { turnstile?: TurnstileApi };
     let turnstileWidgetId: string | undefined;
     let turnstileToken = '';
+    let pendingChipSubmit = false;
+    let pendingChipTimer: number | undefined;
+
+    const clearPendingChip = () => {
+      pendingChipSubmit = false;
+      if (pendingChipTimer !== undefined) {
+        window.clearTimeout(pendingChipTimer);
+        pendingChipTimer = undefined;
+      }
+    };
 
     const renderTurnstileWidget = () => {
       if (!turnstileSitekey || !turnstileContainer || !turnstileWindow.turnstile) return;
@@ -281,17 +343,31 @@ const placeholderText = isScoped
         action: 'ask',
         callback: (token: string) => {
           turnstileToken = token;
+          if (pendingChipSubmit) {
+            clearPendingChip();
+            setStatusNote('');
+            form.requestSubmit();
+          }
         },
         'expired-callback': () => {
           turnstileToken = '';
+          if (pendingChipSubmit) {
+            clearPendingChip();
+            setStatusNote('Verification expired—press Ask to send your question.');
+          }
         },
         'error-callback': () => {
           turnstileToken = '';
+          if (pendingChipSubmit) {
+            clearPendingChip();
+            setStatusNote('Press Ask to send your question.');
+          }
         },
       });
     };
 
-    if (turnstileSitekey && turnstileContainer) {
+    const ensureTurnstile = () => {
+      if (!turnstileSitekey || !turnstileContainer) return;
       if (turnstileWindow.turnstile) {
         renderTurnstileWidget();
       } else {
@@ -309,7 +385,21 @@ const placeholderText = isScoped
           document.head.appendChild(script);
         }
       }
+    };
+
+    if (!isCollapsible) {
+      ensureTurnstile();
     }
+
+    collapseToggle?.addEventListener('click', () => {
+      isExpanded = !isExpanded;
+      collapseToggle.setAttribute('aria-expanded', isExpanded ? 'true' : 'false');
+      container.classList.toggle('is-expanded', isExpanded);
+      chatBody?.classList.toggle('is-collapsed', !isExpanded);
+      if (isExpanded) {
+        ensureTurnstile();
+      }
+    });
 
     starterChips.forEach((chip) => {
       chip.addEventListener('click', () => {
@@ -317,16 +407,29 @@ const placeholderText = isScoped
         if (!question) return;
         input.value = question;
         if (turnstileSitekey && !turnstileToken) {
-          input.focus();
-          submitBtn.focus();
+          ensureTurnstile();
+          clearPendingChip();
+          pendingChipSubmit = true;
+          setStatusNote('Completing quick check before sending...');
+          pendingChipTimer = window.setTimeout(() => {
+            if (pendingChipSubmit) {
+              clearPendingChip();
+              setStatusNote('Press Ask to send your question.');
+              submitBtn.focus();
+            }
+          }, 6000);
           return;
         }
+        clearPendingChip();
+        setStatusNote('');
         form.requestSubmit();
       });
     });
 
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
+      clearPendingChip();
+      setStatusNote('');
       const query = input.value.trim();
       if (query.length < 2 || query.length > 1000) return;
 
@@ -488,23 +591,112 @@ const placeholderText = isScoped
   }
 
   .librarian-chat-card {
-    border: 1px solid #93c5fd;
-    background: #f8fafc;
-    color: #0f172a;
-    border-radius: 12px;
-    padding: 1.5rem;
-    margin: 2rem 0;
+    border: 1px solid var(--wiki-border);
+    background: var(--wiki-surface);
+    color: var(--wiki-ink);
+    border-radius: var(--wiki-radius-card);
+    box-shadow: var(--wiki-shadow-1);
+    padding: 1.25rem;
+    margin: 1rem 0 1.5rem;
+  }
+
+  @media (min-width: 44rem) {
+    .librarian-chat-card {
+      padding: 1.4rem 1.5rem;
+    }
   }
 
   .librarian-chat-card.is-compact {
-    padding: 1.1rem 1.25rem;
-    margin: 1.25rem 0 1.75rem;
+    padding: 1rem 1.15rem;
+    margin: 1rem 0 1.65rem;
   }
 
-  :global([data-theme='dark']) .librarian-chat-card {
-    background: #0f172a;
-    border-color: #2563eb;
-    color: #f1f5f9;
+  .librarian-chat-card.is-collapsible {
+    padding: 0;
+  }
+
+  .chat-collapse-trigger {
+    width: 100%;
+    min-height: 52px;
+    padding: 0.75rem 1.15rem;
+    border: none;
+    border-radius: var(--wiki-radius-card);
+    background: transparent;
+    color: var(--wiki-ink);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    cursor: pointer;
+    text-align: left;
+    transition: background-color 150ms ease;
+  }
+
+  .chat-collapse-trigger:hover {
+    background: var(--wiki-surface-subtle);
+  }
+
+  .librarian-chat-card.is-expanded .chat-collapse-trigger {
+    border-radius: var(--wiki-radius-card) var(--wiki-radius-card) 0 0;
+    border-bottom: 1px solid var(--wiki-border);
+  }
+
+  .trigger-main {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-width: 0;
+  }
+
+  .trigger-icon {
+    flex-shrink: 0;
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: var(--wiki-accent-100);
+    color: var(--wiki-accent-text);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .trigger-copy {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .trigger-title {
+    font-family: var(--wiki-font-sans);
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--wiki-ink);
+    line-height: 1.3;
+  }
+
+  .trigger-hint {
+    font-size: 0.78rem;
+    color: var(--wiki-ink-3);
+    line-height: 1.35;
+  }
+
+  .trigger-chevron {
+    flex-shrink: 0;
+    color: var(--wiki-ink-3);
+    display: flex;
+    transition: transform 200ms var(--wiki-ease-out);
+  }
+
+  .librarian-chat-card.is-expanded .trigger-chevron {
+    transform: rotate(180deg);
+  }
+
+  .librarian-chat-card.is-collapsible .chat-body {
+    padding: 1rem 1.15rem 1.15rem;
+  }
+
+  .chat-body.is-collapsed {
+    display: none;
   }
 
   .chat-header {
@@ -512,7 +704,7 @@ const placeholderText = isScoped
     justify-content: space-between;
     align-items: center;
     flex-wrap: wrap;
-    gap: 0.5rem;
+    gap: 0.65rem;
     margin-bottom: 0.5rem;
   }
 
@@ -520,13 +712,15 @@ const placeholderText = isScoped
     display: flex;
     align-items: center;
     gap: 0.5rem;
-    font-size: 1.1rem;
-    font-weight: 700;
-    color: #1e40af;
+    font-family: var(--wiki-font-serif);
+    font-size: 1.25rem;
+    font-weight: 400;
+    color: var(--wiki-ink);
   }
 
-  :global([data-theme='dark']) .chat-title {
-    color: #93c5fd;
+  .chat-title svg {
+    color: var(--wiki-accent-text);
+    flex-shrink: 0;
   }
 
   .chat-header-controls {
@@ -538,160 +732,161 @@ const placeholderText = isScoped
 
   .mode-toggle {
     display: inline-flex;
-    border: 1px solid #cbd5e1;
+    border: 1px solid var(--wiki-border);
     border-radius: 999px;
     overflow: hidden;
-    background: #ffffff;
-  }
-
-  :global([data-theme='dark']) .mode-toggle {
-    background: #1e293b;
-    border-color: #475569;
+    background: var(--wiki-surface-subtle);
+    padding: 2px;
   }
 
   .mode-btn {
     border: none;
+    border-radius: 999px;
     background: transparent;
     margin: 0;
-    padding: 0.25rem 0.65rem;
-    font-size: 0.75rem;
-    font-weight: 600;
-    color: #334155;
+    min-height: 36px;
+    padding: 0.35rem 0.85rem;
+    font-family: var(--wiki-font-sans);
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--wiki-ink-2);
     cursor: pointer;
-    transition: background-color 0.15s ease, color 0.15s ease;
+    transition: background-color 150ms ease, color 150ms ease;
   }
 
   .mode-btn:hover {
-    background: #f1f5f9;
-  }
-
-  :global([data-theme='dark']) .mode-btn {
-    color: #cbd5e1;
-  }
-
-  :global([data-theme='dark']) .mode-btn:hover {
-    background: #334155;
+    color: var(--wiki-ink);
   }
 
   .mode-btn.is-active,
   .mode-btn.is-active:hover {
-    background: #2563eb;
+    background: var(--wiki-accent-600);
     color: #ffffff;
   }
 
   .chat-badge {
-    font-size: 0.75rem;
-    padding: 0.2rem 0.55rem;
+    font-size: 0.74rem;
+    padding: 0.24rem 0.6rem;
     border-radius: 999px;
-    background: #dbeafe;
-    color: #1e40af;
-    font-weight: 600;
-  }
-
-  :global([data-theme='dark']) .chat-badge {
-    background: rgba(37, 99, 235, 0.25);
-    color: #bfdbfe;
+    background: var(--wiki-accent-100);
+    color: var(--wiki-accent-text);
+    font-weight: 500;
   }
 
   .chat-description {
-    font-size: 0.875rem;
-    color: #475569;
+    font-size: 0.88rem;
+    color: var(--wiki-ink-2);
     margin: 0 0 0.85rem;
-    line-height: 1.45;
-  }
-
-  :global([data-theme='dark']) .chat-description {
-    color: #94a3b8;
+    line-height: 1.5;
   }
 
   .starter-chips {
     display: flex;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
+    overflow-x: auto;
     gap: 0.45rem;
-    margin-bottom: 0.85rem;
+    margin-bottom: 0.9rem;
+    padding-bottom: 0.25rem;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .starter-chips::-webkit-scrollbar {
+    display: none;
+  }
+
+  @media (min-width: 40rem) {
+    .starter-chips {
+      flex-wrap: wrap;
+      overflow-x: visible;
+      padding-bottom: 0;
+    }
   }
 
   .starter-chip {
-    border: 1px solid #93c5fd;
-    background: #ffffff;
-    color: #1e40af;
+    flex-shrink: 0;
+    border: 1px solid var(--wiki-border);
+    background: var(--wiki-surface-subtle);
+    color: var(--wiki-ink-2);
     border-radius: 999px;
     margin: 0;
-    padding: 0.3rem 0.75rem;
-    font-size: 0.8rem;
+    min-height: 38px;
+    padding: 0.38rem 0.85rem;
+    font-family: var(--wiki-font-sans);
+    font-size: 0.81rem;
     font-weight: 500;
     cursor: pointer;
     text-align: left;
-    transition: background-color 0.15s ease, border-color 0.15s ease;
+    transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
   }
 
   .starter-chip:hover {
-    background: #dbeafe;
-    border-color: #3b82f6;
-  }
-
-  :global([data-theme='dark']) .starter-chip {
-    background: #1e293b;
-    color: #93c5fd;
-    border-color: #3b82f6;
-  }
-
-  :global([data-theme='dark']) .starter-chip:hover {
-    background: rgba(59, 130, 246, 0.25);
+    background: var(--wiki-accent-100);
+    border-color: var(--wiki-border-strong);
+    color: var(--wiki-accent-text);
   }
 
   .chat-input-wrapper {
     display: flex;
     gap: 0.5rem;
+    align-items: stretch;
   }
 
   .chat-input-wrapper input {
     flex: 1;
     min-width: 0;
-    padding: 0.65rem 1rem;
-    border: 1px solid #cbd5e1;
-    border-radius: 6px;
+    min-height: 46px;
+    padding: 0.65rem 0.95rem;
+    border: 1px solid var(--wiki-border);
+    border-radius: var(--wiki-radius-control);
+    font-family: var(--wiki-font-sans);
     font-size: 0.95rem;
-    background: #ffffff;
-    color: #0f172a;
+    background: var(--wiki-surface);
+    color: var(--wiki-ink);
+    transition: border-color 150ms ease;
+  }
+
+  .chat-input-wrapper input:focus {
+    outline: none;
+    border-color: var(--wiki-accent-600);
   }
 
   .chat-input-wrapper input::placeholder {
-    color: #64748b;
-  }
-
-  :global([data-theme='dark']) .chat-input-wrapper input {
-    background: #1e293b;
-    border-color: #475569;
-    color: #f8fafc;
-  }
-
-  :global([data-theme='dark']) .chat-input-wrapper input::placeholder {
-    color: #94a3b8;
+    color: var(--wiki-ink-3);
   }
 
   .chat-input-wrapper button {
+    min-height: 46px;
+    min-width: 72px;
     padding: 0.65rem 1.25rem;
-    background: #2563eb;
+    background: var(--wiki-accent-600);
     color: #ffffff;
-    font-weight: 600;
+    font-family: var(--wiki-font-sans);
+    font-size: 0.92rem;
+    font-weight: 500;
     border: none;
-    border-radius: 6px;
+    border-radius: var(--wiki-radius-control);
     cursor: pointer;
-    transition: opacity 0.2s ease, background-color 0.15s ease;
+    transition: background-color 150ms ease, opacity 150ms ease;
   }
 
   .chat-input-wrapper button:hover:not(:disabled) {
-    background: #1d4ed8;
+    background: var(--wiki-accent-600-hover);
   }
 
   .chat-input-wrapper button:disabled {
-    opacity: 0.5;
+    opacity: 0.55;
     cursor: not-allowed;
   }
 
   .turnstile-container {
-    margin-top: 0.75rem;
+    margin-top: 0.65rem;
+  }
+
+  .turnstile-status {
+    margin: 0.4rem 0 0;
+    font-size: 0.8rem;
+    color: var(--wiki-ink-3);
   }
 
   .chat-loading {
@@ -700,125 +895,98 @@ const placeholderText = isScoped
     gap: 0.75rem;
     margin-top: 1rem;
     font-size: 0.875rem;
-    color: #475569;
-  }
-
-  :global([data-theme='dark']) .chat-loading {
-    color: #94a3b8;
+    color: var(--wiki-ink-2);
   }
 
   .spinner {
     width: 18px;
     height: 18px;
-    border: 2px solid #cbd5e1;
-    border-top-color: #2563eb;
+    border: 2px solid var(--wiki-border);
+    border-top-color: var(--wiki-accent-600);
     border-radius: 50%;
     animation: spin 0.8s linear infinite;
+    flex-shrink: 0;
   }
 
   @keyframes spin {
-    to { transform: rotate(360deg); }
+    to {
+      transform: rotate(360deg);
+    }
   }
 
+  /* High-contrast crimson alerts (strictly isolated from forest-teal accent) */
   .chat-error {
     margin-top: 1rem;
-    padding: 0.75rem 1rem;
-    border-radius: 6px;
-    background: #fee2e2;
-    border: 1px solid #ef4444;
-    color: #991b1b;
+    padding: 0.8rem 1rem;
+    border-radius: var(--wiki-radius-control);
+    background: var(--wiki-danger-bg);
+    border: 1px solid var(--wiki-danger-border);
+    color: var(--wiki-danger-text);
     font-size: 0.875rem;
   }
 
   .chat-response {
-    margin-top: 1.25rem;
-    padding-top: 1.25rem;
-    border-top: 1px solid #cbd5e1;
-  }
-
-  :global([data-theme='dark']) .chat-response {
-    border-top-color: #334155;
+    margin-top: 1.2rem;
+    padding-top: 1.2rem;
+    border-top: 1px solid var(--wiki-border);
   }
 
   .response-alert.alert-blocked {
-    padding: 0.75rem 1rem;
-    border-radius: 6px;
-    background: #fef2f2;
-    border: 1px solid #dc2626;
-    color: #991b1b;
-    font-size: 0.9rem;
-    line-height: 1.45;
-  }
-
-  :global([data-theme='dark']) .response-alert.alert-blocked {
-    background: rgba(220, 38, 38, 0.16);
-    border-color: #f87171;
-    color: #fecaca;
+    padding: 0.85rem 1rem;
+    border-radius: var(--wiki-radius-control);
+    background: var(--wiki-danger-bg);
+    border: 1px solid var(--wiki-danger-border);
+    color: var(--wiki-danger-text);
+    font-size: 0.92rem;
+    line-height: 1.5;
   }
 
   .response-safety-notice {
     margin-bottom: 0.9rem;
-    padding: 0.8rem 1rem;
-    border-radius: 8px;
-    background: #fef2f2;
-    border: 1px solid #dc2626;
-    color: #991b1b;
-    font-size: 0.88rem;
-    line-height: 1.45;
-  }
-
-  :global([data-theme='dark']) .response-safety-notice {
-    background: rgba(220, 38, 38, 0.16);
-    border-color: #f87171;
-    color: #fecaca;
+    padding: 0.85rem 1rem;
+    border-radius: var(--wiki-radius-control);
+    background: var(--wiki-danger-bg);
+    border: 1px solid var(--wiki-danger-border);
+    color: var(--wiki-danger-text);
+    font-size: 0.9rem;
+    line-height: 1.48;
   }
 
   .response-text {
-    font-size: 0.95rem;
-    line-height: 1.6;
-    color: #1e293b;
-  }
-
-  :global([data-theme='dark']) .response-text {
-    color: #e2e8f0;
+    font-size: 0.96rem;
+    line-height: 1.65;
+    color: var(--wiki-ink-2);
   }
 
   .response-text :global(.answer-subheading) {
-    margin: 0.85rem 0 0.35rem;
+    margin: 0.9rem 0 0.35rem;
     font-size: 1rem;
-    font-weight: 700;
+    font-weight: 600;
+    color: var(--wiki-ink);
   }
 
   .response-section {
     margin-top: 1rem;
-    padding: 0.75rem 1rem;
-    border-radius: 6px;
-    background: #f1f5f9;
-    border: 1px solid #e2e8f0;
-  }
-
-  :global([data-theme='dark']) .response-section {
-    background: #1e293b;
-    border-color: #334155;
+    padding: 0.85rem 1rem;
+    border-radius: var(--wiki-radius-control);
+    background: var(--wiki-surface-subtle);
+    border: 1px solid var(--wiki-border);
   }
 
   .response-section h4 {
     margin: 0 0 0.5rem;
-    font-size: 0.82rem;
+    font-size: 0.76rem;
     text-transform: uppercase;
-    letter-spacing: 0.05em;
-    color: #475569;
-  }
-
-  :global([data-theme='dark']) .response-section h4 {
-    color: #94a3b8;
+    letter-spacing: 0.06em;
+    color: var(--wiki-ink-3);
   }
 
   .wiki-link-list,
   .external-source-list {
     margin: 0;
-    padding-left: 1.25rem;
-    font-size: 0.85rem;
+    padding-left: 1.2rem;
+    font-size: 0.86rem;
+    line-height: 1.5;
   }
 
   .wiki-link-list li,
@@ -826,14 +994,14 @@ const placeholderText = isScoped
     margin-bottom: 0.35rem;
   }
 
-  .response-disclaimer {
-    margin-top: 1rem;
-    font-size: 0.75rem;
-    color: #64748b;
-    font-style: italic;
+  .wiki-link-list a,
+  .external-source-list a {
+    color: var(--wiki-accent-text);
   }
 
-  :global([data-theme='dark']) .response-disclaimer {
-    color: #94a3b8;
+  .response-disclaimer {
+    margin-top: 1rem;
+    font-size: 0.78rem;
+    color: var(--wiki-ink-3);
   }
 </style>
