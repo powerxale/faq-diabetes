@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-07T10:09:29Z",
+  "updated_at": "2026-12-07T19:43:37Z",
   "entries": {
     "10.2337/dc21-1752": {
       "doi": "10.2337/dc21-1752",
@@ -507,7 +507,8 @@
         "type-3c-pancreatogenic-diabetes",
         "incretin-axis-glp1-gip-glucagon",
         "islet-autoantibodies-c-peptide-diagnostics",
-        "pharmacologic-mechanisms-metformin-insulin"
+        "pharmacologic-mechanisms-metformin-insulin",
+        "diabetic-autonomic-neuropathy-gastroparesis"
       ],
       "ingest_status": "ingested",
       "ingested_into_slugs": [
@@ -608,7 +609,8 @@
       "topic_ids": [
         "beta-cell-dysfunction-dedifferentiation",
         "lipotoxicity-ectopic-fat-metabolism",
-        "age-rage-polyol-microvascular-pathways"
+        "age-rage-polyol-microvascular-pathways",
+        "exercise-nutrition-circadian-physiology"
       ],
       "ingest_status": "ingested",
       "ingested_into_slugs": [
@@ -1199,7 +1201,8 @@
       "fetched_at": "2026-12-07T05:21:05Z",
       "topic_ids": [
         "type-3c-pancreatogenic-diabetes",
-        "age-rage-polyol-microvascular-pathways"
+        "age-rage-polyol-microvascular-pathways",
+        "diabetic-autonomic-neuropathy-gastroparesis"
       ],
       "ingest_status": "ingested",
       "ingested_into_slugs": [
@@ -1764,6 +1767,126 @@
       "ingested_into_slugs": [
         "/mechanisms/sglt2-incretin-pharmacology/"
       ]
+    },
+    "10.1210/endrev/bnaa016": {
+      "doi": "10.1210/endrev/bnaa016",
+      "pmid": "32393961",
+      "pmcid": "PMC7288608",
+      "title": "Muscle-Organ Crosstalk: The Emerging Roles of Myokines.",
+      "authors": "Severinsen MCK, Pedersen BK",
+      "year": 2020,
+      "journal": "Endocrine reviews",
+      "study_type": "Pathophysiology Review",
+      "access_level": "full_text_oa",
+      "quality_score": 93.21,
+      "raw_file": "raw/2020-muscle-organ-crosstalk-the-emerging-roles-of-myokines.md",
+      "sha256": "898bc506c8616b83e5d0d54088593426e24918d0962f20e622d8e93c9f52978b",
+      "fetched_at": "2026-12-07T19:38:50Z",
+      "topic_ids": [
+        "exercise-nutrition-circadian-physiology"
+      ],
+      "ingest_status": "pending",
+      "ingested_into_slugs": []
+    },
+    "10.1038/s41392-022-01251-0": {
+      "doi": "10.1038/s41392-022-01251-0",
+      "pmid": "36522308",
+      "pmcid": "PMC9755275",
+      "title": "Aging and aging-related diseases: from molecular mechanisms to interventions and treatments.",
+      "authors": "Guo J, Huang X, Dou L, et al.",
+      "year": 2022,
+      "journal": "Signal transduction and targeted therapy",
+      "study_type": "Pathophysiology Review",
+      "access_level": "full_text_oa",
+      "quality_score": 86.49,
+      "raw_file": "raw/2022-aging-and-aging-related-diseases-from-molecular-mechanisms-to-inter.md",
+      "sha256": "fe00c3c494768d397e35e3260b00b12f97ee2221d63219843d060666cfc5ffa5",
+      "fetched_at": "2026-12-07T19:39:11Z",
+      "topic_ids": [
+        "exercise-nutrition-circadian-physiology"
+      ],
+      "ingest_status": "pending",
+      "ingested_into_slugs": []
+    },
+    "10.2337/dc09-s013": {
+      "doi": "10.2337/dc09-s013",
+      "pmid": "19118286",
+      "pmcid": "PMC2613589",
+      "title": "Standards of medical care in diabetes--2009.",
+      "authors": "American Diabetes Association",
+      "year": 2009,
+      "journal": "Diabetes care",
+      "study_type": "Pathophysiology Review",
+      "access_level": "full_text_oa",
+      "quality_score": 90.45,
+      "raw_file": "raw/2009-standards-of-medical-care-in-diabetes-2009.md",
+      "sha256": "b309e8de93a42c28c4bae0ff1bc1d08da95cb401db1147fbbbb09c66f6128f69",
+      "fetched_at": "2026-12-07T19:40:01Z",
+      "topic_ids": [
+        "diabetic-autonomic-neuropathy-gastroparesis"
+      ],
+      "ingest_status": "pending",
+      "ingested_into_slugs": []
+    },
+    "10.1016/j.apsb.2021.10.005": {
+      "doi": "10.1016/j.apsb.2021.10.005",
+      "pmid": "35256941",
+      "pmcid": "PMC8897044",
+      "title": "Ferroptosis is essential for diabetic cardiomyopathy and is prevented by sulforaphane via AMPK/NRF2 pathways.",
+      "authors": "Wang X, Chen X, Zhou W, et al.",
+      "year": 2022,
+      "journal": "Acta pharmaceutica Sinica. B",
+      "study_type": "Pathophysiology Review",
+      "access_level": "full_text_oa",
+      "quality_score": 82.18,
+      "raw_file": "raw/2022-ferroptosis-is-essential-for-diabetic-cardiomyopathy-and-is-prevent.md",
+      "sha256": "e115705f55101b47d31cfec8ae278bedb712458a0fa2372f64b5629b1cf983ac",
+      "fetched_at": "2026-12-07T19:41:16Z",
+      "topic_ids": [
+        "diabetic-cardiomyopathy-heart-failure"
+      ],
+      "ingest_status": "pending",
+      "ingested_into_slugs": []
+    },
+    "10.3390/ijms23073587": {
+      "doi": "10.3390/ijms23073587",
+      "pmid": "35408946",
+      "pmcid": "PMC8999085",
+      "title": "Pathophysiology and Treatment of Diabetic Cardiomyopathy and Heart Failure in Patients with Diabetes Mellitus.",
+      "authors": "Nakamura K, Miyoshi T, Yoshida M, et al.",
+      "year": 2022,
+      "journal": "International journal of molecular sciences",
+      "study_type": "Pathophysiology Review",
+      "access_level": "full_text_oa",
+      "quality_score": 80.62,
+      "raw_file": "raw/2022-pathophysiology-and-treatment-of-diabetic-cardiomyopathy-and-heart.md",
+      "sha256": "93c59fc7b76ad638893c98687349ececae6f6d5686b58e7504239b1f2dd3d33c",
+      "fetched_at": "2026-12-07T19:41:46Z",
+      "topic_ids": [
+        "diabetic-cardiomyopathy-heart-failure"
+      ],
+      "ingest_status": "pending",
+      "ingested_into_slugs": []
+    },
+    "10.3389/fendo.2022.851941": {
+      "doi": "10.3389/fendo.2022.851941",
+      "pmid": "35464057",
+      "pmcid": "PMC9021409",
+      "title": "Endothelial Dysfunction and Diabetic Cardiomyopathy.",
+      "authors": "Wang M, Li Y, Li S, et al.",
+      "year": 2022,
+      "journal": "Frontiers in endocrinology",
+      "study_type": "Pathophysiology Review",
+      "access_level": "full_text_oa",
+      "quality_score": 79.74,
+      "raw_file": "raw/2022-endothelial-dysfunction-and-diabetic-cardiomyopathy.md",
+      "sha256": "5f0f91b4c991bbf42d7b6a2eade22c84861220d95c863b662d15664bee79e61b",
+      "fetched_at": "2026-12-07T19:43:37Z",
+      "topic_ids": [
+        "diabetic-cardiomyopathy-heart-failure"
+      ],
+      "ingest_status": "pending",
+      "ingested_into_slugs": []
     }
   }
 }
