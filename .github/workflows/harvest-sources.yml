@@ -2,8 +2,8 @@ name: Harvest Open Access Diabetes Literature
 
 on:
   schedule:
-    # Run weekly on Mondays at 03:00 UTC
-    - cron: '0 3 * * 1'
+    # Run weekly on Mondays at 06:17 UTC (off-minute to avoid top-of-hour queue congestion)
+    - cron: '17 6 * * 1'
   workflow_dispatch:
     inputs:
       topic:
@@ -67,10 +67,11 @@ jobs:
         env:
           HARVESTER_CONTACT_EMAIL: ${{ vars.HARVESTER_CONTACT_EMAIL }}
           INPUT_TOPIC: ${{ inputs.topic }}
-          INPUT_PRIORITY: ${{ inputs.priority || 'P0' }}
+          INPUT_PRIORITY: ${{ inputs.priority || 'all' }}
           INPUT_MAX_TOPICS: ${{ inputs.max_topics || '3' }}
           INPUT_LIMIT: ${{ inputs.limit || '3' }}
         run: |
+          set -euo pipefail
           if ! [[ "$INPUT_TOPIC" =~ ^[a-z0-9_-]*$ ]]; then
             echo "Invalid topic input format" >&2
             exit 1
@@ -89,6 +90,7 @@ jobs:
 
       - name: Validate wiki and run curator tests
         run: |
+          set -euo pipefail
           python scripts/validate_wiki.py --coverage
           python -m pytest scripts/tests/test_curator_pipeline.py -v
 
@@ -96,6 +98,7 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
+          set -euo pipefail
           if [ -z "$(git status --porcelain raw/)" ]; then
             echo "No new raw/ sources harvested."
             exit 0
