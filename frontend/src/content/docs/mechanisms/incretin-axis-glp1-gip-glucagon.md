@@ -7,8 +7,6 @@ diabetes_subtypes:
 - General
 correlated_conditions:
 - Incretin Axis Physiology (GLP-1, GIP) and Alpha-Cell Glucagon Dysregulation
-- Incretin Axis Physiology (GLP-1, GIP) and Alpha-Cell Glucagon Dysregulation
-- Incretin Axis Physiology (GLP-1, GIP) and Alpha-Cell Glucagon Dysregulation
 affected_systems:
 - Endocrine
 - Gastrointestinal
@@ -42,6 +40,18 @@ sources:
   study_type: Pathophysiology Review
   sample_or_scope: Peer-reviewed publication (The Journal of clinical endocrinology and metabolism, PMC7457958, full_text_oa)
   url_or_doi: https://doi.org/10.1210/clinem/dgaa285
+- title: Standards of medical care in diabetes--2013
+  authors: American Diabetes Association
+  year: 2013
+  study_type: Pathophysiology Review
+  sample_or_scope: Peer-reviewed publication (Diabetes care, PMC3537269, full_text_oa)
+  url_or_doi: https://doi.org/10.2337/dc13-s011
+- title: 'Supplementation with Akkermansia muciniphila in overweight and obese human volunteers: a proof-of-concept exploratory study'
+  authors: Depommier C, Everard A, Druart C, et al.
+  year: 2019
+  study_type: Randomized Controlled Trial (RCT)
+  sample_or_scope: Peer-reviewed publication (Nature medicine, PMC6699990, full_text_oa)
+  url_or_doi: https://doi.org/10.1038/s41591-019-0495-2
 related_pages:
 - /mechanisms/hba1c-cgm-biomarkers/
 - /mechanisms/insulin-signaling-and-resistance/
@@ -91,3 +101,29 @@ Evidence Acquisition
 The aim of the present narrative review is to describe the mechanisms responsible for the development of infertility and PCOS in women with obesity/overweight, with a focus on the emerging role of glucagon-like peptide-1 (GLP-1) receptor agonists (GLP-1 RAs) as a therapeutic option for obese women with PCOS.
 Evidence synthesis
 Weight reduction represents the most significant factor affecting fertility and pregnancy outcomes. Current experimental and clinical evidence suggests the presence of an underlying pathophysiological link between obesity, GLP-1 kinetic alterations, and PCOS pathogenesis. Based on the positive results in patients affected by obesity, with or without diabetes, the administration of GLP-1 RA (mainly liraglutide) alone or in combination with metformin has been investigated in women with obesity and PCOS. Several studies demonstrated significant weight loss and testosterone reduction, with mixed results relative to improvements in insulin...
+
+## Newly Integrated Literature Evidence
+
+### Standards of medical care in diabetes--2013 (2013)
+
+- **Attribution:** American Diabetes Association (2013), *Pathophysiology Review* — Peer-reviewed publication (Diabetes care, PMC3537269, full_text_oa) ([DOI / Source](https://doi.org/10.2337/dc13-s011)).
+
+**Abstract:**
+(No abstract provided.)
+
+**Study Design, Methods & Cohort:**
+Recommendations
+Testing to detect type 2 diabetes and prediabetes in asymptomatic people should be considered in adults of any age who are overweight or obese (BMI ≥25 kg/m2) and who have one or more additional risk factors for diabetes (). In those without these risk factors, testing should begin at age 45. (B)
+If tests are normal, repeat testing at least at 3-year intervals is reasonable. (E)
+To test for diabetes or prediabetes, the A1C, FPG, or 75-g 2-h OGTT are appropriate. (B)
+In those identified with prediabetes, identify and, if appropriate, treat other CVD risk factors. (B)
+Table 4Criteria for testing for diabetes in asymptomatic adult individuals
+1.Testing should be considered in all adults who are overweight (BMI ≥25 kg/m2) and have additional risk factors:• physical inactivity• first-degree relative with diabetes• high-risk race/ethnicity (e.g., African American, Latino, Native American, Asian American, Pacific Islander)• women who delivered a baby weighing >9 lb or were diagnosed with GDM• hypertension (≥140/90 mmHg or on therapy for hypertension)• HDL cholesterol level $< 35$ mg/dL (0.90 mmol/L) and/or a triglyceride level >250 mg/dL (2.82 mmol/L)• women with polycystic ovary syndrome• A1C ≥5.7%, IGT, or IFG on previous testing• other clinical conditions associated with insulin resistance...
+
+### Supplementation with Akkermansia muciniphila in overweight and obese human volunteers: a proof-of-concept exploratory study (2019)
+
+- **Attribution:** Depommier C, Everard A, Druart C, et al. (2019), *Randomized Controlled Trial (RCT)* — Peer-reviewed publication (Nature medicine, PMC6699990, full_text_oa) ([DOI / Source](https://doi.org/10.1038/s41591-019-0495-2)).
+
+**Abstract:**
+Abstract
+Metabolic syndrome is characterized by a constellation of comorbidities that predispose individuals to an increased risk of developing cardiovascular pathologies as well as type 2 diabetes mellitus (T2DM). The gut microbiota is considered as a new key contributor involved in the onset of obesity-related disorders. In humans, studies have provided evidence for a negative correlation between Akkermansia muciniphila abundance and overweight, obesity, untreated T2DM, or hypertension–. As the administration of A.muciniphila has never been investigated in humans, we conducted a randomized double-blind placebo-controlled pilot study in overweight/obese insulin resistant volunteers, 40 were enroled and 32 completed the trial. The primary endpoints were on safety, tolerability and metabolic parameters (i.e., insulin resistance, circulating lipids, visceral adiposity, body mass). The secondary outcomes were the gut barrier function (i.e., plasma lipopolysacharrides (LPS) and gut microbiota composition. In this single-center study, we demonstrated that daily oral supplementation of 1010 bacteria either alive or pasteurized A.muciniphila for 3 months was safe and well tolerated. Compared to the Placebo, pasteurized A.muciniphila improved insulin sensitivity (+28.62±7.02%, P=0.002), reduced insulinemia (-34.08±7.12%, P=0.006) and plasma total cholesterol...

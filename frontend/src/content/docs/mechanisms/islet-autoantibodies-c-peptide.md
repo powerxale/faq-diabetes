@@ -7,9 +7,6 @@ diabetes_subtypes:
 - LADA
 correlated_conditions:
 - Islet Autoantibody Panels and C-Peptide Secretion Assays
-- Islet Autoantibody Panels and C-Peptide Secretion Assays
-- Islet Autoantibody Panels and C-Peptide Secretion Assays
-- Islet Autoantibody Panels and C-Peptide Secretion Assays
 affected_systems:
 - Endocrine
 - Immune
@@ -42,6 +39,12 @@ sources:
   study_type: Clinical Consensus Statement
   sample_or_scope: Peer-reviewed publication (Diabetes care, PMC2797382, full_text_oa)
   url_or_doi: https://doi.org/10.2337/dc10-s011
+- title: Standards of medical care in diabetes--2013
+  authors: American Diabetes Association
+  year: 2013
+  study_type: Pathophysiology Review
+  sample_or_scope: Peer-reviewed publication (Diabetes care, PMC3537269, full_text_oa)
+  url_or_doi: https://doi.org/10.2337/dc13-s011
 related_pages:
 - /comorbidities/autoimmune-thyroid-celiac-overlap/
 - /mechanisms/beta-cell-dysfunction-dedifferentiation/
@@ -119,3 +122,21 @@ hypertension (≥140/90 mmHg or on therapy for hypertension)
 HDL cholesterol level $< 35$ mg/dl (0.90 mmol/l) and/or a triglyceride level >250 mg/dl (2.82 mmol/l)
 women with polycystic ovary syndrome
 A1C ≥5.7%, IGT, or...
+
+## Newly Integrated Literature Evidence
+
+### Standards of medical care in diabetes--2013 (2013)
+
+- **Attribution:** American Diabetes Association (2013), *Pathophysiology Review* — Peer-reviewed publication (Diabetes care, PMC3537269, full_text_oa) ([DOI / Source](https://doi.org/10.2337/dc13-s011)).
+
+**Abstract:**
+(No abstract provided.)
+
+**Study Design, Methods & Cohort:**
+Recommendations
+Testing to detect type 2 diabetes and prediabetes in asymptomatic people should be considered in adults of any age who are overweight or obese (BMI ≥25 kg/m2) and who have one or more additional risk factors for diabetes (). In those without these risk factors, testing should begin at age 45. (B)
+If tests are normal, repeat testing at least at 3-year intervals is reasonable. (E)
+To test for diabetes or prediabetes, the A1C, FPG, or 75-g 2-h OGTT are appropriate. (B)
+In those identified with prediabetes, identify and, if appropriate, treat other CVD risk factors. (B)
+Table 4Criteria for testing for diabetes in asymptomatic adult individuals
+1.Testing should be considered in all adults who are overweight (BMI ≥25 kg/m2) and have additional risk factors:• physical inactivity• first-degree relative with diabetes• high-risk race/ethnicity (e.g., African American, Latino, Native American, Asian American, Pacific Islander)• women who delivered a baby weighing >9 lb or were diagnosed with GDM• hypertension (≥140/90 mmHg or on therapy for hypertension)• HDL cholesterol level $< 35$ mg/dL (0.90 mmol/L) and/or a triglyceride level >250 mg/dL (2.82 mmol/L)• women with polycystic ovary syndrome• A1C ≥5.7%, IGT, or IFG on previous testing• other clinical conditions associated with insulin resistance...

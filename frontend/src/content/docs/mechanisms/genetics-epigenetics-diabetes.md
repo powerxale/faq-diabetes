@@ -8,9 +8,6 @@ diabetes_subtypes:
 - MODY
 correlated_conditions:
 - Genetic Architecture (GWAS, Polygenic Scores) and Epigenetics of Diabetes
-- Genetic Architecture (GWAS, Polygenic Scores) and Epigenetics of Diabetes
-- Genetic Architecture (GWAS, Polygenic Scores) and Epigenetics of Diabetes
-- Genetic Architecture (GWAS, Polygenic Scores) and Epigenetics of Diabetes
 affected_systems:
 - Endocrine
 - Immune
@@ -51,11 +48,18 @@ sources:
   study_type: Pathophysiology Review
   sample_or_scope: Peer-reviewed publication (World journal of oncology, PMC6497009, full_text_oa)
   url_or_doi: https://doi.org/10.14740/wjon1191
+- title: Pathophysiology of Type 2 Diabetes Mellitus
+  authors: Galicia-Garcia U, Benito-Vicente A, Jebari S, et al.
+  year: 2020
+  study_type: Pathophysiology Review
+  sample_or_scope: Peer-reviewed publication (International journal of molecular sciences, PMC7503727, full_text_oa)
+  url_or_doi: https://doi.org/10.3390/ijms21176275
 related_pages:
 - /mechanisms/beta-cell-dysfunction-dedifferentiation/
 - /comorbidities/acute-crises-dka-hhs/
 - /comorbidities/cardiovascular-atherosclerosis/
 - /subtypes/mody-monogenic-subtypes/
+- /mechanisms/metformin-insulin-mechanisms/
 ---
 
 ## Pathophysiological Overview
@@ -101,3 +105,12 @@ Keywords: Alzheimer’s disease, neurodegeneration, β-amyloid peptide, tau...
 Abstract
 Prostate cancer is the second most frequent cancer diagnosis made in men and the fifth leading cause of death worldwide. Prostate cancer may be asymptomatic at the early stage and often has an indolent course that may require only active surveillance. Based on GLOBOCAN 2018 estimates, 1,276,106 new cases of prostate cancer were reported worldwide in 2018, with higher prevalence in the developed countries. Differences in the incidence rates worldwide reflect differences in the use of diagnostic testing. Prostate cancer incidence and mortality rates are strongly related to the age with the highest incidence being seen in elderly men (> 65 years of age). African-American men have the highest incidence rates and more aggressive type of prostate cancer compared to White men. There is no evidence yet on how to prevent prostate cancer; however, it is possible to lower the risk by limiting high-fat foods, increasing the intake of vegetables and fruits and performing more exercise. Screening is highly recommended at age 45 for men with familial history and African-American men. Up-to-date statistics on prostate cancer occurrence and outcomes along with a better understanding of the etiology and causative risk factors are essential for the primary prevention of this disease.
 Keywords: Prostate cancer, Epidemiology, Incidence, Mortality, Trends, Survival, Etiology,...
+
+## Newly Integrated Literature Evidence
+
+### Pathophysiology of Type 2 Diabetes Mellitus (2020)
+
+- **Attribution:** Galicia-Garcia U, Benito-Vicente A, Jebari S, et al. (2020), *Pathophysiology Review* — Peer-reviewed publication (International journal of molecular sciences, PMC7503727, full_text_oa) ([DOI / Source](https://doi.org/10.3390/ijms21176275)).
+
+**Abstract:**
+Type 2 Diabetes Mellitus (T2DM), one of the most common metabolic disorders, is caused by a combination of two primary factors: defective insulin secretion by pancreatic β-cells and the inability of insulin-sensitive tissues to respond appropriately to insulin. Because insulin release and activity are essential processes for glucose homeostasis, the molecular mechanisms involved in the synthesis and release of insulin, as well as in its detection are tightly regulated. Defects in any of the mechanisms involved in these processes can lead to a metabolic imbalance responsible for the development of the disease. This review analyzes the key aspects of T2DM, as well as the molecular mechanisms and pathways implicated in insulin metabolism leading to T2DM and insulin resistance. For that purpose, we summarize the data gathered up until now, focusing especially on insulin synthesis, insulin release, insulin sensing and on the downstream effects on individual insulin-sensitive organs. The review also covers the pathological conditions perpetuating T2DM such as nutritional factors, physical activity, gut dysbiosis and metabolic memory. Additionally, because T2DM is associated with accelerated atherosclerosis development, we review here some of the molecular mechanisms that link T2DM and insulin resistance (IR) as well as cardiovascular risk as one of the most important...

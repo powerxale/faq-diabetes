@@ -152,3 +152,27 @@ This document records chronological curation events, including `INGEST`, `LINT`,
   - `raw/2019-supplementation-with-akkermansia-muciniphila-in-overweight-and-obes.md`
   - `raw/2022-microbiota-in-health-and-diseases.md`
   - `raw/2025-uniprot-the-universal-protein-knowledgebase-in-2025.md`
+
+---
+
+### [2026-12-07 10:09] INGEST: Automated `raw/` Pipeline (7 source(s))
+- **Operation:** Automated `OPERATION 1: INGEST` (deterministic-fallback)
+- **Curator:** Automated Pipeline (`scripts/auto_ingest.py`)
+- **Files Created:**
+  - `mechanisms/metformin-insulin-mechanisms.md`
+- **Files Modified:**
+  - `mechanisms/age-rage-polyol-pathways.md`
+  - `mechanisms/genetics-epigenetics-diabetes.md`
+  - `mechanisms/incretin-axis-glp1-gip-glucagon.md`
+  - `mechanisms/islet-autoantibodies-c-peptide.md`
+  - `mechanisms/lipotoxicity-ectopic-fat.md`
+  - `subtypes/type-1-autoimmune-staging.md`
+  - `subtypes/type-3c-pancreatogenic-diabetes.md`
+- **Raw Sources Marked Ingested:**
+  - `raw/2023-reactive-oxygen-species-toxicity-oxidative-stress-and-antioxidants.md`
+  - `raw/2010-diabetic-neuropathies-update-on-definitions-diagnostic-criteria-est.md`
+  - `raw/2020-pathophysiology-of-type-2-diabetes-mellitus.md`
+  - `raw/2013-standards-of-medical-care-in-diabetes-2013.md`
+  - `raw/2019-supplementation-with-akkermansia-muciniphila-in-overweight-and-obes.md`
+  - `raw/2017-the-mechanisms-of-action-of-metformin.md`
+  - `raw/2020-management-of-latent-autoimmune-diabetes-in-adults-a-consensus-stat.md`

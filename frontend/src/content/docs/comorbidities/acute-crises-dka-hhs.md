@@ -59,6 +59,7 @@ related_pages:
 - /mechanisms/genetics-epigenetics-diabetes/
 - /mechanisms/incretin-axis-glp1-gip-glucagon/
 - /mechanisms/sglt2-incretin-pharmacology/
+- /mechanisms/metformin-insulin-mechanisms/
 ---
 
 ## Pathophysiological Divergence: Classic DKA vs. HHS

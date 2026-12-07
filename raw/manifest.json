@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-07T09:59:43Z",
+  "updated_at": "2026-12-07T10:09:29Z",
   "entries": {
     "10.2337/dc21-1752": {
       "doi": "10.2337/dc21-1752",
@@ -183,7 +183,8 @@
       ],
       "ingest_status": "ingested",
       "ingested_into_slugs": [
-        "/subtypes/lada-pathophysiology/"
+        "/subtypes/lada-pathophysiology/",
+        "/subtypes/type-1-autoimmune-staging/"
       ],
       "ingested_at": "2026-12-05T10:15:56Z"
     },
@@ -511,7 +512,11 @@
       "ingest_status": "ingested",
       "ingested_into_slugs": [
         "/comorbidities/acute-crises-dka-hhs/",
-        "/comorbidities/autoimmune-thyroid-celiac-overlap/"
+        "/comorbidities/autoimmune-thyroid-celiac-overlap/",
+        "/mechanisms/incretin-axis-glp1-gip-glucagon/",
+        "/mechanisms/islet-autoantibodies-c-peptide/",
+        "/mechanisms/metformin-insulin-mechanisms/",
+        "/subtypes/type-3c-pancreatogenic-diabetes/"
       ],
       "ingested_at": "2026-12-05T10:16:09Z"
     },
@@ -607,7 +612,9 @@
       ],
       "ingest_status": "ingested",
       "ingested_into_slugs": [
-        "/mechanisms/beta-cell-dysfunction-dedifferentiation/"
+        "/mechanisms/beta-cell-dysfunction-dedifferentiation/",
+        "/mechanisms/age-rage-polyol-pathways/",
+        "/mechanisms/lipotoxicity-ectopic-fat/"
       ],
       "ingested_at": "2026-12-05T10:16:14Z"
     },
@@ -1196,7 +1203,8 @@
       ],
       "ingest_status": "ingested",
       "ingested_into_slugs": [
-        "/subtypes/type-3c-pancreatogenic-diabetes/"
+        "/subtypes/type-3c-pancreatogenic-diabetes/",
+        "/mechanisms/age-rage-polyol-pathways/"
       ]
     },
     "10.1038/s41591-019-0495-2": {
@@ -1219,7 +1227,8 @@
       ],
       "ingest_status": "ingested",
       "ingested_into_slugs": [
-        "/subtypes/type-3c-pancreatogenic-diabetes/"
+        "/subtypes/type-3c-pancreatogenic-diabetes/",
+        "/mechanisms/incretin-axis-glp1-gip-glucagon/"
       ]
     },
     "10.1038/s41392-022-00974-4": {
@@ -1286,7 +1295,8 @@
       ],
       "ingest_status": "ingested",
       "ingested_into_slugs": [
-        "/mechanisms/incretin-axis-glp1-gip-glucagon/"
+        "/mechanisms/incretin-axis-glp1-gip-glucagon/",
+        "/mechanisms/metformin-insulin-mechanisms/"
       ]
     },
     "10.2337/dc09-s302": {
@@ -1398,7 +1408,9 @@
       ],
       "ingest_status": "ingested",
       "ingested_into_slugs": [
-        "/mechanisms/lipotoxicity-ectopic-fat/"
+        "/mechanisms/lipotoxicity-ectopic-fat/",
+        "/mechanisms/age-rage-polyol-pathways/",
+        "/mechanisms/genetics-epigenetics-diabetes/"
       ]
     },
     "10.1016/j.molmet.2019.09.010": {
