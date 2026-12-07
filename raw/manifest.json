@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-05T10:16:27Z",
+  "updated_at": "2026-12-07T05:31:09Z",
   "entries": {
     "10.2337/dc21-1752": {
       "doi": "10.2337/dc21-1752",
@@ -178,7 +178,8 @@
       "sha256": "c0d2e75075b4e9f0a21be0d9076206f297a408b9bd7838aa02f3f4b66cc1db83",
       "fetched_at": "2026-12-02T21:30:33Z",
       "topic_ids": [
-        "lada-pathophysiology"
+        "lada-pathophysiology",
+        "type-1-autoimmune-staging"
       ],
       "ingest_status": "ingested",
       "ingested_into_slugs": [
@@ -501,7 +502,10 @@
       "fetched_at": "2026-12-02T21:41:47Z",
       "topic_ids": [
         "acute-crises-dka-hhs-pathophysiology",
-        "autoimmune-thyroid-celiac-overlap"
+        "autoimmune-thyroid-celiac-overlap",
+        "type-3c-pancreatogenic-diabetes",
+        "incretin-axis-glp1-gip-glucagon",
+        "islet-autoantibodies-c-peptide-diagnostics"
       ],
       "ingest_status": "ingested",
       "ingested_into_slugs": [
@@ -596,7 +600,9 @@
       "sha256": "65658607aa67fea7df031c122fb8a8e719321d8c9f725a69c6050783e36f2e8e",
       "fetched_at": "2026-12-02T21:47:45Z",
       "topic_ids": [
-        "beta-cell-dysfunction-dedifferentiation"
+        "beta-cell-dysfunction-dedifferentiation",
+        "lipotoxicity-ectopic-fat-metabolism",
+        "age-rage-polyol-microvascular-pathways"
       ],
       "ingest_status": "ingested",
       "ingested_into_slugs": [
@@ -948,6 +954,730 @@
         "/comorbidities/diabetic-retinopathy/"
       ],
       "ingested_at": "2026-12-05T10:16:27Z"
+    },
+    "10.2337/dc23-0504": {
+      "doi": "10.2337/dc23-0504",
+      "pmid": "38011519",
+      "pmcid": "PMC10698220",
+      "title": "Automated Insulin Delivery Systems in Children and Adolescents With Type 1 Diabetes: A Systematic Review and Meta-analysis of Outpatient Randomized Controlled Trials.",
+      "authors": "Zeng B, Gao L, Yang Q, et al.",
+      "year": 2023,
+      "journal": "Diabetes care",
+      "study_type": "Systematic Review / Meta-Analysis",
+      "access_level": "full_text_oa",
+      "quality_score": 89.58,
+      "raw_file": "raw/2023-automated-insulin-delivery-systems-in-children-and-adolescents-with.md",
+      "sha256": "d6eba5b3b7d7cc64d04e7950eb80e72b544c06f1f4633d026b637ca024f27ab5",
+      "fetched_at": "2026-12-07T05:17:01Z",
+      "topic_ids": [
+        "type-1-autoimmune-staging"
+      ],
+      "ingest_status": "pending",
+      "ingested_into_slugs": []
+    },
+    "10.2337/dc15-1419": {
+      "doi": "10.2337/dc15-1419",
+      "pmid": "26404926",
+      "pmcid": "PMC5321245",
+      "title": "Staging presymptomatic type 1 diabetes: a scientific statement of JDRF, the Endocrine Society, and the American Diabetes Association.",
+      "authors": "Insel RA, Dunne JL, Atkinson MA, et al.",
+      "year": 2015,
+      "journal": "Diabetes care",
+      "study_type": "Pathophysiology Review",
+      "access_level": "full_text_oa",
+      "quality_score": 89.28,
+      "raw_file": "raw/2015-staging-presymptomatic-type-1-diabetes-a-scientific-statement-of-jd.md",
+      "sha256": "a0195cebdcb960cf972fd6f52539eb1b1194b7f4a8e62c001370cee84c169033",
+      "fetched_at": "2026-12-07T05:17:19Z",
+      "topic_ids": [
+        "type-1-autoimmune-staging"
+      ],
+      "ingest_status": "pending",
+      "ingested_into_slugs": []
+    },
+    "10.2337/db10-1181": {
+      "doi": "10.2337/db10-1181",
+      "pmid": "21752957",
+      "pmcid": "PMC3161334",
+      "title": "Transcriptome analysis of human diabetic kidney disease.",
+      "authors": "Woroniecka KI, Park AS, Mohtat D, et al.",
+      "year": 2011,
+      "journal": "Diabetes",
+      "study_type": "Pathophysiology Review",
+      "access_level": "full_text_oa",
+      "quality_score": 86.96,
+      "raw_file": "raw/2011-transcriptome-analysis-of-human-diabetic-kidney-disease.md",
+      "sha256": "a764accaf740cb22b93edebea57b7c8448e6fa12d0c8521bf0783a272890c317",
+      "fetched_at": "2026-12-07T05:18:16Z",
+      "topic_ids": [
+        "diabetic-kidney-disease-nephropathy"
+      ],
+      "ingest_status": "pending",
+      "ingested_into_slugs": []
+    },
+    "10.2337/db11-0807": {
+      "doi": "10.2337/db11-0807",
+      "pmid": "22025779",
+      "pmcid": "PMC3198067",
+      "title": "Therapeutic potential of Nrf2 activators in streptozotocin-induced diabetic nephropathy.",
+      "authors": "Zheng H, Whitman SA, Wu W, et al.",
+      "year": 2011,
+      "journal": "Diabetes",
+      "study_type": "Pathophysiology Review",
+      "access_level": "full_text_oa",
+      "quality_score": 86.03,
+      "raw_file": "raw/2011-therapeutic-potential-of-nrf2-activators-in-streptozotocin-induced.md",
+      "sha256": "9251231eda42e9712387e25935a46e07fbda452d1d801a746402ecb39d374bad",
+      "fetched_at": "2026-12-07T05:18:45Z",
+      "topic_ids": [
+        "diabetic-kidney-disease-nephropathy"
+      ],
+      "ingest_status": "pending",
+      "ingested_into_slugs": []
+    },
+    "10.2337/db09-1342": {
+      "doi": "10.2337/db09-1342",
+      "pmid": "20103708",
+      "pmcid": "PMC2844833",
+      "title": "The protective role of Nrf2 in streptozotocin-induced diabetic nephropathy.",
+      "authors": "Jiang T, Huang Z, Lin Y, et al.",
+      "year": 2010,
+      "journal": "Diabetes",
+      "study_type": "Pathophysiology Review",
+      "access_level": "full_text_oa",
+      "quality_score": 85.7,
+      "raw_file": "raw/2010-the-protective-role-of-nrf2-in-streptozotocin-induced-diabetic-neph.md",
+      "sha256": "5998f07961e0dffc178d144d169374b8255edaf5a40084daae43f4917347e942",
+      "fetched_at": "2026-12-07T05:19:02Z",
+      "topic_ids": [
+        "diabetic-kidney-disease-nephropathy"
+      ],
+      "ingest_status": "pending",
+      "ingested_into_slugs": []
+    },
+    "10.2337/dci20-0065": {
+      "doi": "10.2337/dci20-0065",
+      "pmid": "33560999",
+      "pmcid": "PMC8162450",
+      "title": "Monogenic Diabetes: From Genetic Insights to Population-Based Precision in Care. Reflections From a Diabetes Care Editors' Expert Forum.",
+      "authors": "Riddle MC, Philipson LH, Rich SS, et al.",
+      "year": 2020,
+      "journal": "Diabetes care",
+      "study_type": "Pathophysiology Review",
+      "access_level": "full_text_oa",
+      "quality_score": 86.04,
+      "raw_file": "raw/2020-monogenic-diabetes-from-genetic-insights-to-population-based-precis.md",
+      "sha256": "d3707f19bd18f2c3602b326f36b21545e52177df7ba19345f8fdb0bbaac38b96",
+      "fetched_at": "2026-12-07T05:19:13Z",
+      "topic_ids": [
+        "mody-monogenic-subtypes"
+      ],
+      "ingest_status": "pending",
+      "ingested_into_slugs": []
+    },
+    "10.2337/dc19-0747": {
+      "doi": "10.2337/dc19-0747",
+      "pmid": "31704690",
+      "pmcid": "PMC6925576",
+      "title": "Absence of Islet Autoantibodies and Modestly Raised Glucose Values at Diabetes Diagnosis Should Lead to Testing for MODY: Lessons From a 5-Year Pediatric Swedish National Cohort Study.",
+      "authors": "Carlsson A, Shepherd M, Ellard S, et al.",
+      "year": 2020,
+      "journal": "Diabetes care",
+      "study_type": "Pathophysiology Review",
+      "access_level": "full_text_oa",
+      "quality_score": 85.73,
+      "raw_file": "raw/2020-absence-of-islet-autoantibodies-and-modestly-raised-glucose-values.md",
+      "sha256": "175e77c60d132fa399a2c7b723b9acc9195b4fb3bc3e10d185098ed2c61f1e85",
+      "fetched_at": "2026-12-07T05:19:17Z",
+      "topic_ids": [
+        "mody-monogenic-subtypes"
+      ],
+      "ingest_status": "pending",
+      "ingested_into_slugs": []
+    },
+    "10.2337/dc11-0035": {
+      "doi": "10.2337/dc11-0035",
+      "pmid": "21788644",
+      "pmcid": "PMC3142024",
+      "title": "MODY: history, genetics, pathophysiology, and clinical decision making.",
+      "authors": "Fajans SS, Bell GI",
+      "year": 2011,
+      "journal": "Diabetes care",
+      "study_type": "Pathophysiology Review",
+      "access_level": "full_text_oa",
+      "quality_score": 85.18,
+      "raw_file": "raw/2011-mody-history-genetics-pathophysiology-and-clinical-decision-making.md",
+      "sha256": "e1413237b6f04108434c391ddca66e620cbf54da333ab2408a57e3978ffc8252",
+      "fetched_at": "2026-12-07T05:19:38Z",
+      "topic_ids": [
+        "mody-monogenic-subtypes"
+      ],
+      "ingest_status": "pending",
+      "ingested_into_slugs": []
+    },
+    "10.1007/s00125-011-2418-8": {
+      "doi": "10.1007/s00125-011-2418-8",
+      "pmid": "22218698",
+      "pmcid": "PMC3328676",
+      "title": "The development and validation of a clinical prediction model to determine the probability of MODY in patients with young-onset diabetes.",
+      "authors": "Shields BM, McDonald TJ, Ellard S, et al.",
+      "year": 2012,
+      "journal": "Diabetologia",
+      "study_type": "Pathophysiology Review",
+      "access_level": "full_text_oa",
+      "quality_score": 85.02,
+      "raw_file": "raw/2012-the-development-and-validation-of-a-clinical-prediction-model-to-de.md",
+      "sha256": "f772cf44a1c1eca25d4bc6ae77035752fa7186fc8fa636146e7fba76a1cf6be6",
+      "fetched_at": "2026-12-07T05:19:57Z",
+      "topic_ids": [
+        "mody-monogenic-subtypes"
+      ],
+      "ingest_status": "pending",
+      "ingested_into_slugs": []
+    },
+    "10.1007/s00125-017-4226-2": {
+      "doi": "10.1007/s00125-017-4226-2",
+      "pmid": "28314945",
+      "pmcid": "PMC5907633",
+      "title": "Precision diabetes: learning from monogenic diabetes.",
+      "authors": "Hattersley AT, Patel KA",
+      "year": 2017,
+      "journal": "Diabetologia",
+      "study_type": "Pathophysiology Review",
+      "access_level": "full_text_oa",
+      "quality_score": 84.95,
+      "raw_file": "raw/2017-precision-diabetes-learning-from-monogenic-diabetes.md",
+      "sha256": "3fdba441c7b4c9978455e850e65e222bc9a7e34cffccfe8be9c2019d1293e646",
+      "fetched_at": "2026-12-07T05:20:25Z",
+      "topic_ids": [
+        "mody-monogenic-subtypes"
+      ],
+      "ingest_status": "pending",
+      "ingested_into_slugs": []
+    },
+    "10.2337/dc10-1303": {
+      "doi": "10.2337/dc10-1303",
+      "pmid": "20876709",
+      "pmcid": "PMC2945176",
+      "title": "Diabetic neuropathies: update on definitions, diagnostic criteria, estimation of severity, and treatments.",
+      "authors": "Tesfaye S, Boulton AJ, Dyck PJ, et al.",
+      "year": 2010,
+      "journal": "Diabetes care",
+      "study_type": "Pathophysiology Review",
+      "access_level": "full_text_oa",
+      "quality_score": 91.58,
+      "raw_file": "raw/2010-diabetic-neuropathies-update-on-definitions-diagnostic-criteria-est.md",
+      "sha256": "6bdbe16ba533ddff0352ffff1bab619549de948bef234b3bc181d170f78d846d",
+      "fetched_at": "2026-12-07T05:21:05Z",
+      "topic_ids": [
+        "type-3c-pancreatogenic-diabetes",
+        "age-rage-polyol-microvascular-pathways"
+      ],
+      "ingest_status": "pending",
+      "ingested_into_slugs": []
+    },
+    "10.1038/s41591-019-0495-2": {
+      "doi": "10.1038/s41591-019-0495-2",
+      "pmid": "31263284",
+      "pmcid": "PMC6699990",
+      "title": "Supplementation with Akkermansia muciniphila in overweight and obese human volunteers: a proof-of-concept exploratory study.",
+      "authors": "Depommier C, Everard A, Druart C, et al.",
+      "year": 2019,
+      "journal": "Nature medicine",
+      "study_type": "Randomized Controlled Trial (RCT)",
+      "access_level": "full_text_oa",
+      "quality_score": 89.03,
+      "raw_file": "raw/2019-supplementation-with-akkermansia-muciniphila-in-overweight-and-obes.md",
+      "sha256": "e72ac48e64cdc052b3b0843e612dcc8ad7f717c08e1f1828a115ca4d1858b629",
+      "fetched_at": "2026-12-07T05:21:13Z",
+      "topic_ids": [
+        "type-3c-pancreatogenic-diabetes",
+        "incretin-axis-glp1-gip-glucagon"
+      ],
+      "ingest_status": "pending",
+      "ingested_into_slugs": []
+    },
+    "10.1038/s41392-022-00974-4": {
+      "doi": "10.1038/s41392-022-00974-4",
+      "pmid": "35461318",
+      "pmcid": "PMC9034083",
+      "title": "Microbiota in health and diseases.",
+      "authors": "Hou K, Wu ZX, Chen XY, et al.",
+      "year": 2022,
+      "journal": "Signal transduction and targeted therapy",
+      "study_type": "Pathophysiology Review",
+      "access_level": "full_text_oa",
+      "quality_score": 88.0,
+      "raw_file": "raw/2022-microbiota-in-health-and-diseases.md",
+      "sha256": "9467db39b4fdecd50b1f8c90b6e4769026df8972473c0a22e4c90ef448d62de7",
+      "fetched_at": "2026-12-07T05:21:28Z",
+      "topic_ids": [
+        "type-3c-pancreatogenic-diabetes"
+      ],
+      "ingest_status": "pending",
+      "ingested_into_slugs": []
+    },
+    "10.1093/nar/gkae1010": {
+      "doi": "10.1093/nar/gkae1010",
+      "pmid": "39552041",
+      "pmcid": "PMC11701636",
+      "title": "UniProt: the Universal Protein Knowledgebase in 2025.",
+      "authors": "UniProt Consortium",
+      "year": 2025,
+      "journal": "Nucleic acids research",
+      "study_type": "Pathophysiology Review",
+      "access_level": "full_text_oa",
+      "quality_score": 87.97,
+      "raw_file": "raw/2025-uniprot-the-universal-protein-knowledgebase-in-2025.md",
+      "sha256": "b4a3544cc22d341d7fbcf6b377e1a249ec7efae9ef75b360d8f12629e67645b4",
+      "fetched_at": "2026-12-07T05:21:53Z",
+      "topic_ids": [
+        "type-3c-pancreatogenic-diabetes"
+      ],
+      "ingest_status": "pending",
+      "ingested_into_slugs": []
+    },
+    "10.1007/s00125-017-4342-z": {
+      "doi": "10.1007/s00125-017-4342-z",
+      "pmid": "28776086",
+      "pmcid": "PMC5552828",
+      "title": "The mechanisms of action of metformin.",
+      "authors": "Rena G, Hardie DG, Pearson ER",
+      "year": 2017,
+      "journal": "Diabetologia",
+      "study_type": "Pathophysiology Review",
+      "access_level": "full_text_oa",
+      "quality_score": 91.12,
+      "raw_file": "raw/2017-the-mechanisms-of-action-of-metformin.md",
+      "sha256": "559ee3d02184a33f01ed0e9883f34a949c791476869eb6e5d2edf88af27ff47c",
+      "fetched_at": "2026-12-07T05:22:24Z",
+      "topic_ids": [
+        "incretin-axis-glp1-gip-glucagon"
+      ],
+      "ingest_status": "pending",
+      "ingested_into_slugs": []
+    },
+    "10.2337/dc09-s302": {
+      "doi": "10.2337/dc09-s302",
+      "pmid": "19875544",
+      "pmcid": "PMC2811436",
+      "title": "Skeletal muscle insulin resistance is the primary defect in type 2 diabetes.",
+      "authors": "DeFronzo RA, Tripathy D",
+      "year": 2009,
+      "journal": "Diabetes care",
+      "study_type": "Pathophysiology Review",
+      "access_level": "full_text_oa",
+      "quality_score": 90.84,
+      "raw_file": "raw/2009-skeletal-muscle-insulin-resistance-is-the-primary-defect-in-type-2.md",
+      "sha256": "2929a7c06f67d018e887fa1e0cfb57c8f6659daaf472374b95626dd7f0fe5461",
+      "fetched_at": "2026-12-07T05:22:51Z",
+      "topic_ids": [
+        "incretin-axis-glp1-gip-glucagon"
+      ],
+      "ingest_status": "pending",
+      "ingested_into_slugs": []
+    },
+    "10.1210/clinem/dgaa285": {
+      "doi": "10.1210/clinem/dgaa285",
+      "pmid": "32442310",
+      "pmcid": "PMC7457958",
+      "title": "Obesity, Polycystic Ovary Syndrome, and Infertility: A New Avenue for GLP-1 Receptor Agonists.",
+      "authors": "Cena H, Chiovato L, Nappi RE",
+      "year": 2020,
+      "journal": "The Journal of clinical endocrinology and metabolism",
+      "study_type": "Pathophysiology Review",
+      "access_level": "full_text_oa",
+      "quality_score": 89.65,
+      "raw_file": "raw/2020-obesity-polycystic-ovary-syndrome-and-infertility-a-new-avenue-for.md",
+      "sha256": "0ac2d977d908f489bade605ddad318bc14b5970cf683c108f8d4447e57bc1aea",
+      "fetched_at": "2026-12-07T05:22:55Z",
+      "topic_ids": [
+        "incretin-axis-glp1-gip-glucagon"
+      ],
+      "ingest_status": "pending",
+      "ingested_into_slugs": []
+    },
+    "10.1016/j.cmet.2011.12.018": {
+      "doi": "10.1016/j.cmet.2011.12.018",
+      "pmid": "22405066",
+      "pmcid": "PMC3314979",
+      "title": "FAT SIGNALS--lipases and lipolysis in lipid metabolism and signaling.",
+      "authors": "Zechner R, Zimmermann R, Eichmann TO, et al.",
+      "year": 2012,
+      "journal": "Cell metabolism",
+      "study_type": "Pathophysiology Review",
+      "access_level": "full_text_oa",
+      "quality_score": 88.85,
+      "raw_file": "raw/2012-fat-signals-lipases-and-lipolysis-in-lipid-metabolism-and-signaling.md",
+      "sha256": "6ecaf1e9a0eb23af299af03e6fc7edbbec63352e80a91da9b433d4d26e95df8e",
+      "fetched_at": "2026-12-07T05:23:25Z",
+      "topic_ids": [
+        "lipotoxicity-ectopic-fat-metabolism"
+      ],
+      "ingest_status": "pending",
+      "ingested_into_slugs": []
+    },
+    "10.1038/s41392-024-01931-z": {
+      "doi": "10.1038/s41392-024-01931-z",
+      "pmid": "39289339",
+      "pmcid": "PMC11408715",
+      "title": "Glucagon-like peptide-1 receptor: mechanisms and advances in therapy.",
+      "authors": "Zheng Z, Zong Y, Ma Y, et al.",
+      "year": 2024,
+      "journal": "Signal transduction and targeted therapy",
+      "study_type": "Pathophysiology Review",
+      "access_level": "full_text_oa",
+      "quality_score": 85.0,
+      "raw_file": "raw/2024-glucagon-like-peptide-1-receptor-mechanisms-and-advances-in-therapy.md",
+      "sha256": "be7d79aaac84a8aa9b3d065999573a4599babc2ef51d991752d6d2b9651351a8",
+      "fetched_at": "2026-12-07T05:23:37Z",
+      "topic_ids": [
+        "lipotoxicity-ectopic-fat-metabolism"
+      ],
+      "ingest_status": "pending",
+      "ingested_into_slugs": []
+    },
+    "10.3390/ijms21176275": {
+      "doi": "10.3390/ijms21176275",
+      "pmid": "32872570",
+      "pmcid": "PMC7503727",
+      "title": "Pathophysiology of Type 2 Diabetes Mellitus.",
+      "authors": "Galicia-Garcia U, Benito-Vicente A, Jebari S, et al.",
+      "year": 2020,
+      "journal": "International journal of molecular sciences",
+      "study_type": "Pathophysiology Review",
+      "access_level": "full_text_oa",
+      "quality_score": 84.0,
+      "raw_file": "raw/2020-pathophysiology-of-type-2-diabetes-mellitus.md",
+      "sha256": "e8d58eb5e8f932cc739c0bbfdf25f2eb2975bbd2a4c3041f7f1a320bfaf846f9",
+      "fetched_at": "2026-12-07T05:23:57Z",
+      "topic_ids": [
+        "lipotoxicity-ectopic-fat-metabolism",
+        "age-rage-polyol-microvascular-pathways",
+        "genetics-epigenetics-diabetes-risk"
+      ],
+      "ingest_status": "pending",
+      "ingested_into_slugs": []
+    },
+    "10.1016/j.molmet.2019.09.010": {
+      "doi": "10.1016/j.molmet.2019.09.010",
+      "pmid": "31767182",
+      "pmcid": "PMC6812410",
+      "title": "Glucagon-like peptide 1 (GLP-1).",
+      "authors": "Müller TD, Finan B, Bloom SR, et al.",
+      "year": 2019,
+      "journal": "Molecular metabolism",
+      "study_type": "Pathophysiology Review",
+      "access_level": "full_text_oa",
+      "quality_score": 82.5,
+      "raw_file": "raw/2019-glucagon-like-peptide-1-glp-1.md",
+      "sha256": "1560da3a760cb756c4886e614cb8641596a0d541412ff85032d0c10e2c408bf2",
+      "fetched_at": "2026-12-07T05:24:26Z",
+      "topic_ids": [
+        "lipotoxicity-ectopic-fat-metabolism"
+      ],
+      "ingest_status": "pending",
+      "ingested_into_slugs": []
+    },
+    "10.3390/antiox11122345": {
+      "doi": "10.3390/antiox11122345",
+      "pmid": "36552553",
+      "pmcid": "PMC9774434",
+      "title": "Nrf2 and Oxidative Stress: A General Overview of Mechanisms and Implications in Human Disease.",
+      "authors": "Ngo V, Duennwald ML",
+      "year": 2022,
+      "journal": "Antioxidants (Basel, Switzerland)",
+      "study_type": "Pathophysiology Review",
+      "access_level": "full_text_oa",
+      "quality_score": 85.16,
+      "raw_file": "raw/2022-nrf2-and-oxidative-stress-a-general-overview-of-mechanisms-and-impl.md",
+      "sha256": "58e1585fa25ba2045b348c91cd8d66a60903d9c9ad4f0f082ddcba59b0a949b0",
+      "fetched_at": "2026-12-07T05:25:38Z",
+      "topic_ids": [
+        "age-rage-polyol-microvascular-pathways"
+      ],
+      "ingest_status": "pending",
+      "ingested_into_slugs": []
+    },
+    "10.3390/biom12040542": {
+      "doi": "10.3390/biom12040542",
+      "pmid": "35454131",
+      "pmcid": "PMC9030615",
+      "title": "Advanced Glycation End Products and Diabetes Mellitus: Mechanisms and Perspectives.",
+      "authors": "Khalid M, Petroianu G, Adem A",
+      "year": 2022,
+      "journal": "Biomolecules",
+      "study_type": "Pathophysiology Review",
+      "access_level": "full_text_oa",
+      "quality_score": 84.37,
+      "raw_file": "raw/2022-advanced-glycation-end-products-and-diabetes-mellitus-mechanisms-an.md",
+      "sha256": "100b1053ef78cec49dafc332751c820e211694fd5a38ee60ae28313f626f1ab9",
+      "fetched_at": "2026-12-07T05:25:48Z",
+      "topic_ids": [
+        "age-rage-polyol-microvascular-pathways"
+      ],
+      "ingest_status": "pending",
+      "ingested_into_slugs": []
+    },
+    "10.1210/er.2015-1137": {
+      "doi": "10.1210/er.2015-1137",
+      "pmid": "27159875",
+      "pmcid": "PMC4890267",
+      "title": "Sex and Gender Differences in Risk, Pathophysiology and Complications of Type 2 Diabetes Mellitus.",
+      "authors": "Kautzky-Willer A, Harreiter J, Pacini G",
+      "year": 2016,
+      "journal": "Endocrine reviews",
+      "study_type": "Pathophysiology Review",
+      "access_level": "full_text_oa",
+      "quality_score": 90.92,
+      "raw_file": "raw/2016-sex-and-gender-differences-in-risk-pathophysiology-and-complication.md",
+      "sha256": "f57eecf133475f4a2c0991bbfedc5d725f6bd3ba4c5222a2fcc846fc0b643526",
+      "fetched_at": "2026-12-07T05:26:57Z",
+      "topic_ids": [
+        "genetics-epigenetics-diabetes-risk"
+      ],
+      "ingest_status": "pending",
+      "ingested_into_slugs": []
+    },
+    "10.1007/s00125-023-05964-x": {
+      "doi": "10.1007/s00125-023-05964-x",
+      "pmid": "37452207",
+      "pmcid": "PMC10390394",
+      "title": "Genetics of diabetes-associated microvascular complications.",
+      "authors": "Lyssenko V, Vaag A",
+      "year": 2023,
+      "journal": "Diabetologia",
+      "study_type": "Pathophysiology Review",
+      "access_level": "full_text_oa",
+      "quality_score": 89.48,
+      "raw_file": "raw/2023-genetics-of-diabetes-associated-microvascular-complications.md",
+      "sha256": "f9f459329e1bbd39e02948f248603e948225e973584eb4adb0753b91cad4679d",
+      "fetched_at": "2026-12-07T05:27:19Z",
+      "topic_ids": [
+        "genetics-epigenetics-diabetes-risk"
+      ],
+      "ingest_status": "pending",
+      "ingested_into_slugs": []
+    },
+    "10.3390/molecules25245789": {
+      "doi": "10.3390/molecules25245789",
+      "pmid": "33302541",
+      "pmcid": "PMC7764106",
+      "title": "Comprehensive Review on Alzheimer's Disease: Causes and Treatment.",
+      "authors": "Breijyeh Z, Karaman R",
+      "year": 2020,
+      "journal": "Molecules (Basel, Switzerland)",
+      "study_type": "Pathophysiology Review",
+      "access_level": "full_text_oa",
+      "quality_score": 83.93,
+      "raw_file": "raw/2020-comprehensive-review-on-alzheimer-s-disease-causes-and-treatment.md",
+      "sha256": "255848f81c072e5160f961c2a9dcbc32f6a9be49e494bc092d8cc13853ccee39",
+      "fetched_at": "2026-12-07T05:27:39Z",
+      "topic_ids": [
+        "genetics-epigenetics-diabetes-risk"
+      ],
+      "ingest_status": "pending",
+      "ingested_into_slugs": []
+    },
+    "10.14740/wjon1191": {
+      "doi": "10.14740/wjon1191",
+      "pmid": "31068988",
+      "pmcid": "PMC6497009",
+      "title": "Epidemiology of Prostate Cancer.",
+      "authors": "Rawla P",
+      "year": 2019,
+      "journal": "World journal of oncology",
+      "study_type": "Pathophysiology Review",
+      "access_level": "full_text_oa",
+      "quality_score": 83.84,
+      "raw_file": "raw/2019-epidemiology-of-prostate-cancer.md",
+      "sha256": "129b7a75a3e257d959ff11877eaae9d7f691e965a8378354e148df77517fa2c1",
+      "fetched_at": "2026-12-07T05:27:48Z",
+      "topic_ids": [
+        "genetics-epigenetics-diabetes-risk"
+      ],
+      "ingest_status": "pending",
+      "ingested_into_slugs": []
+    },
+    "10.2337/dc10-s062": {
+      "doi": "10.2337/dc10-s062",
+      "pmid": "20042775",
+      "pmcid": "PMC2797383",
+      "title": "Diagnosis and classification of diabetes mellitus.",
+      "authors": "American Diabetes Association",
+      "year": 2010,
+      "journal": "Diabetes care",
+      "study_type": "Clinical Consensus Statement",
+      "access_level": "full_text_oa",
+      "quality_score": 92.0,
+      "raw_file": "raw/2010-diagnosis-and-classification-of-diabetes-mellitus.md",
+      "sha256": "9203721596dcbc44404711e19ee22e52a9adda98dba80262fc554327d938d5af",
+      "fetched_at": "2026-12-07T05:28:01Z",
+      "topic_ids": [
+        "islet-autoantibodies-c-peptide-diagnostics"
+      ],
+      "ingest_status": "pending",
+      "ingested_into_slugs": []
+    },
+    "10.2337/dc09-1848": {
+      "doi": "10.2337/dc09-1848",
+      "pmid": "20190296",
+      "pmcid": "PMC2827530",
+      "title": "International association of diabetes and pregnancy study groups recommendations on the diagnosis and classification of hyperglycemia in pregnancy.",
+      "authors": "International Association of Diabetes and Pregnancy Study Groups Consensus Panel, Metzger BE, Gabbe SG, et al.",
+      "year": 2010,
+      "journal": "Diabetes care",
+      "study_type": "Clinical Consensus Statement",
+      "access_level": "full_text_oa",
+      "quality_score": 92.0,
+      "raw_file": "raw/2010-international-association-of-diabetes-and-pregnancy-study-groups-re.md",
+      "sha256": "cdb72fd8c3d827c79bfcb5fe0bfe11a3e895017b41899f21b5d896eeb1b00449",
+      "fetched_at": "2026-12-07T05:28:34Z",
+      "topic_ids": [
+        "islet-autoantibodies-c-peptide-diagnostics"
+      ],
+      "ingest_status": "pending",
+      "ingested_into_slugs": []
+    },
+    "10.2337/dc11-s062": {
+      "doi": "10.2337/dc11-s062",
+      "pmid": "21193628",
+      "pmcid": "PMC3006051",
+      "title": "Diagnosis and classification of diabetes mellitus.",
+      "authors": "American Diabetes Association",
+      "year": 2011,
+      "journal": "Diabetes care",
+      "study_type": "Clinical Consensus Statement",
+      "access_level": "full_text_oa",
+      "quality_score": 92.0,
+      "raw_file": "raw/2011-diagnosis-and-classification-of-diabetes-mellitus.md",
+      "sha256": "4880a3c83676cdc64cc2978ad9c6e2dc96fa2cead2e3441ca8b50af4d941a2c3",
+      "fetched_at": "2026-12-07T05:28:44Z",
+      "topic_ids": [
+        "islet-autoantibodies-c-peptide-diagnostics"
+      ],
+      "ingest_status": "pending",
+      "ingested_into_slugs": []
+    },
+    "10.2337/dc10-s011": {
+      "doi": "10.2337/dc10-s011",
+      "pmid": "20042772",
+      "pmcid": "PMC2797382",
+      "title": "Standards of medical care in diabetes--2010.",
+      "authors": "American Diabetes Association",
+      "year": 2010,
+      "journal": "Diabetes care",
+      "study_type": "Clinical Consensus Statement",
+      "access_level": "full_text_oa",
+      "quality_score": 91.85,
+      "raw_file": "raw/2010-standards-of-medical-care-in-diabetes-2010.md",
+      "sha256": "bd19779e04b148f671327565d6558d4b94a28d163991e6fa8d8821f4d83fdcd0",
+      "fetched_at": "2026-12-07T05:29:04Z",
+      "topic_ids": [
+        "islet-autoantibodies-c-peptide-diagnostics"
+      ],
+      "ingest_status": "pending",
+      "ingested_into_slugs": []
+    },
+    "10.1161/circulationaha.122.061732": {
+      "doi": "10.1161/circulationaha.122.061732",
+      "pmid": "36315602",
+      "pmcid": "PMC9624240",
+      "title": "Critical Reanalysis of the Mechanisms Underlying the Cardiorenal Benefits of SGLT2 Inhibitors and Reaffirmation of the Nutrient Deprivation Signaling/Autophagy Hypothesis.",
+      "authors": "Packer M",
+      "year": 2022,
+      "journal": "Circulation",
+      "study_type": "Pathophysiology Review",
+      "access_level": "full_text_oa",
+      "quality_score": 93.92,
+      "raw_file": "raw/2022-critical-reanalysis-of-the-mechanisms-underlying-the-cardiorenal-be.md",
+      "sha256": "343e476eac8356398bc684877b8350f3ca4ab84801a8618760b1b608727d1813",
+      "fetched_at": "2026-12-07T05:29:40Z",
+      "topic_ids": [
+        "pharmacologic-mechanisms-incretin-sglt2"
+      ],
+      "ingest_status": "pending",
+      "ingested_into_slugs": []
+    },
+    "10.3389/fendo.2024.1431292": {
+      "doi": "10.3389/fendo.2024.1431292",
+      "pmid": "39114288",
+      "pmcid": "PMC11304055",
+      "title": "Mechanisms of action and therapeutic applications of GLP-1 and dual GIP/GLP-1 receptor agonists.",
+      "authors": "Liu QK",
+      "year": 2024,
+      "journal": "Frontiers in endocrinology",
+      "study_type": "Pathophysiology Review",
+      "access_level": "full_text_oa",
+      "quality_score": 81.49,
+      "raw_file": "raw/2024-mechanisms-of-action-and-therapeutic-applications-of-glp-1-and-dual.md",
+      "sha256": "29f7c5213ee7e5a1cdd317991e3d19a8581ab727934671e695223dd975eb9d0b",
+      "fetched_at": "2026-12-07T05:30:05Z",
+      "topic_ids": [
+        "pharmacologic-mechanisms-incretin-sglt2"
+      ],
+      "ingest_status": "pending",
+      "ingested_into_slugs": []
+    },
+    "10.3390/ijms23073651": {
+      "doi": "10.3390/ijms23073651",
+      "pmid": "35409011",
+      "pmcid": "PMC8998569",
+      "title": "An Overview of the Cardiorenal Protective Mechanisms of SGLT2 Inhibitors.",
+      "authors": "Salvatore T, Galiero R, Caturano A, et al.",
+      "year": 2022,
+      "journal": "International journal of molecular sciences",
+      "study_type": "Pathophysiology Review",
+      "access_level": "full_text_oa",
+      "quality_score": 80.57,
+      "raw_file": "raw/2022-an-overview-of-the-cardiorenal-protective-mechanisms-of-sglt2-inhib.md",
+      "sha256": "4c7de37e4a92a48c3e54ccc9023acd7dce8438dd17c5611112b7907fd7e64b3e",
+      "fetched_at": "2026-12-07T05:30:26Z",
+      "topic_ids": [
+        "pharmacologic-mechanisms-incretin-sglt2"
+      ],
+      "ingest_status": "pending",
+      "ingested_into_slugs": []
+    },
+    "10.1016/j.jacbts.2020.02.004": {
+      "doi": "10.1016/j.jacbts.2020.02.004",
+      "pmid": "32613148",
+      "pmcid": "PMC7315190",
+      "title": "Mechanisms of Cardiovascular Benefits of Sodium Glucose Co-Transporter 2 (SGLT2) Inhibitors: A State-of-the-Art Review.",
+      "authors": "Lopaschuk GD, Verma S",
+      "year": 2020,
+      "journal": "JACC. Basic to translational science",
+      "study_type": "Pathophysiology Review",
+      "access_level": "full_text_oa",
+      "quality_score": 80.24,
+      "raw_file": "raw/2020-mechanisms-of-cardiovascular-benefits-of-sodium-glucose-co-transpor.md",
+      "sha256": "2a4b4bfc563561f44d3fe3b70baea6572ad10d4b0bc6971edecbf5f7ec0970d7",
+      "fetched_at": "2026-12-07T05:30:50Z",
+      "topic_ids": [
+        "pharmacologic-mechanisms-incretin-sglt2"
+      ],
+      "ingest_status": "pending",
+      "ingested_into_slugs": []
+    },
+    "10.1186/s12933-022-01474-z": {
+      "doi": "10.1186/s12933-022-01474-z",
+      "pmid": "35296336",
+      "pmcid": "PMC8925229",
+      "title": "The effect of DPP-4 inhibitors, GLP-1 receptor agonists and SGLT-2 inhibitors on cardiorenal outcomes: a network meta-analysis of 23 CVOTs.",
+      "authors": "Giugliano D, Longo M, Signoriello S, et al.",
+      "year": 2022,
+      "journal": "Cardiovascular diabetology",
+      "study_type": "Systematic Review / Meta-Analysis",
+      "access_level": "full_text_oa",
+      "quality_score": 78.77,
+      "raw_file": "raw/2022-the-effect-of-dpp-4-inhibitors-glp-1-receptor-agonists-and-sglt-2-i.md",
+      "sha256": "050cbd40a2f315887a8bd0f25471cb0629433ed96f9573d51f0c2683c8569a6e",
+      "fetched_at": "2026-12-07T05:31:09Z",
+      "topic_ids": [
+        "pharmacologic-mechanisms-incretin-sglt2"
+      ],
+      "ingest_status": "pending",
+      "ingested_into_slugs": []
     }
   }
 }
