@@ -211,18 +211,23 @@ def parse_raw_file(raw_path: Path, raw_dir: Path) -> RawDocument:
     )
 
 
-def _derive_target_slug(
+def _derive_target_slugs(
     raw_doc: RawDocument,
     entry: dict[str, Any],
     topic_map: dict[str, dict[str, Any]],
-) -> tuple[str, dict[str, Any] | None]:
+) -> list[tuple[str, dict[str, Any] | None]]:
     topic_ids = entry.get("topic_ids") or raw_doc.topic_ids
+    matched: list[tuple[str, dict[str, Any] | None]] = []
+    seen_slugs: set[str] = set()
     for tid in topic_ids:
         topic = topic_map.get(str(tid))
         if topic and topic.get("target_wiki_slugs"):
             slug = str(topic["target_wiki_slugs"][0])
-            if VALID_SLUG_RE.match(slug):
-                return slug, topic
+            if VALID_SLUG_RE.match(slug) and slug not in seen_slugs:
+                seen_slugs.add(slug)
+                matched.append((slug, topic))
+    if matched:
+        return matched
 
     fm, _ = validate_wiki.extract_frontmatter(raw_doc.path.read_text(encoding="utf-8"))
     explicit_slug = str(fm.get("target_slug") or "").strip()
@@ -231,13 +236,21 @@ def _derive_target_slug(
         if not normalized.startswith("/"):
             normalized = f"/{normalized}"
         if VALID_SLUG_RE.match(normalized):
-            return normalized, None
+            return [(normalized, None)]
 
     cat = raw_doc.target_category
     if cat not in CATEGORY_ORDER:
         cat = "mechanisms"
     slug_name = fetch_sources.slugify(raw_doc.title or raw_doc.path.stem, max_len=60)
-    return f"/{cat}/{slug_name}/", None
+    return [(f"/{cat}/{slug_name}/", None)]
+
+
+def _derive_target_slug(
+    raw_doc: RawDocument,
+    entry: dict[str, Any],
+    topic_map: dict[str, dict[str, Any]],
+) -> tuple[str, dict[str, Any] | None]:
+    return _derive_target_slugs(raw_doc, entry, topic_map)[0]
 
 
 def discover_pending_items(
@@ -305,8 +318,19 @@ def discover_pending_items(
             normalized_filter = f"/{normalized_filter}"
 
     for key, entry in entries.items():
-        if entry.get("ingest_status") == "ingested":
-            continue
+        is_ingested = entry.get("ingest_status") == "ingested"
+        ingested_slugs = {str(s) for s in (entry.get("ingested_into_slugs") or [])}
+        if is_ingested:
+            has_uningested_topic = False
+            for tid in entry.get("topic_ids") or []:
+                topic_cfg = topic_map.get(str(tid))
+                if topic_cfg and topic_cfg.get("target_wiki_slugs"):
+                    candidate_slug = str(topic_cfg["target_wiki_slugs"][0])
+                    if VALID_SLUG_RE.match(candidate_slug) and candidate_slug not in ingested_slugs:
+                        has_uningested_topic = True
+                        break
+            if not has_uningested_topic:
+                continue
         rel_file = str(entry.get("raw_file") or "").strip()
         if not rel_file:
             continue
@@ -316,18 +340,20 @@ def discover_pending_items(
             logger.warning("Skipping manifest entry %s: raw file missing at %s", key, raw_path)
             continue
         raw_doc = parse_raw_file(raw_path, raw_dir)
-        target_slug, topic = _derive_target_slug(raw_doc, entry, topic_map)
-        if normalized_filter and target_slug != normalized_filter:
-            continue
-        grouped.setdefault(target_slug, []).append(
-            PendingItem(
-                manifest_key=key,
-                manifest_entry=entry,
-                raw_doc=raw_doc,
-                target_slug=target_slug,
-                topic=topic,
+        for target_slug, topic in _derive_target_slugs(raw_doc, entry, topic_map):
+            if is_ingested and target_slug in ingested_slugs:
+                continue
+            if normalized_filter and target_slug != normalized_filter:
+                continue
+            grouped.setdefault(target_slug, []).append(
+                PendingItem(
+                    manifest_key=key,
+                    manifest_entry=entry,
+                    raw_doc=raw_doc,
+                    target_slug=target_slug,
+                    topic=topic,
+                )
             )
-        )
 
     return manifest, grouped
 

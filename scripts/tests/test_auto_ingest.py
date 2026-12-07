@@ -507,3 +507,60 @@ def test_auto_ingest_generates_and_preserves_plain_summary_and_validator_checks(
     errors, _, _ = validate_wiki.validate_wiki_corpus(ws["docs_dir"], ws["catalog_path"])
     assert any("Unsafe HTML" in e for e in errors)
     assert any("key_takeaways" in e for e in errors)
+
+
+def test_discover_pending_items_includes_reused_topic_slugs(tmp_path: Path) -> None:
+    """Reused already-ingested manifest entries are queued for newly added un-ingested topic slugs."""
+    ws = _bootstrap_workspace(tmp_path)
+    raw_file = _write_raw_paper(
+        ws["raw_dir"],
+        "2024-shared-review.md",
+        title="Shared LADA and MODY Genetics Review",
+        doi="10.2337/dc24-7007",
+        topic_id="lada-pathophysiology",
+    )
+    manifest = {
+        "version": 1,
+        "updated_at": "2026-12-07T00:00:00Z",
+        "entries": {
+            "10.2337/dc24-7007": {
+                "doi": "10.2337/dc24-7007",
+                "title": "Shared LADA and MODY Genetics Review",
+                "authors": "Patel R et al.",
+                "year": 2024,
+                "study_type": "Systematic Review / Meta-Analysis",
+                "raw_file": f"raw/{raw_file.name}",
+                "topic_ids": ["lada-pathophysiology", "mody-monogenic-subtypes"],
+                "ingest_status": "ingested",
+                "ingested_into_slugs": ["/subtypes/lada-pathophysiology/"],
+            }
+        },
+    }
+    ws["manifest_path"].write_text(json.dumps(manifest), encoding="utf-8")
+
+    _, grouped = auto_ingest.discover_pending_items(
+        raw_dir=ws["raw_dir"],
+        manifest_path=ws["manifest_path"],
+        taxonomy_path=ws["taxonomy_path"],
+    )
+    assert "/subtypes/mody-monogenic-subtypes/" in grouped
+    assert "/subtypes/lada-pathophysiology/" not in grouped
+
+    result = auto_ingest.run_auto_ingest(
+        raw_dir=ws["raw_dir"],
+        manifest_path=ws["manifest_path"],
+        taxonomy_path=ws["taxonomy_path"],
+        docs_dir=ws["docs_dir"],
+        catalog_path=ws["catalog_path"],
+        log_path=ws["log_path"],
+        use_llm=False,
+    )
+    assert result["errors"] == []
+    assert (ws["docs_dir"] / "subtypes" / "mody-monogenic-subtypes.md").exists()
+
+    _, grouped_after = auto_ingest.discover_pending_items(
+        raw_dir=ws["raw_dir"],
+        manifest_path=ws["manifest_path"],
+        taxonomy_path=ws["taxonomy_path"],
+    )
+    assert grouped_after == {}
