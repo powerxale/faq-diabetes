@@ -6,8 +6,8 @@ on:
   pull_request:
     branches: [main]
   schedule:
-    # Weekly security audit every Monday at 04:00 UTC
-    - cron: '0 4 * * 1'
+    # Weekly security audit every Monday at 04:23 UTC (off-minute to avoid top-of-hour queue congestion)
+    - cron: '23 4 * * 1'
   workflow_dispatch:
 
 permissions:
@@ -83,6 +83,7 @@ jobs:
 
       - name: Install locked Python security tools
         run: |
+          set -euo pipefail
           python -m pip install -r backend/requirements-dev.lock
           python -m pip install --no-deps -e ./backend
 
@@ -115,5 +116,6 @@ jobs:
 
       - name: Audit GitHub Actions workflows with zizmor
         run: |
+          set -euo pipefail
           python -m pip install --upgrade pip && pip install "zizmor>=1.0,<2.0"
           zizmor .github/workflows

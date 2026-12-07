@@ -47,8 +47,7 @@ jobs:
           cache-dependency-path: backend/requirements-dev.lock
 
       - name: Install locked Python dependencies
-        run: |
-          python -m pip install -r backend/requirements-dev.lock
+        run: python -m pip install -r backend/requirements-dev.lock
 
       - name: Run automated raw/ ingestion
         env:
@@ -56,18 +55,20 @@ jobs:
           INPUT_USE_LLM: ${{ inputs.use_llm }}
           INPUT_DRY_RUN: ${{ inputs.dry_run }}
         run: |
-          ARGS=""
-          if [ "$INPUT_USE_LLM" = "false" ]; then
-            ARGS="$ARGS --no-llm"
+          set -euo pipefail
+          ARGS=()
+          if [ "${INPUT_USE_LLM:-}" = "false" ]; then
+            ARGS+=(--no-llm)
           fi
-          if [ "$INPUT_DRY_RUN" = "true" ]; then
-            ARGS="$ARGS --dry-run"
+          if [ "${INPUT_DRY_RUN:-}" = "true" ]; then
+            ARGS+=(--dry-run)
           fi
-          python scripts/auto_ingest.py $ARGS
+          python scripts/auto_ingest.py "${ARGS[@]}"
 
       - name: Check if ingestion produced changes
         id: changes
         run: |
+          set -euo pipefail
           if [ -z "$(git status --porcelain frontend/ raw/manifest.json)" ]; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
             echo "No new wiki articles or manifest updates produced."
@@ -78,6 +79,7 @@ jobs:
       - name: Validate wiki schema, link graph, and auto-ingest tests
         if: steps.changes.outputs.changed == 'true'
         run: |
+          set -euo pipefail
           python scripts/validate_wiki.py --coverage
           python -m pytest scripts/tests/test_auto_ingest.py -v
 
@@ -93,6 +95,7 @@ jobs:
         if: steps.changes.outputs.changed == 'true'
         working-directory: frontend
         run: |
+          set -euo pipefail
           npm ci
           npm run build
           npm run typecheck
@@ -101,17 +104,41 @@ jobs:
       - name: Create Pull Request with curated articles
         if: steps.changes.outputs.changed == 'true'
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          AUTOMATION_PAT: ${{ secrets.AUTOMATION_PAT }}
+          FALLBACK_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
+          set -euo pipefail
+          if [ -n "${AUTOMATION_PAT:-}" ]; then
+            export GH_TOKEN="$AUTOMATION_PAT"
+            AUTO_MERGE="true"
+          else
+            export GH_TOKEN="$FALLBACK_TOKEN"
+            AUTO_MERGE="false"
+          fi
           BRANCH="ingest/auto-$(date -u +%Y%m%d-%H%M%S)"
+          gh auth setup-git --hostname github.com
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git checkout -b "$BRANCH"
           git add frontend/src/content/docs/ frontend/src/data/corpus.json raw/manifest.json
           git commit -m "content(wiki): automated ingest of new raw/ literature"
-          git push "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "$BRANCH"
-          gh pr create \
+          git push -u origin "$BRANCH"
+          BODY="$(printf 'Automated `OPERATION 1: INGEST` via `scripts/auto_ingest.py`.\n\n- Updated curated `.md` articles in `frontend/src/content/docs/`\n- Synchronized `catalog.md`, `log.md`, `raw/manifest.json`, and `frontend/src/data/corpus.json`\n- Passed `validate_wiki.py --coverage`, `pytest`, `npm run build`, `npm run typecheck`, and `npm test`.')"
+          PR_URL="$(gh pr create \
             --base main \
             --head "$BRANCH" \
             --title "content(wiki): automated ingest of new raw/ sources ($(date -u +%Y-%m-%d))" \
-            --body "Automated \`OPERATION 1: INGEST\` via \`scripts/auto_ingest.py\`.\n\n- Updated curated \`.md\` articles in \`frontend/src/content/docs/\`\n- Synchronized \`catalog.md\`, \`log.md\`, \`raw/manifest.json\`, and \`frontend/src/data/corpus.json\`\n- Passed \`validate_wiki.py --coverage\`, \`pytest\`, \`npm run build\`, \`npm run typecheck\`, and \`npm test\`."
+            --body "$BODY")"
+          echo "Created PR: $PR_URL"
+          if [ "$AUTO_MERGE" = "true" ]; then
+            for attempt in 1 2 3; do
+              if gh pr merge --auto --squash "$PR_URL"; then
+                break
+              fi
+              if [ "$attempt" -eq 3 ]; then
+                echo "Error: Failed to enable auto-merge on $PR_URL" >&2
+                exit 1
+              fi
+              sleep 3
+            done
+          fi

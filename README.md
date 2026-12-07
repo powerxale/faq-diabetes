@@ -183,6 +183,7 @@ Local curators and scheduled GitHub Actions workflows maintain the archive using
 - **Harvest Open Access Sources:** `python scripts/fetch_sources.py --fill-gaps` stages peer-reviewed Open Access full text into `raw/` and `raw/manifest.json` (`ingest_status: "pending"`).
 - **Automated Ingestion:** `python scripts/auto_ingest.py` converts pending `raw/*.md` files into pure `.md` wiki articles (with `plain_summary`), updates `catalog.md` and `log.md`, preserves reciprocal links, and runs `validate_wiki.py`.
 - **Lint & Coverage:** `python scripts/validate_wiki.py --coverage` verifies schema conformance, `https://` citations, pure `.md` policy, link graph integrity, and taxonomy coverage.
+- **Unattended Weekly Automation & Auto-Merge:** When `AUTOMATION_PAT` is configured alongside the `main-ci-gate` repository ruleset and auto-merge settings, [`.github/workflows/harvest-sources.yml`](.github/workflows/harvest-sources.yml) opens `harvest/auto-*` PRs with `--auto --squash`, passes CI/SAST checks, merges to trigger [`.github/workflows/auto-ingest.yml`](.github/workflows/auto-ingest.yml), and after the ingested PR passes checks and auto-merges, triggers Cloudflare deployment and Codeberg mirroring.
 
 ---
 
