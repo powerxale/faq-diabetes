@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-07T19:54:36Z",
+  "updated_at": "2026-12-15T01:52:20Z",
   "entries": {
     "10.2337/dc21-1752": {
       "doi": "10.2337/dc21-1752",
@@ -890,7 +890,8 @@
       "sha256": "0ab822b324aee9413855eaa046ea6a1de1ee1ffc833764653660ddeebfc5b2f6",
       "fetched_at": "2026-12-02T23:13:24Z",
       "topic_ids": [
-        "hba1c-cgm-biomarkers-diagnostics"
+        "hba1c-cgm-biomarkers-diagnostics",
+        "masld-mash-hepatic-steatosis"
       ],
       "ingest_status": "ingested",
       "ingested_into_slugs": [
@@ -1902,6 +1903,106 @@
       "ingested_into_slugs": [
         "/comorbidities/diabetic-cardiomyopathy-heart-failure/"
       ]
+    },
+    "10.1016/j.jhep.2022.08.021": {
+      "doi": "10.1016/j.jhep.2022.08.021",
+      "pmid": "36208844",
+      "pmcid": "PMC9670241",
+      "title": "Global burden of primary liver cancer in 2020 and predictions to 2040.",
+      "authors": "Rumgay H, Arnold M, Ferlay J, et al.",
+      "year": 2022,
+      "journal": "Journal of hepatology",
+      "study_type": "Pathophysiology Review",
+      "access_level": "full_text_oa",
+      "quality_score": 98.84,
+      "raw_file": "raw/2022-global-burden-of-primary-liver-cancer-in-2020-and-predictions-to-20.md",
+      "sha256": "cd29e318fc4ded927bc80edd6b7475ebe55def5bf4f3d13c6f8c598f94470987",
+      "fetched_at": "2026-12-15T01:50:47Z",
+      "topic_ids": [
+        "masld-mash-hepatic-steatosis"
+      ],
+      "ingest_status": "pending",
+      "ingested_into_slugs": []
+    },
+    "10.1097/hep.0000000000000004": {
+      "doi": "10.1097/hep.0000000000000004",
+      "pmid": "36626630",
+      "pmcid": "PMC10026948",
+      "title": "The global epidemiology of nonalcoholic fatty liver disease (NAFLD) and nonalcoholic steatohepatitis (NASH): a systematic review.",
+      "authors": "Younossi ZM, Golabi P, Paik JM, et al.",
+      "year": 2023,
+      "journal": "Hepatology (Baltimore, Md.)",
+      "study_type": "Systematic Review / Meta-Analysis",
+      "access_level": "full_text_oa",
+      "quality_score": 88.0,
+      "raw_file": "raw/2023-the-global-epidemiology-of-nonalcoholic-fatty-liver-disease-nafld-a.md",
+      "sha256": "b0fa67fea0c6f11428d1c83d670fa87fa77cab6ab2c8a1dda39fcf507c009a17",
+      "fetched_at": "2026-12-15T01:51:08Z",
+      "topic_ids": [
+        "masld-mash-hepatic-steatosis"
+      ],
+      "ingest_status": "pending",
+      "ingested_into_slugs": []
+    },
+    "10.1007/s00125-008-0940-0": {
+      "doi": "10.1007/s00125-008-0940-0",
+      "pmid": "18297261",
+      "pmcid": "PMC2292424",
+      "title": "Prediction of outcome in individuals with diabetic foot ulcers: focus on the differences between individuals with and without peripheral arterial disease. The EURODIALE Study.",
+      "authors": "Prompers L, Schaper N, Apelqvist J, et al.",
+      "year": 2008,
+      "journal": "Diabetologia",
+      "study_type": "Pathophysiology Review",
+      "access_level": "full_text_oa",
+      "quality_score": 88.51,
+      "raw_file": "raw/2008-prediction-of-outcome-in-individuals-with-diabetic-foot-ulcers-focu.md",
+      "sha256": "252398e15f7400258c85557d13893580b8689690c4c8d49250c313b5a250cca6",
+      "fetched_at": "2026-12-15T01:51:20Z",
+      "topic_ids": [
+        "diabetic-foot-ulcers-wound-healing"
+      ],
+      "ingest_status": "pending",
+      "ingested_into_slugs": []
+    },
+    "10.1038/s41392-024-01735-1": {
+      "doi": "10.1038/s41392-024-01735-1",
+      "pmid": "38311623",
+      "pmcid": "PMC10838959",
+      "title": "Extracellular vesicles as tools and targets in therapy for diseases.",
+      "authors": "Kumar MA, Baba SK, Sadida HQ, et al.",
+      "year": 2024,
+      "journal": "Signal transduction and targeted therapy",
+      "study_type": "Pathophysiology Review",
+      "access_level": "full_text_oa",
+      "quality_score": 85.73,
+      "raw_file": "raw/2024-extracellular-vesicles-as-tools-and-targets-in-therapy-for-diseases.md",
+      "sha256": "60fc390a460303cc19fc0f479969ee75c7510421bbfe47d662af8cd03e6c01db",
+      "fetched_at": "2026-12-15T01:51:46Z",
+      "topic_ids": [
+        "diabetic-foot-ulcers-wound-healing"
+      ],
+      "ingest_status": "pending",
+      "ingested_into_slugs": []
+    },
+    "10.1038/s41392-024-01969-z": {
+      "doi": "10.1038/s41392-024-01969-z",
+      "pmid": "39396974",
+      "pmcid": "PMC11486532",
+      "title": "Iron homeostasis and ferroptosis in human diseases: mechanisms and therapeutic prospects.",
+      "authors": "Ru Q, Li Y, Chen L, et al.",
+      "year": 2024,
+      "journal": "Signal transduction and targeted therapy",
+      "study_type": "Pathophysiology Review",
+      "access_level": "full_text_oa",
+      "quality_score": 83.8,
+      "raw_file": "raw/2024-iron-homeostasis-and-ferroptosis-in-human-diseases-mechanisms-and-t.md",
+      "sha256": "14839e1ad755cf4b73688a42b8628708f3d081fb8259036871affe0339d77608",
+      "fetched_at": "2026-12-15T01:52:20Z",
+      "topic_ids": [
+        "diabetic-foot-ulcers-wound-healing"
+      ],
+      "ingest_status": "pending",
+      "ingested_into_slugs": []
     }
   }
 }
