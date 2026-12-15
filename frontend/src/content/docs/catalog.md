@@ -33,9 +33,11 @@ This catalog is the central machine-readable and human-navigable registry of all
 | /comorbidities/autonomic-neuropathy-gastroparesis/ | Diabetic Autonomic Neuropathy (CAN) and Diabetic Gastroparesis | Type 1, Type 2 | Diabetic Autonomic Neuropathy (CAN) and Diabetic Gastroparesis, Diabetic Autonomic Neuropathy (CAN) and Diabetic Gastroparesis, Diabetic Autonomic Neuropathy (CAN) and Diabetic Gastroparesis | Nervous, Cardiovascular, Gastrointestinal | Synthesizes 3 primary source(s) on diabetic autonomic neuropathy (can) and diabetic gastroparesis, anchored by American Diabetes Association (2013). |
 | /comorbidities/cardiovascular-atherosclerosis/ | Diabetic Macrovascular Disease: Accelerated Atherosclerosis, CAD, and PAD | Type 1, Type 2 | Atherosclerotic Cardiovascular Disease, Heart Failure, Diabetic Kidney Disease, Peripheral Arterial Disease | Cardiovascular, Metabolic, Immune | Synthesizes cardiorenal mortality, non-glycemic SGLT2 hemodynamic protection, biobank genetics, and gut microbiota L-carnitine/TMAO atherogenesis. |
 | /comorbidities/diabetic-cardiomyopathy-heart-failure/ | Diabetic Cardiomyopathy and Heart Failure (HFpEF / HFrEF) in Diabetes | Type 2, Type 1 | Diabetic Cardiomyopathy and Heart Failure (HFpEF / HFrEF) in Diabetes, Diabetic Cardiomyopathy and Heart Failure (HFpEF / HFrEF) in Diabetes, Diabetic Cardiomyopathy and Heart Failure (HFpEF / HFrEF) in Diabetes | Cardiovascular, Metabolic, Renal | Synthesizes 3 primary source(s) on diabetic cardiomyopathy and heart failure (hfpef / hfref) in diabetes, anchored by Wang X, Chen X, Zhou W, et al. (2022). |
+| /comorbidities/diabetic-foot-wound-healing/ | Diabetic Foot Ulceration, Impaired Angiogenesis, and Wound Healing Biology | Type 1, Type 2 | Diabetic Foot Ulceration, Impaired Angiogenesis, and Wound Healing Biology, Diabetic Foot Ulceration, Impaired Angiogenesis, and Wound Healing Biology, Diabetic Foot Ulceration, Impaired Angiogenesis, and Wound Healing Biology | Integumentary, Nervous, Cardiovascular, Immune | Synthesizes 3 primary source(s) on diabetic foot ulceration, impaired angiogenesis, and wound healing biology, anchored by Prompers L, Schaper N, Apelqvist J, et al. (2008). |
 | /comorbidities/diabetic-kidney-disease/ | Diabetic Kidney Disease (Nephropathy) Pathophysiology and Progression | Type 1, Type 2 | Cardiovascular Disease, End-Stage Renal Disease, Diabetic Retinopathy, Acute Hyperglycemic Crises | Renal, Cardiovascular, Metabolic | Synthesizes 5 primary source(s) on diabetic kidney disease (nephropathy) pathophysiology and progression, anchored by Tuttle KR, Bakris GL, Bilous RW, et al. (2014). |
 | /comorbidities/diabetic-peripheral-neuropathy/ | Diabetic Peripheral Neuropathy (DPN): Axonal, Schwann Cell, and Microvascular Injury | Type 1, Type 2 | Painful Diabetic Neuropathy, Peripheral Arterial Disease, Diabetic Foot Ulceration, Hypertriglyceridemia | Nervous, Cardiovascular, Metabolic | Contrasts T1D versus T2D glycemic trial outcomes, community painful neuropathy sign-symptom discordance, and triglyceride-linked sural nerve fiber loss. |
 | /comorbidities/diabetic-retinopathy/ | Diabetic Retinopathy and Diabetic Macular Edema Pathophysiology | Type 1, Type 2 | Diabetic Macular Edema, Diabetic Kidney Disease, Cardiovascular Disease, Cognitive Decline | Ocular, Cardiovascular, Nervous | Explains retinal neurovascular unit degeneration preceding microvascular lesions, VEGF neovascularization, and paradoxical early worsening after rapid HbA1c drops. |
+| /comorbidities/masld-hepatic-steatosis/ | MASLD / MASH (NAFLD) Bidirectional Relationship with Type 2 Diabetes | Type 2, Prediabetes | MASLD / MASH (NAFLD) Bidirectional Relationship with Type 2 Diabetes, MASLD / MASH (NAFLD) Bidirectional Relationship with Type 2 Diabetes, MASLD / MASH (NAFLD) Bidirectional Relationship with Type 2 Diabetes | Hepatic, Metabolic, Cardiovascular | Synthesizes 3 primary source(s) on masld / mash (nafld) bidirectional relationship with type 2 diabetes, anchored by Inzucchi SE, Bergenstal RM, Buse JB, et al. (2012). |
 
 ---
 
@@ -257,7 +259,16 @@ This catalog is the central machine-readable and human-navigable registry of all
 - **Everyday Search Terms:** Diabetic Cardiomyopathy and Heart Failure (HFpEF / HFrEF) in Diabetes, Type 2, Type 1
 - **Sources Cited:** Wang et al. (2022), Nakamura et al. (2022), Wang et al. (2022).
 
-### 25. [Diabetic Kidney Disease (Nephropathy) Pathophysiology and Progression](/comorbidities/diabetic-kidney-disease/)
+### 25. [Diabetic Foot Ulceration, Impaired Angiogenesis, and Wound Healing Biology](/comorbidities/diabetic-foot-wound-healing/)
+- **Slug:** `/comorbidities/diabetic-foot-wound-healing/`
+- **Subtypes:** `Type 1`, `Type 2`
+- **Correlated Conditions:** `Diabetic Foot Ulceration, Impaired Angiogenesis, and Wound Healing Biology`, `Diabetic Foot Ulceration, Impaired Angiogenesis, and Wound Healing Biology`, `Diabetic Foot Ulceration, Impaired Angiogenesis, and Wound Healing Biology`
+- **Affected Systems:** `Integumentary`, `Nervous`, `Cardiovascular`, `Immune`
+- **Key Concepts:** Type 1, Type 2; Integumentary, Nervous, Cardiovascular, Immune systems.
+- **Everyday Search Terms:** Diabetic Foot Ulceration, Impaired Angiogenesis, and Wound Healing Biology, Type 1, Type 2
+- **Sources Cited:** Prompers et al. (2008), Kumar et al. (2024), Ru et al. (2024).
+
+### 26. [Diabetic Kidney Disease (Nephropathy) Pathophysiology and Progression](/comorbidities/diabetic-kidney-disease/)
 - **Slug:** `/comorbidities/diabetic-kidney-disease/`
 - **Subtypes:** `Type 1`, `Type 2`
 - **Correlated Conditions:** `Cardiovascular Disease`, `End-Stage Renal Disease`, `Diabetic Retinopathy`, `Acute Hyperglycemic Crises`
@@ -266,7 +277,7 @@ This catalog is the central machine-readable and human-navigable registry of all
 - **Everyday Search Terms:** diabetes kidney damage, protein in urine albumin, diabetic nephropathy, eGFR kidney function test, kidney failure from diabetes, how SGLT2 protects kidneys
 - **Sources Cited:** Tuttle et al. (2014), Heerspink et al. (2019), Woroniecka et al. (2011), Zheng et al. (2011), Jiang et al. (2010).
 
-### 26. [Diabetic Peripheral Neuropathy (DPN): Axonal, Schwann Cell, and Microvascular Injury](/comorbidities/diabetic-peripheral-neuropathy/)
+### 27. [Diabetic Peripheral Neuropathy (DPN): Axonal, Schwann Cell, and Microvascular Injury](/comorbidities/diabetic-peripheral-neuropathy/)
 - **Slug:** `/comorbidities/diabetic-peripheral-neuropathy/`
 - **Subtypes:** `Type 1`, `Type 2`
 - **Correlated Conditions:** `Painful Diabetic Neuropathy`, `Peripheral Arterial Disease`, `Diabetic Foot Ulceration`, `Hypertriglyceridemia`
@@ -275,7 +286,7 @@ This catalog is the central machine-readable and human-navigable registry of all
 - **Everyday Search Terms:** tingling feet diabetes, numb toes and nerve pain, diabetic neuropathy, burning feet at night, foot ulcers and nerve damage, triglycerides and nerve loss
 - **Sources Cited:** Pop-Busui et al. (2017), Abbott et al. (2011), Wiggin et al. (2009).
 
-### 27. [Diabetic Retinopathy and Diabetic Macular Edema Pathophysiology](/comorbidities/diabetic-retinopathy/)
+### 28. [Diabetic Retinopathy and Diabetic Macular Edema Pathophysiology](/comorbidities/diabetic-retinopathy/)
 - **Slug:** `/comorbidities/diabetic-retinopathy/`
 - **Subtypes:** `Type 1`, `Type 2`
 - **Correlated Conditions:** `Diabetic Macular Edema`, `Diabetic Kidney Disease`, `Cardiovascular Disease`, `Cognitive Decline`
@@ -283,3 +294,12 @@ This catalog is the central machine-readable and human-navigable registry of all
 - **Key Concepts:** Retinal neurovascular unit (NVU) neurodegeneration, NPDR/PDR/DME progression, VEGF hyperpermeability, early worsening with rapid HbA1c drops in GLP-1RA CVOTs.
 - **Everyday Search Terms:** diabetes eye damage, blurry vision from diabetes, diabetic retinopathy, macular edema swelling in eye, vision changes when lowering A1c fast, diabetes and blindness
 - **Sources Cited:** Solomon et al. (2017), Bethel et al. (2021), Simó (2018).
+
+### 29. [MASLD / MASH (NAFLD) Bidirectional Relationship with Type 2 Diabetes](/comorbidities/masld-hepatic-steatosis/)
+- **Slug:** `/comorbidities/masld-hepatic-steatosis/`
+- **Subtypes:** `Type 2`, `Prediabetes`
+- **Correlated Conditions:** `MASLD / MASH (NAFLD) Bidirectional Relationship with Type 2 Diabetes`, `MASLD / MASH (NAFLD) Bidirectional Relationship with Type 2 Diabetes`, `MASLD / MASH (NAFLD) Bidirectional Relationship with Type 2 Diabetes`
+- **Affected Systems:** `Hepatic`, `Metabolic`, `Cardiovascular`
+- **Key Concepts:** Type 2, Prediabetes; Hepatic, Metabolic, Cardiovascular systems.
+- **Everyday Search Terms:** MASLD / MASH (NAFLD) Bidirectional Relationship with Type 2 Diabetes, Type 2, Prediabetes
+- **Sources Cited:** Inzucchi et al. (2012), Rumgay et al. (2022), Younossi et al. (2023).

@@ -57,6 +57,7 @@ related_pages:
 - /mechanisms/incretin-axis-glp1-gip-glucagon/
 - /mechanisms/lipotoxicity-ectopic-fat/
 - /mechanisms/exercise-nutrition-circadian/
+- /comorbidities/masld-hepatic-steatosis/
 ---
 
 ## Canonical Intracellular Insulin Signaling

@@ -53,6 +53,7 @@ related_pages:
 - /comorbidities/diabetic-retinopathy/
 - /comorbidities/cardiovascular-atherosclerosis/
 - /comorbidities/autonomic-neuropathy-gastroparesis/
+- /comorbidities/diabetic-foot-wound-healing/
 ---
 
 ## Classification & Clinical Burden of Diabetic Neuropathies
