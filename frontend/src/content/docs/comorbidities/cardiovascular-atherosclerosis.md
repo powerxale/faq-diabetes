@@ -53,6 +53,7 @@ related_pages:
 - /comorbidities/diabetic-retinopathy/
 - /comorbidities/diabetic-peripheral-neuropathy/
 - /mechanisms/genetics-epigenetics-diabetes/
+- /comorbidities/diabetic-foot-wound-healing/
 ---
 
 ## The Cardiorenal–Atherosclerotic Nexus in Diabetes

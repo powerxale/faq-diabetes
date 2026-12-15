@@ -196,3 +196,19 @@ This document records chronological curation events, including `INGEST`, `LINT`,
   - `raw/2023-reactive-oxygen-species-toxicity-oxidative-stress-and-antioxidants.md`
   - `raw/2020-muscle-organ-crosstalk-the-emerging-roles-of-myokines.md`
   - `raw/2022-aging-and-aging-related-diseases-from-molecular-mechanisms-to-inter.md`
+
+---
+
+### [2026-12-15 01:54] INGEST: Automated `raw/` Pipeline (6 source(s))
+- **Operation:** Automated `OPERATION 1: INGEST` (deterministic-fallback)
+- **Curator:** Automated Pipeline (`scripts/auto_ingest.py`)
+- **Files Created:**
+  - `comorbidities/diabetic-foot-wound-healing.md`
+  - `comorbidities/masld-hepatic-steatosis.md`
+- **Raw Sources Marked Ingested:**
+  - `raw/2008-prediction-of-outcome-in-individuals-with-diabetic-foot-ulcers-focu.md`
+  - `raw/2024-extracellular-vesicles-as-tools-and-targets-in-therapy-for-diseases.md`
+  - `raw/2024-iron-homeostasis-and-ferroptosis-in-human-diseases-mechanisms-and-t.md`
+  - `raw/2012-management-of-hyperglycemia-in-type-2-diabetes-a-patient-centered-a.md`
+  - `raw/2022-global-burden-of-primary-liver-cancer-in-2020-and-predictions-to-20.md`
+  - `raw/2023-the-global-epidemiology-of-nonalcoholic-fatty-liver-disease-nafld-a.md`

@@ -46,6 +46,7 @@ related_pages:
 - /comorbidities/diabetic-peripheral-neuropathy/
 - /comorbidities/diabetic-retinopathy/
 - /mechanisms/age-rage-polyol-pathways/
+- /comorbidities/diabetic-foot-wound-healing/
 ---
 
 ## Pathophysiological Overview

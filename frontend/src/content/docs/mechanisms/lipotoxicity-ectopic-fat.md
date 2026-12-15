@@ -58,6 +58,7 @@ related_pages:
 - /subtypes/prediabetes-igt-ifg-progression/
 - /subtypes/type-2-phenotypes-heterogeneity/
 - /mechanisms/exercise-nutrition-circadian/
+- /comorbidities/masld-hepatic-steatosis/
 ---
 
 ## Pathophysiological Overview

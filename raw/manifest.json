@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-15T01:52:20Z",
+  "updated_at": "2026-12-15T01:54:01Z",
   "entries": {
     "10.2337/dc21-1752": {
       "doi": "10.2337/dc21-1752",
@@ -895,7 +895,8 @@
       ],
       "ingest_status": "ingested",
       "ingested_into_slugs": [
-        "/mechanisms/hba1c-cgm-biomarkers/"
+        "/mechanisms/hba1c-cgm-biomarkers/",
+        "/comorbidities/masld-hepatic-steatosis/"
       ],
       "ingested_at": "2026-12-05T10:16:24Z"
     },
@@ -1921,8 +1922,10 @@
       "topic_ids": [
         "masld-mash-hepatic-steatosis"
       ],
-      "ingest_status": "pending",
-      "ingested_into_slugs": []
+      "ingest_status": "ingested",
+      "ingested_into_slugs": [
+        "/comorbidities/masld-hepatic-steatosis/"
+      ]
     },
     "10.1097/hep.0000000000000004": {
       "doi": "10.1097/hep.0000000000000004",
@@ -1941,8 +1944,10 @@
       "topic_ids": [
         "masld-mash-hepatic-steatosis"
       ],
-      "ingest_status": "pending",
-      "ingested_into_slugs": []
+      "ingest_status": "ingested",
+      "ingested_into_slugs": [
+        "/comorbidities/masld-hepatic-steatosis/"
+      ]
     },
     "10.1007/s00125-008-0940-0": {
       "doi": "10.1007/s00125-008-0940-0",
@@ -1961,8 +1966,10 @@
       "topic_ids": [
         "diabetic-foot-ulcers-wound-healing"
       ],
-      "ingest_status": "pending",
-      "ingested_into_slugs": []
+      "ingest_status": "ingested",
+      "ingested_into_slugs": [
+        "/comorbidities/diabetic-foot-wound-healing/"
+      ]
     },
     "10.1038/s41392-024-01735-1": {
       "doi": "10.1038/s41392-024-01735-1",
@@ -1981,8 +1988,10 @@
       "topic_ids": [
         "diabetic-foot-ulcers-wound-healing"
       ],
-      "ingest_status": "pending",
-      "ingested_into_slugs": []
+      "ingest_status": "ingested",
+      "ingested_into_slugs": [
+        "/comorbidities/diabetic-foot-wound-healing/"
+      ]
     },
     "10.1038/s41392-024-01969-z": {
       "doi": "10.1038/s41392-024-01969-z",
@@ -2001,8 +2010,10 @@
       "topic_ids": [
         "diabetic-foot-ulcers-wound-healing"
       ],
-      "ingest_status": "pending",
-      "ingested_into_slugs": []
+      "ingest_status": "ingested",
+      "ingested_into_slugs": [
+        "/comorbidities/diabetic-foot-wound-healing/"
+      ]
     }
   }
 }

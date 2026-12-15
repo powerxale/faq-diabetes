@@ -55,6 +55,7 @@ related_pages:
 - /comorbidities/cardiovascular-atherosclerosis/
 - /comorbidities/diabetic-peripheral-neuropathy/
 - /mechanisms/lipotoxicity-ectopic-fat/
+- /comorbidities/masld-hepatic-steatosis/
 ---
 
 ## Diagnostic Definitions & Pathophysiological Heterogeneity
