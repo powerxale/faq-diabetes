@@ -56,6 +56,7 @@ related_pages:
 - /mechanisms/genetics-epigenetics-diabetes/
 - /mechanisms/islet-autoantibodies-c-peptide/
 - /mechanisms/metformin-insulin-mechanisms/
+- /subtypes/secondary-drug-induced-diabetes/
 ---
 
 ## Genetic Susceptibility and Islet Vulnerability

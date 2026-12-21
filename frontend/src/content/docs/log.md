@@ -212,3 +212,23 @@ This document records chronological curation events, including `INGEST`, `LINT`,
   - `raw/2012-management-of-hyperglycemia-in-type-2-diabetes-a-patient-centered-a.md`
   - `raw/2022-global-burden-of-primary-liver-cancer-in-2020-and-predictions-to-20.md`
   - `raw/2023-the-global-epidemiology-of-nonalcoholic-fatty-liver-disease-nafld-a.md`
+
+---
+
+### [2026-12-21 15:32] INGEST: Automated `raw/` Pipeline (9 source(s))
+- **Operation:** Automated `OPERATION 1: INGEST` (deterministic-fallback)
+- **Curator:** Automated Pipeline (`scripts/auto_ingest.py`)
+- **Files Created:**
+  - `comorbidities/hypoglycemia-unawareness.md`
+  - `subtypes/neonatal-diabetes-mechanisms.md`
+  - `subtypes/secondary-drug-induced-diabetes.md`
+- **Raw Sources Marked Ingested:**
+  - `raw/2010-standards-of-medical-care-in-diabetes-2010.md`
+  - `raw/2019-nutrition-therapy-for-adults-with-diabetes-or-prediabetes-a-consens.md`
+  - `raw/2011-standards-of-medical-care-in-diabetes-2011.md`
+  - `raw/2014-analysis-of-transcription-factors-key-for-mouse-pancreatic-developm.md`
+  - `raw/2009-clinical-heterogeneity-in-patients-with-foxp3-mutations-presenting.md`
+  - `raw/2016-successful-transfer-to-sulfonylureas-in-kcnj11-neonatal-diabetes-is.md`
+  - `raw/2022-microbiota-in-health-and-diseases.md`
+  - `raw/2023-the-global-epidemiology-of-nonalcoholic-fatty-liver-disease-nafld-a.md`
+  - `raw/2025-breast-cancer-pathogenesis-and-treatments.md`

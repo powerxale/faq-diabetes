@@ -47,6 +47,7 @@ related_pages:
 - /comorbidities/autonomic-neuropathy-gastroparesis/
 - /comorbidities/cardiovascular-atherosclerosis/
 - /comorbidities/diabetic-peripheral-neuropathy/
+- /comorbidities/hypoglycemia-unawareness/
 ---
 
 ## Pathophysiological Overview

@@ -54,6 +54,7 @@ related_pages:
 - /comorbidities/cardiovascular-atherosclerosis/
 - /comorbidities/autonomic-neuropathy-gastroparesis/
 - /comorbidities/diabetic-foot-wound-healing/
+- /subtypes/neonatal-diabetes-mechanisms/
 ---
 
 ## Classification & Clinical Burden of Diabetic Neuropathies

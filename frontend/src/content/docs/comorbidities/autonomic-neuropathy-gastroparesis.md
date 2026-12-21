@@ -47,6 +47,7 @@ related_pages:
 - /comorbidities/diabetic-retinopathy/
 - /mechanisms/age-rage-polyol-pathways/
 - /comorbidities/diabetic-foot-wound-healing/
+- /comorbidities/hypoglycemia-unawareness/
 ---
 
 ## Pathophysiological Overview
