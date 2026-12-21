@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-15T01:54:01Z",
+  "updated_at": "2026-12-21T15:30:39Z",
   "entries": {
     "10.2337/dc21-1752": {
       "doi": "10.2337/dc21-1752",
@@ -1254,7 +1254,8 @@
       "sha256": "9467db39b4fdecd50b1f8c90b6e4769026df8972473c0a22e4c90ef448d62de7",
       "fetched_at": "2026-12-07T05:21:28Z",
       "topic_ids": [
-        "type-3c-pancreatogenic-diabetes"
+        "type-3c-pancreatogenic-diabetes",
+        "secondary-drug-induced-diabetes"
       ],
       "ingest_status": "ingested",
       "ingested_into_slugs": [
@@ -1656,7 +1657,8 @@
       "sha256": "bd19779e04b148f671327565d6558d4b94a28d163991e6fa8d8821f4d83fdcd0",
       "fetched_at": "2026-12-07T05:29:04Z",
       "topic_ids": [
-        "islet-autoantibodies-c-peptide-diagnostics"
+        "islet-autoantibodies-c-peptide-diagnostics",
+        "hypoglycemia-unawareness-counterregulation"
       ],
       "ingest_status": "ingested",
       "ingested_into_slugs": [
@@ -1942,7 +1944,8 @@
       "sha256": "b0fa67fea0c6f11428d1c83d670fa87fa77cab6ab2c8a1dda39fcf507c009a17",
       "fetched_at": "2026-12-15T01:51:08Z",
       "topic_ids": [
-        "masld-mash-hepatic-steatosis"
+        "masld-mash-hepatic-steatosis",
+        "secondary-drug-induced-diabetes"
       ],
       "ingest_status": "ingested",
       "ingested_into_slugs": [
@@ -2014,6 +2017,126 @@
       "ingested_into_slugs": [
         "/comorbidities/diabetic-foot-wound-healing/"
       ]
+    },
+    "10.2337/dci19-0014": {
+      "doi": "10.2337/dci19-0014",
+      "pmid": "31000505",
+      "pmcid": "PMC7011201",
+      "title": "Nutrition Therapy for Adults With Diabetes or Prediabetes: A Consensus Report.",
+      "authors": "Evert AB, Dennison M, Gardner CD, et al.",
+      "year": 2019,
+      "journal": "Diabetes care",
+      "study_type": "Clinical Consensus Statement",
+      "access_level": "full_text_oa",
+      "quality_score": 94.18,
+      "raw_file": "raw/2019-nutrition-therapy-for-adults-with-diabetes-or-prediabetes-a-consens.md",
+      "sha256": "b5e4d649e718d0a710b0867c20b5b80b17496086d9189805c8934cf8bc7bd719",
+      "fetched_at": "2026-12-21T15:27:26Z",
+      "topic_ids": [
+        "hypoglycemia-unawareness-counterregulation"
+      ],
+      "ingest_status": "pending",
+      "ingested_into_slugs": []
+    },
+    "10.2337/dc11-s011": {
+      "doi": "10.2337/dc11-s011",
+      "pmid": "21193625",
+      "pmcid": "PMC3006050",
+      "title": "Standards of medical care in diabetes--2011.",
+      "authors": "American Diabetes Association",
+      "year": 2011,
+      "journal": "Diabetes care",
+      "study_type": "Clinical Consensus Statement",
+      "access_level": "full_text_oa",
+      "quality_score": 91.22,
+      "raw_file": "raw/2011-standards-of-medical-care-in-diabetes-2011.md",
+      "sha256": "e13846b0e5e27440869e60f0db0254485ea5010c5ed3e2629fe90332240aea8d",
+      "fetched_at": "2026-12-21T15:28:00Z",
+      "topic_ids": [
+        "hypoglycemia-unawareness-counterregulation"
+      ],
+      "ingest_status": "pending",
+      "ingested_into_slugs": []
+    },
+    "10.1016/j.cmet.2013.11.021": {
+      "doi": "10.1016/j.cmet.2013.11.021",
+      "pmid": "24411943",
+      "pmcid": "PMC3887257",
+      "title": "Analysis of transcription factors key for mouse pancreatic development establishes NKX2-2 and MNX1 mutations as causes of neonatal diabetes in man.",
+      "authors": "Flanagan SE, De Franco E, Lango Allen H, et al.",
+      "year": 2014,
+      "journal": "Cell metabolism",
+      "study_type": "Pathophysiology Review",
+      "access_level": "full_text_oa",
+      "quality_score": 82.54,
+      "raw_file": "raw/2014-analysis-of-transcription-factors-key-for-mouse-pancreatic-developm.md",
+      "sha256": "8db80824310c79ce76ad5118edf7852ebd1b3d44389d912714f08917049570c0",
+      "fetched_at": "2026-12-21T15:29:18Z",
+      "topic_ids": [
+        "neonatal-diabetes-mechanisms"
+      ],
+      "ingest_status": "pending",
+      "ingested_into_slugs": []
+    },
+    "10.2337/dc08-1188": {
+      "doi": "10.2337/dc08-1188",
+      "pmid": "18931102",
+      "pmcid": "PMC2606841",
+      "title": "Clinical heterogeneity in patients with FOXP3 mutations presenting with permanent neonatal diabetes.",
+      "authors": "Rubio-Cabezas O, Minton JA, Caswell R, et al.",
+      "year": 2009,
+      "journal": "Diabetes care",
+      "study_type": "Pathophysiology Review",
+      "access_level": "full_text_oa",
+      "quality_score": 81.63,
+      "raw_file": "raw/2009-clinical-heterogeneity-in-patients-with-foxp3-mutations-presenting.md",
+      "sha256": "281c6c5ef0fc581ba34f270a25c5d5d1e356a6e4b2e07be4039a5b5ceeee6d01",
+      "fetched_at": "2026-12-21T15:29:50Z",
+      "topic_ids": [
+        "neonatal-diabetes-mechanisms"
+      ],
+      "ingest_status": "pending",
+      "ingested_into_slugs": []
+    },
+    "10.1007/s00125-016-3921-8": {
+      "doi": "10.1007/s00125-016-3921-8",
+      "pmid": "27033559",
+      "pmcid": "PMC4869695",
+      "title": "Successful transfer to sulfonylureas in KCNJ11 neonatal diabetes is determined by the mutation and duration of diabetes.",
+      "authors": "Babiker T, Vedovato N, Patel K, et al.",
+      "year": 2016,
+      "journal": "Diabetologia",
+      "study_type": "Pathophysiology Review",
+      "access_level": "full_text_oa",
+      "quality_score": 81.03,
+      "raw_file": "raw/2016-successful-transfer-to-sulfonylureas-in-kcnj11-neonatal-diabetes-is.md",
+      "sha256": "080c0d336416b6328e3c378b42ac022e0525f04942352512441bf1885c488cdd",
+      "fetched_at": "2026-12-21T15:30:25Z",
+      "topic_ids": [
+        "neonatal-diabetes-mechanisms"
+      ],
+      "ingest_status": "pending",
+      "ingested_into_slugs": []
+    },
+    "10.1038/s41392-024-02108-4": {
+      "doi": "10.1038/s41392-024-02108-4",
+      "pmid": "39966355",
+      "pmcid": "PMC11836418",
+      "title": "Breast cancer: pathogenesis and treatments.",
+      "authors": "Xiong X, Zheng LW, Ding Y, et al.",
+      "year": 2025,
+      "journal": "Signal transduction and targeted therapy",
+      "study_type": "Pathophysiology Review",
+      "access_level": "full_text_oa",
+      "quality_score": 85.41,
+      "raw_file": "raw/2025-breast-cancer-pathogenesis-and-treatments.md",
+      "sha256": "f508a77d66426aa3a195f33cf7bf28f4532e5afb7c9e1bda2e65f6804c8f78db",
+      "fetched_at": "2026-12-21T15:30:39Z",
+      "topic_ids": [
+        "secondary-drug-induced-diabetes"
+      ],
+      "ingest_status": "pending",
+      "ingested_into_slugs": []
     }
   }
 }
