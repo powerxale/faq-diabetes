@@ -66,6 +66,8 @@ related_pages:
 - /comorbidities/acute-crises-dka-hhs/
 - /subtypes/type-3c-pancreatogenic-diabetes/
 - /mechanisms/islet-autoantibodies-c-peptide/
+- /subtypes/neonatal-diabetes-mechanisms/
+- /subtypes/secondary-drug-induced-diabetes/
 ---
 
 ## Epidemiology of Polyautoimmunity in Diabetes

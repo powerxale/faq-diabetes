@@ -60,6 +60,7 @@ related_pages:
 - /comorbidities/cardiovascular-atherosclerosis/
 - /subtypes/mody-monogenic-subtypes/
 - /mechanisms/metformin-insulin-mechanisms/
+- /subtypes/secondary-drug-induced-diabetes/
 ---
 
 ## Pathophysiological Overview

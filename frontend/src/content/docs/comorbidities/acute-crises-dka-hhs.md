@@ -61,6 +61,8 @@ related_pages:
 - /mechanisms/sglt2-incretin-pharmacology/
 - /mechanisms/metformin-insulin-mechanisms/
 - /comorbidities/diabetic-cardiomyopathy-heart-failure/
+- /subtypes/neonatal-diabetes-mechanisms/
+- /comorbidities/hypoglycemia-unawareness/
 ---
 
 ## Pathophysiological Divergence: Classic DKA vs. HHS

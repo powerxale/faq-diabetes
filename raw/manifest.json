@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-21T15:30:39Z",
+  "updated_at": "2026-12-21T15:32:41Z",
   "entries": {
     "10.2337/dc21-1752": {
       "doi": "10.2337/dc21-1752",
@@ -1259,7 +1259,8 @@
       ],
       "ingest_status": "ingested",
       "ingested_into_slugs": [
-        "/subtypes/type-3c-pancreatogenic-diabetes/"
+        "/subtypes/type-3c-pancreatogenic-diabetes/",
+        "/subtypes/secondary-drug-induced-diabetes/"
       ]
     },
     "10.1093/nar/gkae1010": {
@@ -1662,7 +1663,8 @@
       ],
       "ingest_status": "ingested",
       "ingested_into_slugs": [
-        "/mechanisms/islet-autoantibodies-c-peptide/"
+        "/mechanisms/islet-autoantibodies-c-peptide/",
+        "/comorbidities/hypoglycemia-unawareness/"
       ]
     },
     "10.1161/circulationaha.122.061732": {
@@ -1949,7 +1951,8 @@
       ],
       "ingest_status": "ingested",
       "ingested_into_slugs": [
-        "/comorbidities/masld-hepatic-steatosis/"
+        "/comorbidities/masld-hepatic-steatosis/",
+        "/subtypes/secondary-drug-induced-diabetes/"
       ]
     },
     "10.1007/s00125-008-0940-0": {
@@ -2035,8 +2038,10 @@
       "topic_ids": [
         "hypoglycemia-unawareness-counterregulation"
       ],
-      "ingest_status": "pending",
-      "ingested_into_slugs": []
+      "ingest_status": "ingested",
+      "ingested_into_slugs": [
+        "/comorbidities/hypoglycemia-unawareness/"
+      ]
     },
     "10.2337/dc11-s011": {
       "doi": "10.2337/dc11-s011",
@@ -2055,8 +2060,10 @@
       "topic_ids": [
         "hypoglycemia-unawareness-counterregulation"
       ],
-      "ingest_status": "pending",
-      "ingested_into_slugs": []
+      "ingest_status": "ingested",
+      "ingested_into_slugs": [
+        "/comorbidities/hypoglycemia-unawareness/"
+      ]
     },
     "10.1016/j.cmet.2013.11.021": {
       "doi": "10.1016/j.cmet.2013.11.021",
@@ -2075,8 +2082,10 @@
       "topic_ids": [
         "neonatal-diabetes-mechanisms"
       ],
-      "ingest_status": "pending",
-      "ingested_into_slugs": []
+      "ingest_status": "ingested",
+      "ingested_into_slugs": [
+        "/subtypes/neonatal-diabetes-mechanisms/"
+      ]
     },
     "10.2337/dc08-1188": {
       "doi": "10.2337/dc08-1188",
@@ -2095,8 +2104,10 @@
       "topic_ids": [
         "neonatal-diabetes-mechanisms"
       ],
-      "ingest_status": "pending",
-      "ingested_into_slugs": []
+      "ingest_status": "ingested",
+      "ingested_into_slugs": [
+        "/subtypes/neonatal-diabetes-mechanisms/"
+      ]
     },
     "10.1007/s00125-016-3921-8": {
       "doi": "10.1007/s00125-016-3921-8",
@@ -2115,8 +2126,10 @@
       "topic_ids": [
         "neonatal-diabetes-mechanisms"
       ],
-      "ingest_status": "pending",
-      "ingested_into_slugs": []
+      "ingest_status": "ingested",
+      "ingested_into_slugs": [
+        "/subtypes/neonatal-diabetes-mechanisms/"
+      ]
     },
     "10.1038/s41392-024-02108-4": {
       "doi": "10.1038/s41392-024-02108-4",
@@ -2135,8 +2148,10 @@
       "topic_ids": [
         "secondary-drug-induced-diabetes"
       ],
-      "ingest_status": "pending",
-      "ingested_into_slugs": []
+      "ingest_status": "ingested",
+      "ingested_into_slugs": [
+        "/subtypes/secondary-drug-induced-diabetes/"
+      ]
     }
   }
 }
