@@ -233,15 +233,22 @@ class AskRequest(BaseModel):
     article_slug: str | None = Field(default=None, max_length=120)
 
 
+class InternalWikiPage(BaseModel):
+    slug: str
+    title: str
+
+
 class AskResponse(BaseModel):
     answer_markdown: str
     internal_wiki_links: list[str] = Field(default_factory=list)
+    internal_wiki_pages: list[InternalWikiPage] = Field(default_factory=list)
     external_sources: list[dict[str, Any]] = Field(default_factory=list)
     disclaimer: str
     is_blocked: bool = False
     cached: bool = False
     mode: str = "simple"
     safety_notice: str | None = None
+    synthesis_offline: bool = False
 
 
 class HealthResponse(BaseModel):
@@ -299,12 +306,14 @@ async def ask_archive(request: AskRequest):
         return AskResponse(
             answer_markdown=safety.response_message or "Query blocked for clinical safety.",
             internal_wiki_links=[],
+            internal_wiki_pages=[],
             external_sources=[],
             disclaimer="Automated safety block: Emergency triage or prescriptive advice requested.",
             is_blocked=True,
             cached=False,
             mode=request.mode,
             safety_notice=None,
+            synthesis_offline=False,
         )
 
     effective_notice = safety.safety_notice or (
@@ -319,12 +328,12 @@ async def ask_archive(request: AskRequest):
         )
 
     # 3. Check normalized in-memory TTL cache (without mutating stored dict)
-    normalized_cache_key = f"v2|{request.mode}|{scoped_slug or '*'}|{safety.sanitized_query.lower()}"
+    normalized_cache_key = f"v5|{request.mode}|{scoped_slug or '*'}|{safety.sanitized_query.lower()}"
     cached_result = query_cache.get(normalized_cache_key)
     if cached_result:
         return AskResponse(**{**cached_result, "cached": True})
 
-    # 4. Two-Step Catalog Routing (or scoped fast path) & Grounded Synthesis
+    # 4. Two-Step Catalog Routing (hybrid anchor + related when scoped) & Grounded Synthesis
     try:
         librarian_response = await query_librarian(
             safety.sanitized_query,
@@ -343,13 +352,16 @@ async def ask_archive(request: AskRequest):
     response_data = {
         "answer_markdown": librarian_response.answer_markdown,
         "internal_wiki_links": librarian_response.internal_wiki_links,
+        "internal_wiki_pages": librarian_response.internal_wiki_pages,
         "external_sources": librarian_response.external_sources,
         "disclaimer": librarian_response.disclaimer,
         "is_blocked": False,
         "cached": False,
         "mode": librarian_response.mode,
         "safety_notice": librarian_response.safety_notice,
+        "synthesis_offline": librarian_response.synthesis_offline,
     }
 
-    query_cache.set(normalized_cache_key, response_data)
+    if not librarian_response.synthesis_offline:
+        query_cache.set(normalized_cache_key, response_data)
     return AskResponse(**response_data)

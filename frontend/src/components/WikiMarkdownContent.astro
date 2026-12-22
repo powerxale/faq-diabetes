@@ -6,6 +6,7 @@ import LibrarianChat from './LibrarianChat.astro';
 import SourceCard from './SourceCard.astro';
 import TopicExplorer from './TopicExplorer.astro';
 import RelatedArticles from './RelatedArticles.astro';
+import { getWikiCatalog, normalizeCanonicalSlug } from '../lib/wikiCatalog';
 
 const { entry } = Astro.locals.starlightRoute;
 const cleanId = entry.id.replace(/\.(md|mdx)$/i, '');
@@ -15,6 +16,35 @@ const articleSlug = `/${cleanId}/`;
 const plainSummary = entry.data.plain_summary;
 const sources = entry.data.sources ?? [];
 const relatedPages = entry.data.related_pages ?? [];
+const correlatedConditions = entry.data.correlated_conditions ?? [];
+
+const contextualStarters: string[] = [];
+if (isCuratedArticle) {
+  const catalog = relatedPages.length > 0 ? await getWikiCatalog() : null;
+  const resolvedTitles: string[] = [];
+  if (catalog) {
+    for (const rawSlug of relatedPages) {
+      const normalized = normalizeCanonicalSlug(rawSlug);
+      if (!normalized) continue;
+      const found = catalog.bySlug.get(normalized);
+      if (found && found.slug !== articleSlug && !resolvedTitles.includes(found.title)) {
+        resolvedTitles.push(found.title);
+      }
+    }
+  }
+
+  if (resolvedTitles.length > 0) {
+    contextualStarters.push(`How does this connect to ${resolvedTitles[0]}?`);
+  }
+  contextualStarters.push('Break down the medical terms on this page');
+  if (correlatedConditions.length > 0) {
+    contextualStarters.push(`How is this linked to ${correlatedConditions[0]}?`);
+  } else if (resolvedTitles.length > 1) {
+    contextualStarters.push(`How does this relate to ${resolvedTitles[1]}?`);
+  } else {
+    contextualStarters.push('What do the primary studies on this page show?');
+  }
+}
 ---
 
 <Default>
@@ -22,10 +52,16 @@ const relatedPages = entry.data.related_pages ?? [];
     <>
       <DisclaimerBanner compact />
       {plainSummary && <PlainSummaryCard summary={plainSummary} />}
-      <LibrarianChat compact collapsible articleSlug={articleSlug} articleTitle={entry.data.title} />
       <slot />
-      {sources.length > 0 && <SourceCard sources={sources} />}
       {relatedPages.length > 0 && <RelatedArticles slugs={relatedPages} />}
+      {sources.length > 0 && <SourceCard sources={sources} />}
+      <LibrarianChat
+        compact
+        articleSlug={articleSlug}
+        articleTitle={entry.data.title}
+        starterQuestions={contextualStarters}
+        anchorId="ask-librarian"
+      />
     </>
   )}
   {isCatalogPage && (

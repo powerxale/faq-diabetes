@@ -48,7 +48,7 @@ DEFAULT_FRONTEND_DIR = REPO_ROOT / "frontend"
 
 GEMINI_ENDPOINT = (
     "https://generativelanguage.googleapis.com/v1beta/models/"
-    "gemini-2.5-flash:generateContent"
+    "gemini-3.5-flash-lite:generateContent"
 )
 DEFAULT_FALLBACK_URL = "https://github.com/powerxale/faq-diabetes"
 VALID_SLUG_RE = re.compile(r"^/(?:subtypes|mechanisms|comorbidities)/[a-z0-9-]+/$")
@@ -1246,7 +1246,7 @@ def run_auto_ingest(
     rebuild_catalog(docs_dir, catalog_path, catalog_overrides)
 
     synthesis_mode = (
-        "gemini-2.5-flash" if used_llm_count == len(grouped) else "deterministic-fallback"
+        "gemini-3.5-flash-lite" if used_llm_count == len(grouped) else "deterministic-fallback"
     )
     if used_llm_count > 0 and used_llm_count < len(grouped):
         synthesis_mode = "hybrid-llm-and-deterministic"

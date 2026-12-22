@@ -6,7 +6,7 @@
     "dev": "node scripts/build-corpus.mjs && astro dev",
     "start": "node scripts/build-corpus.mjs && astro dev",
     "build": "node scripts/build-corpus.mjs && astro build",
-    "preview": "wrangler dev",
+    "preview": "npm run build && wrangler dev --port 8787 --persist-to .wrangler/state",
     "astro": "astro",
     "typecheck": "astro sync && tsc --noEmit",
     "test": "node --test src/worker.test.ts",
@@ -34,6 +34,7 @@
     "katex": "^0.19.1",
     "postcss-selector-parser": "^6.1.5",
     "css-what": "^8.1.0",
-    "semver": "^7.8.6"
+    "semver": "^7.8.6",
+    "parse5": "^8.1.1"
   }
 }

@@ -24,6 +24,8 @@ for (const cat of categories) {
     articles[slug] = {
       slug,
       title: frontmatter.title || slug,
+      description: frontmatter.description || '',
+      related_pages: Array.isArray(frontmatter.related_pages) ? frontmatter.related_pages : [],
       plain_summary: frontmatter.plain_summary || null,
       sources: frontmatter.sources || [],
       body: body.trim()
