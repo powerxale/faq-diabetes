@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 
+import { cleanLatexForProse, parseAnswerBlocks } from "./lib/answer-format.ts";
 import worker, {
   evaluateSafety,
   fallbackKeywordRouting,
@@ -515,5 +516,52 @@ describe("Cloudflare Worker HTTP Security Controls", () => {
     );
     assert.equal(data.internal_wiki_pages.length, data.internal_wiki_links.length);
     assert.ok(data.external_sources.length >= 1);
+  });
+});
+
+describe("Answer Formatting & LaTeX Prose Cleanup", () => {
+  it("parses single-newline headings, lists, and paragraphs cleanly", () => {
+    const sample = [
+      "Here is a closer look:",
+      "### What Is Prediabetes?",
+      "Prediabetes means insulin resistance.",
+      "* **Impaired Fasting Glucose (IFG):** Between $5.6$ and $6.9\\text{ mmol/L}$.",
+      "* **Impaired Glucose Tolerance (IGT):** Between $7.8$ and $11.0\\text{ mmol/L}$.",
+      "1. First step",
+      "2. Second step",
+    ].join("\n");
+
+    const blocks = parseAnswerBlocks(sample);
+    assert.deepEqual(blocks, [
+      { type: "paragraph", lines: ["Here is a closer look:"] },
+      { type: "heading", level: 4, text: "What Is Prediabetes?" },
+      { type: "paragraph", lines: ["Prediabetes means insulin resistance."] },
+      {
+        type: "ul",
+        items: [
+          "**Impaired Fasting Glucose (IFG):** Between 5.6 and 6.9 mmol/L.",
+          "**Impaired Glucose Tolerance (IGT):** Between 7.8 and 11.0 mmol/L.",
+        ],
+      },
+      {
+        type: "ol",
+        items: ["First step", "Second step"],
+      },
+    ]);
+  });
+
+  it("converts LaTeX units and symbols into readable Unicode without altering currency", () => {
+    assert.equal(
+      cleanLatexForProse("$\\text{HbA}_{1\\text{c}}$ of $5.7\\%$ to $6.4\\%$ ($\\ge 6.5\\%$)"),
+      "HbA1c of 5.7% to 6.4% (≥ 6.5%)"
+    );
+    assert.equal(
+      cleanLatexForProse("$\\beta$-cell function and $39$ to $47\\text{ mmol/mol}$"),
+      "β-cell function and 39 to 47 mmol/mol"
+    );
+    assert.equal(
+      cleanLatexForProse("Costs $50 to $100 per month"),
+      "Costs $50 to $100 per month"
+    );
   });
 });

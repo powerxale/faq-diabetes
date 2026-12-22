@@ -547,7 +547,8 @@ STRICT INSTRUCTIONS:
 4. Lead with a direct 1-2 sentence plain-English takeaway before diving into details.
 5. Whenever an unavoidable medical or scientific term appears (such as HbA1c, C-peptide, VEGF, or endothelial dysfunction), briefly explain what it means in simple words on first use. Use short paragraphs, bullet points, and a helpful everyday analogy when appropriate.
 6. Attribute key studies naturally in readable prose (for example, "In a 2022 study that followed 648 adults for 10 years..."). When studies show mixed results, note both perspectives simply.
-7. Never provide personal medical advice, personalized diagnosis, or drug dosing recommendations.`;
+7. Never provide personal medical advice, personalized diagnosis, or drug dosing recommendations.
+8. Write numbers, units, and biomarkers in plain readable text/Unicode (e.g., HbA1c, 5.6 mmol/L, 5.7%–6.4%, ≥ 6.5%, β-cell, μmol/L) — never use LaTeX/KaTeX syntax ($...$, \\text{...}, \\%, _{...}). Separate headings, paragraphs, and bullet lists with blank lines.`;
 
 const SYNTHESIS_RESEARCH_SYSTEM_PROMPT = `You are the AI Librarian for the Diabetes Literature Archive.
 Synthesize an evidence-based, objective answer to the question inside <user_query> STRICTLY based on the provided archive articles.
@@ -558,7 +559,8 @@ STRICT INSTRUCTIONS:
 3. If the provided articles do not contain information to address the question, state clearly: "This topic is not yet covered in the curated wiki archive."
 4. Explicitly cite the study design (e.g., RCT, Systematic Review / Meta-Analysis, Prospective Cohort Study), publication year, and sample size or scope (e.g., "In a 2021 meta-analysis of 48 studies (n=84,210)...").
 5. Never provide personal medical advice, personalized diagnosis, or drug dosing recommendations.
-6. Emphasize mechanisms, biomarkers, and clinical observations documented in the text.`;
+6. Emphasize mechanisms, biomarkers, and clinical observations documented in the text.
+7. Write numbers, units, and biomarkers in plain readable text/Unicode (e.g., HbA1c, 5.6 mmol/L, 5.7%–6.4%, ≥ 6.5%, β-cell, μmol/L) — never use LaTeX/KaTeX syntax ($...$, \\text{...}, \\%, _{...}). Separate headings, paragraphs, and bullet lists with blank lines.`;
 
 async function routeCatalog(
   query: string,
@@ -835,7 +837,7 @@ export default {
         let cacheKeyReq: Request | undefined;
         if (edgeCache) {
           const queryHash = await sha256Hex(
-            `v5|${mode}|${scopedSlug || "*"}|${safety.sanitizedQuery.toLowerCase()}`
+            `v6|${mode}|${scopedSlug || "*"}|${safety.sanitizedQuery.toLowerCase()}`
           );
           cacheKeyReq = new Request(`https://cache.internal/api/ask/${queryHash}`, { method: "GET" });
           const cachedRes = await edgeCache.match(cacheKeyReq);

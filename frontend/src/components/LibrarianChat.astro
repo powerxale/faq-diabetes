@@ -175,6 +175,8 @@ const placeholderText = isScoped
 </div>
 
 <script>
+  import { parseAnswerBlocks } from '../lib/answer-format';
+
   const SAFE_INTERNAL_SLUG_RE = /^\/(subtypes|mechanisms|comorbidities)\/[a-z0-9-]+\/$/;
   const CATEGORY_LABELS: Record<string, string> = {
     subtypes: 'Subtype',
@@ -238,37 +240,24 @@ const placeholderText = isScoped
   function renderFormattedAnswer(container: HTMLElement, md: string): void {
     container.textContent = '';
     const fragment = document.createDocumentFragment();
-    const blocks = (md || '').split(/\n{2,}/);
 
-    for (const block of blocks) {
-      const lines = block.split(/\r?\n/).filter((l) => l.trim().length > 0);
-      if (lines.length === 0) continue;
-
-      if (lines.length === 1 && /^#{2,4}\s+/.test(lines[0])) {
-        const level = lines[0].startsWith('###') ? 'h4' : 'h3';
-        const heading = document.createElement(level);
+    for (const block of parseAnswerBlocks(md)) {
+      if (block.type === 'heading') {
+        const heading = document.createElement(block.level === 3 ? 'h3' : 'h4');
         heading.className = 'answer-subheading';
-        appendInlineMarkdown(heading, lines[0].replace(/^#{2,4}\s+/, ''));
+        appendInlineMarkdown(heading, block.text);
         fragment.appendChild(heading);
-      } else if (lines.every((l) => /^\s*[-*•]\s+/.test(l))) {
-        const ul = document.createElement('ul');
-        for (const line of lines) {
+      } else if (block.type === 'ul' || block.type === 'ol') {
+        const list = document.createElement(block.type);
+        for (const itemText of block.items) {
           const li = document.createElement('li');
-          appendInlineMarkdown(li, line.replace(/^\s*[-*•]\s+/, ''));
-          ul.appendChild(li);
+          appendInlineMarkdown(li, itemText);
+          list.appendChild(li);
         }
-        fragment.appendChild(ul);
-      } else if (lines.every((l) => /^\s*\d+\.\s+/.test(l))) {
-        const ol = document.createElement('ol');
-        for (const line of lines) {
-          const li = document.createElement('li');
-          appendInlineMarkdown(li, line.replace(/^\s*\d+\.\s+/, ''));
-          ol.appendChild(li);
-        }
-        fragment.appendChild(ol);
+        fragment.appendChild(list);
       } else {
         const p = document.createElement('p');
-        lines.forEach((line, idx) => {
+        block.lines.forEach((line, idx) => {
           if (idx > 0) p.appendChild(document.createElement('br'));
           appendInlineMarkdown(p, line);
         });
@@ -1085,11 +1074,38 @@ const placeholderText = isScoped
     color: var(--wiki-ink-2);
   }
 
+  .response-text :global(p) {
+    margin: 0 0 0.75rem;
+  }
+
+  .response-text :global(p:last-child) {
+    margin-bottom: 0;
+  }
+
   .response-text :global(.answer-subheading) {
-    margin: 0.9rem 0 0.35rem;
+    margin: 1.15rem 0 0.45rem;
     font-size: 1rem;
     font-weight: 600;
     color: var(--wiki-ink);
+  }
+
+  .response-text :global(.answer-subheading:first-child) {
+    margin-top: 0;
+  }
+
+  .response-text :global(ul),
+  .response-text :global(ol) {
+    margin: 0.35rem 0 0.85rem;
+    padding-left: 1.35rem;
+  }
+
+  .response-text :global(li) {
+    margin-bottom: 0.45rem;
+  }
+
+  .response-text :global(strong) {
+    color: var(--wiki-ink);
+    font-weight: 600;
   }
 
   .response-section {
