@@ -305,7 +305,7 @@ def test_direct_httpx_gemini_call_passes_key_in_header_and_caps_tokens(monkeypat
             }
             return resp
 
-    monkeypatch.setattr(lib_mod.settings, "LIBRARIAN_MODEL", "gemini/gemini-2.5-flash")
+    monkeypatch.setattr(lib_mod.settings, "LIBRARIAN_MODEL", "gemini/gemini-3.5-flash-lite")
     monkeypatch.setattr(lib_mod.settings, "GEMINI_API_KEY", SecretStr("header-only-secret"))
     monkeypatch.setattr(lib_mod.httpx, "AsyncClient", DummyClient)
 
@@ -443,8 +443,8 @@ def test_mode_selection_and_cache_key_isolation():
     assert any("Emphasize mechanisms, biomarkers" in p for p in seen_prompts)
 
 
-def test_scoped_article_slug_fast_path_validation_and_dka_notice():
-    """article_slug skips Step 1 routing, auto-attaches DKA notice, and rejects traversal with 400."""
+def test_scoped_article_slug_hybrid_routing_validation_and_dka_notice():
+    """article_slug anchors on current article + hybrid related routing, attaches DKA notice, and rejects traversal."""
     _clear_rate_limiter_and_cache()
 
     bad = client.post("/api/ask", json={"query": "Explain this page", "article_slug": "/../../README/"})
@@ -457,13 +457,15 @@ def test_scoped_article_slug_fast_path_validation_and_dka_notice():
 
     async def fake_call_llm(system_prompt: str, user_prompt: str, *, expect_json: bool = False, max_tokens: int = 1024):
         llm_calls.append(expect_json)
-        return "Plain-English summary of DKA and HHS."
+        if expect_json:
+            return '{"selected_slugs": ["/comorbidities/acute-crises-dka-hhs/", "/subtypes/type-1-autoimmune-staging/"]}'
+        return "Plain-English cross-article summary of DKA and Type 1 staging."
 
     with patch("backend.app.librarian.call_llm", side_effect=fake_call_llm):
         res = client.post(
             "/api/ask",
             json={
-                "query": "Break down the medical terms on this page",
+                "query": "How does this connect to Type 1 autoimmune staging?",
                 "article_slug": "/comorbidities/acute-crises-dka-hhs/",
                 "mode": "simple",
             },
@@ -471,6 +473,39 @@ def test_scoped_article_slug_fast_path_validation_and_dka_notice():
         assert res.status_code == 200
         data = res.json()
         assert data["is_blocked"] is False
-        assert data["internal_wiki_links"] == ["/comorbidities/acute-crises-dka-hhs/"]
+        assert data["synthesis_offline"] is False
+        assert data["internal_wiki_links"] == [
+            "/comorbidities/acute-crises-dka-hhs/",
+            "/subtypes/type-1-autoimmune-staging/",
+        ]
+        assert len(data["internal_wiki_pages"]) == 2
+        assert data["internal_wiki_pages"][0]["slug"] == "/comorbidities/acute-crises-dka-hhs/"
+        assert len(data["internal_wiki_pages"][0]["title"]) > 5
         assert "EMERGENCY WARNING" in (data["safety_notice"] or "")
-        assert llm_calls == [False]  # Skipped Step 1 router call
+        assert llm_calls == [True, False]
+
+
+def test_offline_synthesis_returns_honest_notice_and_is_not_cached():
+    """When live LLM synthesis fails, return synthesis_offline=True with matching pages and do not cache."""
+    _clear_rate_limiter_and_cache()
+
+    with patch("backend.app.librarian.call_llm", side_effect=RuntimeError("LLM key missing")):
+        res = client.post(
+            "/api/ask",
+            json={
+                "query": "How does LADA connect to thyroid disease?",
+                "article_slug": "/subtypes/lada-pathophysiology/",
+                "mode": "simple",
+            },
+        )
+        assert res.status_code == 200
+        data = res.json()
+        assert data["synthesis_offline"] is True
+        assert data["cached"] is False
+        assert "temporarily offline" in data["answer_markdown"].lower()
+        assert "In Plain English" not in data["answer_markdown"]
+        assert "/subtypes/lada-pathophysiology/" in data["internal_wiki_links"]
+        assert "/comorbidities/autoimmune-thyroid-celiac-overlap/" in data["internal_wiki_links"]
+        assert len(data["internal_wiki_pages"]) == len(data["internal_wiki_links"])
+        assert len(data["external_sources"]) >= 1
+        assert len(query_cache.cache) == 0

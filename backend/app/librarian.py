@@ -47,6 +47,7 @@ class SourceCitation:
 class LibrarianResponse:
     answer_markdown: str
     internal_wiki_links: list[str] = field(default_factory=list)
+    internal_wiki_pages: list[dict[str, str]] = field(default_factory=list)
     external_sources: list[dict[str, Any]] = field(default_factory=list)
     disclaimer: str = (
         "Curated scientific literature archive — not medically reviewed. "
@@ -56,6 +57,7 @@ class LibrarianResponse:
     cached: bool = False
     mode: str = "simple"
     safety_notice: str | None = None
+    synthesis_offline: bool = False
 
 
 # Catalog cache state
@@ -224,6 +226,8 @@ async def call_llm(
             }
             if expect_json:
                 generation_config["responseMimeType"] = "application/json"
+            if model_id.startswith("gemini-3"):
+                generation_config["thinkingConfig"] = {"thinkingLevel": "minimal"}
 
             payload = {
                 "systemInstruction": {"parts": [{"text": system_prompt}]},
@@ -240,8 +244,16 @@ async def call_llm(
             )
             resp.raise_for_status()
             data = resp.json()
-            text = data["candidates"][0]["content"]["parts"][0]["text"]
-            return str(text).strip()
+            first_candidate = data["candidates"][0]
+            parts = first_candidate.get("content", {}).get("parts", [])
+            text = "".join(
+                str(p.get("text", ""))
+                for p in parts
+                if isinstance(p, dict) and not p.get("thought") and isinstance(p.get("text"), str)
+            ).strip()
+            if first_candidate.get("finishReason") == "MAX_TOKENS" and len(text) < 40:
+                raise RuntimeError("Truncated response from upstream LLM (MAX_TOKENS)")
+            return text
 
         if provider == "openai":
             api_key = settings.OPENAI_API_KEY.get_secret_value().strip()
@@ -276,11 +288,28 @@ async def call_llm(
         raise ValueError(f"Unsupported LLM provider: {provider}")
 
 
-async def route_catalog_with_llm(query: str, catalog_content: str) -> list[str]:
+OFFLINE_SYNTHESIS_MESSAGE = (
+    "Live AI synthesis is temporarily offline. Use the matching archive articles and primary "
+    "peer-reviewed studies below to explore this topic directly."
+)
+
+
+async def route_catalog_with_llm(
+    query: str,
+    catalog_content: str,
+    *,
+    anchor_article: tuple[str, str] | None = None,
+) -> list[str]:
     """Step 1: Prompt LLM via direct REST call to select relevant slugs from catalog.md."""
     try:
+        anchor_context = (
+            f"Currently Viewing Article: {anchor_article[1]} ({anchor_article[0]})\n\n"
+            if anchor_article
+            else ""
+        )
         user_prompt = (
             f"Catalog Content:\n{catalog_content}\n\n"
+            f"{anchor_context}"
             f"<user_query>\n{query}\n</user_query>"
         )
 
@@ -377,41 +406,6 @@ def fallback_keyword_routing(query: str, catalog_content: str) -> list[str]:
     return [slug for _, slug in scored[:3]]
 
 
-def _build_offline_fallback(
-    valid_slugs: list[str],
-    loaded_frontmatters: dict[str, dict[str, Any]],
-    mode: str,
-) -> str:
-    if mode == "simple":
-        blocks: list[str] = []
-        for slug in valid_slugs:
-            fm = loaded_frontmatters.get(slug) or {}
-            title = str(fm.get("title") or slug)
-            ps = fm.get("plain_summary")
-            if isinstance(ps, dict) and isinstance(ps.get("overview"), str) and ps["overview"].strip():
-                takeaways = ps.get("key_takeaways") or []
-                bullets = "\n".join(f"- {t}" for t in takeaways if isinstance(t, str) and t.strip())
-                section = f"**{title} — In Plain English**\n\n{ps['overview'].strip()}"
-                if bullets:
-                    section += f"\n\n{bullets}"
-                blocks.append(section)
-        if blocks:
-            return (
-                "\n\n".join(blocks)
-                + "\n\n*Explore the full articles and primary study links below for deeper detail.*"
-            )
-
-    first_titles = [
-        str((loaded_frontmatters.get(slug) or {}).get("title") or slug.strip("/").split("/")[-1].replace("-", " ").title())
-        for slug in valid_slugs
-    ]
-    return (
-        f"Based on the curated archive documents (**{', '.join(first_titles)}**): "
-        f"The literature establishes that these conditions involve distinct molecular mechanisms and clinical trajectories. "
-        f"Refer to the cited studies below for empirical cohort details and primary trial data."
-    )
-
-
 async def query_librarian(
     query: str,
     *,
@@ -419,52 +413,61 @@ async def query_librarian(
     article_slug: str | None = None,
     safety_notice: str | None = None,
 ) -> LibrarianResponse:
-    """Execute Karpathy two-step retrieval (or single-article fast path) and grounded synthesis."""
+    """Execute Karpathy two-step retrieval (hybrid anchor + related when article_slug is set) and synthesis."""
     normalized_mode = "research" if mode == "research" else "simple"
     catalog_content = get_catalog_content()
     allowed_slugs = set(parse_catalog_slugs(catalog_content))
 
     scoped_slug: str | None = None
+    anchor_article: tuple[str, str] | None = None
     if article_slug:
         candidate = article_slug.strip().lower()
         if not candidate.startswith("/"):
             candidate = f"/{candidate}"
         if not candidate.endswith("/"):
             candidate = f"{candidate}/"
-        if not resolve_slug_to_file(candidate, allowed_slugs=allowed_slugs):
+        anchor_path = resolve_slug_to_file(candidate, allowed_slugs=allowed_slugs)
+        if not anchor_path:
             raise ValueError("Invalid or unknown article_slug")
         scoped_slug = candidate
+        anchor_fm, _ = extract_frontmatter_and_body(anchor_path.read_text(encoding="utf-8"))
+        anchor_title = str(anchor_fm.get("title") or scoped_slug)
+        anchor_article = (scoped_slug, anchor_title)
 
-    effective_notice = safety_notice or (
-        None if scoped_slug != DKA_HHS_SLUG else (
-            "EMERGENCY WARNING: Diabetic ketoacidosis (DKA) and hyperosmolar hyperglycemic state (HHS) "
-            "are life-threatening medical emergencies. If you or someone else has high ketones, vomiting, "
-            "confusion, rapid breathing, or feels acutely unwell, contact emergency services (911 / 112) "
-            "or go to the nearest emergency department immediately."
-        )
+    # Step 1: Catalog Routing (hybrid when article_slug is set: prioritize routed matches + anchor)
+    routed_slugs = await route_catalog_with_llm(
+        query,
+        catalog_content,
+        anchor_article=anchor_article,
     )
-
-    # Step 1: Catalog Routing (skipped when scoped to a validated article_slug)
-    selected_slugs = (
-        [scoped_slug]
-        if scoped_slug
-        else await route_catalog_with_llm(query, catalog_content)
-    )
+    if scoped_slug:
+        normalized_routed = [
+            s.strip().lower() for s in routed_slugs
+            if isinstance(s, str) and s.strip()
+        ]
+        if scoped_slug in normalized_routed:
+            selected_slugs = normalized_routed[:3]
+        else:
+            selected_slugs = [*normalized_routed[:2], scoped_slug]
+    else:
+        selected_slugs = routed_slugs
 
     if not selected_slugs:
         return LibrarianResponse(
             answer_markdown="This topic is not yet covered in the curated wiki archive.",
             internal_wiki_links=[],
+            internal_wiki_pages=[],
             external_sources=[],
             mode=normalized_mode,
-            safety_notice=effective_notice,
+            safety_notice=safety_notice,
+            synthesis_offline=False,
         )
 
     # Step 2: Read validated catalog pages from disk with UTF-8 containment
     articles_context_blocks: list[str] = []
     collected_sources: list[dict[str, Any]] = []
     valid_slugs: list[str] = []
-    loaded_frontmatters: dict[str, dict[str, Any]] = {}
+    valid_pages: list[dict[str, str]] = []
 
     for raw_slug in selected_slugs:
         file_path = resolve_slug_to_file(raw_slug, allowed_slugs=allowed_slugs)
@@ -482,7 +485,8 @@ async def query_librarian(
         valid_slugs.append(normalized_slug)
         file_text = file_path.read_text(encoding="utf-8")
         frontmatter, body = extract_frontmatter_and_body(file_text)
-        loaded_frontmatters[normalized_slug] = frontmatter
+        article_title = str(frontmatter.get("title") or normalized_slug)
+        valid_pages.append({"slug": normalized_slug, "title": article_title})
 
         sources = frontmatter.get("sources", [])
         safe_sources: list[dict[str, Any]] = []
@@ -493,18 +497,29 @@ async def query_librarian(
             collected_sources.extend(safe_sources)
 
         articles_context_blocks.append(
-            f"=== ARTICLE: {frontmatter.get('title', normalized_slug)} (Slug: {normalized_slug}) ===\n"
+            f"=== ARTICLE: {article_title} (Slug: {normalized_slug}) ===\n"
             f"Sources: {json.dumps(safe_sources, indent=2)}\n\n"
             f"{body}\n"
         )
+
+    effective_notice = safety_notice or (
+        None if DKA_HHS_SLUG not in valid_slugs else (
+            "EMERGENCY WARNING: Diabetic ketoacidosis (DKA) and hyperosmolar hyperglycemic state (HHS) "
+            "are life-threatening medical emergencies. If you or someone else has high ketones, vomiting, "
+            "confusion, rapid breathing, or feels acutely unwell, contact emergency services (911 / 112) "
+            "or go to the nearest emergency department immediately."
+        )
+    )
 
     if not articles_context_blocks:
         return LibrarianResponse(
             answer_markdown="This topic is not yet covered in the curated wiki archive.",
             internal_wiki_links=[],
+            internal_wiki_pages=[],
             external_sources=[],
             mode=normalized_mode,
             safety_notice=effective_notice,
+            synthesis_offline=False,
         )
 
     full_context = "\n\n".join(articles_context_blocks)
@@ -515,6 +530,7 @@ async def query_librarian(
     )
 
     # Synthesis via direct REST call
+    synthesis_offline = False
     try:
         user_message = (
             f"Archived Literature Context:\n{full_context}\n\n"
@@ -528,13 +544,16 @@ async def query_librarian(
             max_tokens=settings.SYNTHESIS_MAX_TOKENS,
         )
     except Exception as exc:  # noqa: BLE001
-        logger.warning("LLM synthesis unavailable (%s); generating structured summary from curated text", type(exc).__name__)
-        answer = _build_offline_fallback(valid_slugs, loaded_frontmatters, normalized_mode)
+        logger.warning("LLM synthesis unavailable (%s); returning honest offline notice", type(exc).__name__)
+        answer = OFFLINE_SYNTHESIS_MESSAGE
+        synthesis_offline = True
 
     return LibrarianResponse(
         answer_markdown=answer,
         internal_wiki_links=valid_slugs,
+        internal_wiki_pages=valid_pages,
         external_sources=collected_sources,
         mode=normalized_mode,
         safety_notice=effective_notice,
+        synthesis_offline=synthesis_offline,
     )

@@ -22,11 +22,11 @@ Built on a hybrid **Karpathy `llm-wiki`** architecture: an immutable, machine-cu
 
 - **Calm Editorial & Mobile-First Reading Experience:**
   - Built with self-hosted **Newsreader** and **Inter** variable typography (`font-src 'self'`), a forest-teal single-accent palette across Light and Dark modes, mobile-scrollable tables/KaTeX equations, category breadcrumbs, and **Continue Reading** cards (`RelatedArticles.astro`).
-  - Curated articles stay readable immediately on mobile: a slim non-clinical disclaimer and **"In Plain English"** quick-guide card (`PlainSummaryCard.astro`) lead straight into the research prose, with **"Ask About This Article"** tucked into a one-tap expandable bar.
+  - Curated articles stay readable immediately on mobile: a slim non-clinical disclaimer, metadata bar (`Ask a question ↓` jump link), and **"In Plain English"** quick-guide card (`PlainSummaryCard.astro`) lead straight into the research prose, followed by compact **Connected Articles** (`RelatedArticles.astro`), a collapsible **Referenced Primary Literature & Consensus** accordion (`SourceCard.astro`), and **"Ask About This Topic"** (`LibrarianChat.astro`) at the bottom.
 - **Interactive Topic Explorer & Natural-Language Routing:**
   - `/catalog/` surfaces a mobile-friendly, filterable **Topic Explorer** (`TopicExplorer.astro`) with category tabs, collapsible Diabetes Type and Body System filter chips, and instant keyword filtering across `Everyday Search Terms` (keeping `catalog.md` intact inside a collapsible disclosure below).
   - Catalog routing and deterministic keyword fallback index `Everyday Search Terms` alongside `catalog.md`, bridging lay phrases (e.g., *"Type 1.5 diabetes"*, *"tingling feet"*, *"blurry vision"*) to the relevant clinical articles.
-  - The AI Guide defaults to **Plain Language** (`mode: "simple"`)—leading with a direct takeaway, defining medical terms on first use, and citing studies naturally—with a one-click toggle to **Research Detail** (`mode: "research"`), plus page-scoped `article_slug` fast-path helper chips.
+  - The AI Guide defaults to **Plain Language** (`mode: "simple"`)—leading with a direct takeaway, defining medical terms on first use, and citing studies naturally—with a one-click toggle to **Research Detail** (`mode: "research"`). On article pages, `article_slug` uses **hybrid routing** (prioritizing catalog-routed related articles while anchoring the current article), contextual cross-article starter prompts, human-readable cited article titles (`internal_wiki_pages`), and an honest offline notice (`synthesis_offline`) when live LLM synthesis is unavailable.
 - **Automated Open-Access Curation Pipeline:**
   - `scripts/fetch_sources.py` harvests quality-gated, non-retracted Open Access papers from Europe PMC, OpenAlex, and Crossref into `raw/` and `raw/manifest.json`.
   - `scripts/auto_ingest.py` synthesizes or enriches pure `.md` articles (with `plain_summary`), rebuilds `catalog.md`, logs changes in `log.md`, enforces bidirectional links, and compiles `frontend/src/data/corpus.json`.
@@ -91,14 +91,14 @@ faq-diabetes/
         ├── components/
         │   ├── WikiHeader.astro         # Starlight header override with 1-tap Browse link
         │   ├── WikiHero.astro           # Compact editorial masthead with live archive stats
-        │   ├── WikiPageTitle.astro      # Category breadcrumbs, metadata pills & reading time
+        │   ├── WikiPageTitle.astro      # Category breadcrumbs, metadata pills, reading time & jump link
         │   ├── HomeTopicHubs.astro      # Curated homepage category sections & body-system strip
         │   ├── TopicExplorer.astro      # Interactive filterable /catalog/ directory
-        │   ├── RelatedArticles.astro    # Continue Reading cards resolved from related_pages
+        │   ├── RelatedArticles.astro    # Compact Connected Articles cards from related_pages
         │   ├── DisclaimerBanner.astro   # Persistent non-clinical literature disclaimer
         │   ├── PlainSummaryCard.astro   # Top "In Plain English" quick-guide card
-        │   ├── LibrarianChat.astro      # Global & collapsible page-scoped AI Guide (safe DOM)
-        │   ├── SourceCard.astro         # Primary study DOIs, study design & cohort card
+        │   ├── LibrarianChat.astro      # Global & hybrid article AI Guide (safe DOM)
+        │   ├── SourceCard.astro         # Collapsible primary study DOIs, study design & cohort list
         │   └── WikiMarkdownContent.astro# Starlight wrapper orchestrating articles & /catalog/
         └── content/docs/
             ├── index.mdx                # Site landing page with above-the-fold AI Guide & hubs
@@ -129,10 +129,9 @@ Visit `http://localhost:4321` for Astro dev mode, or build and preview the full 
 
 ```bash
 cd frontend
-npm run build
-npx wrangler dev --port 8787 --persist-to .wrangler/state
+npm run preview
 ```
-*(Note: Passing `--persist-to .wrangler/state` avoids Miniflare temp-directory errors on Windows; delete `frontend/.wrangler` before git operations.)*
+*(Builds `corpus.json` + static assets and runs `wrangler dev --port 8787 --persist-to .wrangler/state` to avoid Miniflare temp-directory errors on Windows; delete `frontend/.wrangler` before git operations.)*
 
 **Automated Production Deployment:** Pushing to `main` automatically runs [`.github/workflows/deploy-cloudflare.yml`](.github/workflows/deploy-cloudflare.yml) (also runnable via `workflow_dispatch`), which executes `npm run typecheck`, `npm run build`, and `npm test` before deploying the static site and Edge Worker (`diabetes-llm-wiki-frontend`) via `npm run deploy` using the `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` GitHub Secrets (with optional `PUBLIC_TURNSTILE_SITEKEY` repository variable). Runtime Worker secrets (`GEMINI_API_KEY`, `TURNSTILE_SECRET`) are configured separately on Cloudflare via `npx wrangler secret put`.
 
@@ -183,8 +182,8 @@ Both `frontend/src/worker.ts` and `backend/app/safety.py` enforce identical pre-
 
 Rather than relying on ungrounded generative memory or vector databases:
 
-1. **Step 1 (Catalog Routing):** In global mode, the AI Librarian inspects `frontend/src/content/docs/catalog.md` (and `Everyday Search Terms`) to select up to 3 validated article slugs. When `article_slug` is provided on an article page, Step 1 is skipped for faster single-call synthesis.
-2. **Step 2 (Grounded Synthesis):** The engine reads the allowlist-validated Markdown pages with `utf-8` encoding and synthesizes an answer in `mode: "simple"` (plain English, default) or `mode: "research"` (technical detail), citing study design, year, cohort size, and HTTPS-verified DOIs.
+1. **Step 1 (Catalog Routing):** In global mode, the AI Librarian inspects `frontend/src/content/docs/catalog.md` (and `Everyday Search Terms`) to select up to 3 validated article slugs. When `article_slug` is provided on an article page, hybrid routing prioritizes catalog-routed related articles while anchoring the current article so answers connect across topics.
+2. **Step 2 (Grounded Synthesis):** The engine reads the allowlist-validated Markdown pages with `utf-8` encoding and synthesizes an answer in `mode: "simple"` (plain English, default) or `mode: "research"` (technical detail), returning `internal_wiki_pages` (titles + slugs) and HTTPS-verified DOIs. When live LLM synthesis is unavailable, the API returns `synthesis_offline: true` with an honest status message and matching article/source links (never cached or disguised as a generated answer).
 
 ---
 

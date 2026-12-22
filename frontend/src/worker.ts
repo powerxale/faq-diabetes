@@ -12,6 +12,7 @@ export interface Env {
   ASSETS: AssetsFetcher;
   ASK_RATE_LIMITER?: RateLimiterBinding;
   GEMINI_API_KEY?: string;
+  GEMINI_MODEL?: string;
   OPENAI_API_KEY?: string;
   ALLOWED_ORIGINS?: string;
   TURNSTILE_SECRET?: string;
@@ -46,9 +47,16 @@ export type AnswerMode = "simple" | "research";
 export interface Article {
   slug: string;
   title: string;
+  description?: string;
+  related_pages?: string[];
   plain_summary?: PlainSummary | null;
   sources: Source[];
   body: string;
+}
+
+export interface InternalWikiPage {
+  slug: string;
+  title: string;
 }
 
 const DKA_HHS_SLUG = "/comorbidities/acute-crises-dka-hhs/";
@@ -59,8 +67,8 @@ const MAX_QUERY_LENGTH = 1000;
 const GEMINI_TIMEOUT_MS = 15_000;
 const TURNSTILE_TIMEOUT_MS = 10_000;
 const EDGE_CACHE_TTL_SECONDS = 3600;
-const ROUTER_MAX_OUTPUT_TOKENS = 256;
-const SYNTHESIS_MAX_OUTPUT_TOKENS = 1024;
+const ROUTER_MAX_OUTPUT_TOKENS = 512;
+const SYNTHESIS_MAX_OUTPUT_TOKENS = 4096;
 
 const VALID_SLUG_RE = /^\/(?:subtypes|mechanisms|comorbidities)\/[a-z0-9-]+\/$/;
 const INVISIBLE_CHARS_RE = /[\u00ad\u200b-\u200f\u202a-\u202e\u2060-\u206f\ufeff]/g;
@@ -442,48 +450,80 @@ export function fallbackKeywordRouting(query: string, catalogText: string = corp
   return scored.slice(0, 3).map((item) => item.slug);
 }
 
+const DEFAULT_GEMINI_MODEL = "gemini-3.5-flash-lite";
+const VALID_MODEL_ID_RE = /^[a-zA-Z0-9._-]+$/;
+
 // Call Gemini API with key strictly in header + systemInstruction isolation + AbortSignal timeout
 async function callGemini(
   apiKey: string,
   systemPrompt: string,
   userPrompt: string,
-  expectJson: boolean = false
-): Promise<string> {
-  const url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent";
+  expectJson: boolean = false,
+  modelId?: string
+): Promise<{ text: string; truncated: boolean }> {
+  const candidateModel = (modelId || DEFAULT_GEMINI_MODEL).trim();
+  const resolvedModel = VALID_MODEL_ID_RE.test(candidateModel) ? candidateModel : DEFAULT_GEMINI_MODEL;
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/${resolvedModel}:generateContent`;
+  const generationConfig: Record<string, unknown> = {
+    temperature: expectJson ? 0.0 : 0.1,
+    maxOutputTokens: expectJson ? ROUTER_MAX_OUTPUT_TOKENS : SYNTHESIS_MAX_OUTPUT_TOKENS,
+    ...(expectJson ? { responseMimeType: "application/json" } : {}),
+  };
+  if (resolvedModel.startsWith("gemini-3")) {
+    generationConfig.thinkingConfig = { thinkingLevel: "minimal" };
+  }
+
   const body: Record<string, unknown> = {
     systemInstruction: {
       parts: [{ text: systemPrompt }],
     },
     contents: [{ role: "user", parts: [{ text: userPrompt }] }],
-    generationConfig: {
-      temperature: expectJson ? 0.0 : 0.1,
-      maxOutputTokens: expectJson ? ROUTER_MAX_OUTPUT_TOKENS : SYNTHESIS_MAX_OUTPUT_TOKENS,
-      ...(expectJson ? { responseMimeType: "application/json" } : {}),
-    },
+    generationConfig,
   };
 
-  const res = await fetch(url, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      "x-goog-api-key": apiKey,
-    },
-    body: JSON.stringify(body),
-    signal: AbortSignal.timeout(GEMINI_TIMEOUT_MS),
-  });
+  let res: Response | undefined;
+  for (let attempt = 0; attempt < 2; attempt++) {
+    res = await fetch(url, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "x-goog-api-key": apiKey,
+      },
+      body: JSON.stringify(body),
+      signal: AbortSignal.timeout(GEMINI_TIMEOUT_MS),
+    });
+    if ((res.status === 503 || res.status === 429) && attempt === 0) {
+      await new Promise((resolve) => setTimeout(resolve, 400));
+      continue;
+    }
+    break;
+  }
 
-  if (!res.ok) {
-    throw new Error(`Upstream LLM error (${res.status})`);
+  if (!res || !res.ok) {
+    throw new Error(`Upstream LLM error (${res?.status ?? "unknown"})`);
   }
 
   const data = (await res.json()) as {
-    candidates?: Array<{ content?: { parts?: Array<{ text?: string }> } }>;
+    candidates?: Array<{
+      finishReason?: string;
+      content?: { parts?: Array<{ text?: string; thought?: boolean }> };
+    }>;
   };
-  const candidate = data.candidates?.[0]?.content?.parts?.[0]?.text;
+  const firstCandidate = data.candidates?.[0];
+  const parts = firstCandidate?.content?.parts ?? [];
+  const candidate = parts
+    .filter((p) => !p.thought && typeof p.text === "string")
+    .map((p) => p.text as string)
+    .join("");
   if (!candidate) {
     throw new Error("Empty candidate response from upstream LLM");
   }
-  return candidate.trim();
+  const trimmed = candidate.trim();
+  const truncated = firstCandidate?.finishReason === "MAX_TOKENS";
+  if (truncated && trimmed.length < 40) {
+    throw new Error("Truncated response from upstream LLM (MAX_TOKENS)");
+  }
+  return { text: trimmed, truncated };
 }
 
 const ROUTER_SYSTEM_PROMPT = `You are the Catalog Router for the Diabetes Literature Archive.
@@ -520,73 +560,59 @@ STRICT INSTRUCTIONS:
 5. Never provide personal medical advice, personalized diagnosis, or drug dosing recommendations.
 6. Emphasize mechanisms, biomarkers, and clinical observations documented in the text.`;
 
-async function routeCatalog(query: string, apiKey?: string): Promise<string[]> {
+async function routeCatalog(
+  query: string,
+  apiKey?: string,
+  anchorArticle?: { slug: string; title: string } | null,
+  modelId?: string
+): Promise<string[]> {
   if (!apiKey) {
     return fallbackKeywordRouting(query);
   }
 
-  const userPrompt = `Catalog Content:\n${corpus.catalog}\n\n<user_query>\n${query}\n</user_query>`;
+  const anchorContext = anchorArticle
+    ? `Currently Viewing Article: ${anchorArticle.title} (${anchorArticle.slug})\n\n`
+    : "";
+  const userPrompt = `Catalog Content:\n${corpus.catalog}\n\n${anchorContext}<user_query>\n${query}\n</user_query>`;
 
   try {
-    const raw = await callGemini(apiKey, ROUTER_SYSTEM_PROMPT, userPrompt, true);
+    const { text: raw } = await callGemini(apiKey, ROUTER_SYSTEM_PROMPT, userPrompt, true, modelId);
     const parsed = JSON.parse(raw) as { selected_slugs?: unknown };
     if (Array.isArray(parsed.selected_slugs)) {
       return parsed.selected_slugs.filter((s): s is string => typeof s === "string").slice(0, 3);
     }
   } catch (err) {
-    console.warn("Gemini routing failed, falling back to keyword heuristic:", err instanceof Error ? err.name : "error");
+    const detail = err instanceof Error ? `${err.name}: ${err.message}` : "error";
+    console.warn("Gemini routing failed, falling back to keyword heuristic:", detail);
   }
 
   return fallbackKeywordRouting(query);
 }
 
-function buildOfflineFallback(validSlugs: string[], mode: AnswerMode): string {
-  const articlesMap = corpus.articles as Record<string, Article>;
-  if (mode === "simple") {
-    const blocks: string[] = [];
-    for (const slug of validSlugs) {
-      if (!Object.hasOwn(articlesMap, slug)) continue;
-      const art = articlesMap[slug];
-      if (art.plain_summary?.overview) {
-        const bullets = (art.plain_summary.key_takeaways || []).map((t) => `- ${t}`).join("\n");
-        blocks.push(`**${art.title} — In Plain English**\n\n${art.plain_summary.overview}${bullets ? `\n\n${bullets}` : ""}`);
-      }
-    }
-    if (blocks.length > 0) {
-      return `${blocks.join("\n\n")}\n\n*Explore the full articles and primary study links below for deeper detail.*`;
-    }
-  }
-
-  const articleTitles = validSlugs.map((slug) =>
-    Object.hasOwn(articlesMap, slug) ? articlesMap[slug].title : slug
-  );
-  return (
-    `Based on the curated archive documents (**${articleTitles.join("**, **")}**):\n\n` +
-    `The peer-reviewed scientific literature in this archive establishes specific pathophysiological mechanisms, ` +
-    `diagnostic boundaries, and comorbidity interactions for this query. ` +
-    `Please review the primary trials, meta-analyses, and persistent DOIs cited below for complete cohort statistics and empirical datasets.`
-  );
-}
+const OFFLINE_SYNTHESIS_MESSAGE =
+  "Live AI synthesis is temporarily offline. Use the matching archive articles and primary peer-reviewed studies below to explore this topic directly.";
 
 async function synthesizeAnswer(
   query: string,
-  validSlugs: string[],
   articlesContext: string,
   mode: AnswerMode,
-  apiKey?: string
-): Promise<string> {
+  apiKey?: string,
+  modelId?: string
+): Promise<{ answer: string; offline: boolean; truncated: boolean }> {
   if (!apiKey) {
-    return buildOfflineFallback(validSlugs, mode);
+    return { answer: OFFLINE_SYNTHESIS_MESSAGE, offline: true, truncated: false };
   }
 
   const systemPrompt = mode === "research" ? SYNTHESIS_RESEARCH_SYSTEM_PROMPT : SYNTHESIS_SIMPLE_SYSTEM_PROMPT;
   const userPrompt = `Archived Literature Context:\n${articlesContext}\n\n<user_query>\n${query}\n</user_query>`;
 
   try {
-    return await callGemini(apiKey, systemPrompt, userPrompt, false);
+    const { text: answer, truncated } = await callGemini(apiKey, systemPrompt, userPrompt, false, modelId);
+    return { answer, offline: false, truncated };
   } catch (err) {
-    console.warn("Gemini synthesis failed, using fallback summary:", err instanceof Error ? err.name : "error");
-    return buildOfflineFallback(validSlugs, mode);
+    const detail = err instanceof Error ? `${err.name}: ${err.message}` : "error";
+    console.warn("Gemini synthesis failed, returning honest offline notice:", detail);
+    return { answer: OFFLINE_SYNTHESIS_MESSAGE, offline: true, truncated: false };
   }
 }
 
@@ -769,11 +795,13 @@ export default {
           return jsonResponse(request, env, {
             answer_markdown: safety.responseMessage,
             internal_wiki_links: [],
+            internal_wiki_pages: [],
             external_sources: [],
             disclaimer: DISCLAIMER_TEXT,
             is_blocked: true,
             mode,
             safety_notice: null,
+            synthesis_offline: false,
           });
         }
 
@@ -807,7 +835,7 @@ export default {
         let cacheKeyReq: Request | undefined;
         if (edgeCache) {
           const queryHash = await sha256Hex(
-            `v2|${mode}|${scopedSlug || "*"}|${safety.sanitizedQuery.toLowerCase()}`
+            `v5|${mode}|${scopedSlug || "*"}|${safety.sanitizedQuery.toLowerCase()}`
           );
           cacheKeyReq = new Request(`https://cache.internal/api/ask/${queryHash}`, { method: "GET" });
           const cachedRes = await edgeCache.match(cacheKeyReq);
@@ -817,25 +845,42 @@ export default {
           }
         }
 
-        // 4. Step 1: Catalog Routing (skipped when scoped to a validated article_slug)
+        // 4. Step 1: Catalog Routing (hybrid when article_slug is set: prioritize routed matches + anchor)
+        const anchorArticle = scopedSlug
+          ? { slug: scopedSlug, title: articlesMap[scopedSlug].title }
+          : null;
+        const routedSlugs = await routeCatalog(
+          safety.sanitizedQuery,
+          env.GEMINI_API_KEY,
+          anchorArticle,
+          env.GEMINI_MODEL
+        );
+        const normalizedRouted = routedSlugs
+          .map((s) => (typeof s === "string" ? s.trim().toLowerCase() : ""))
+          .filter(Boolean);
         const selectedSlugs = scopedSlug
-          ? [scopedSlug]
-          : await routeCatalog(safety.sanitizedQuery, env.GEMINI_API_KEY);
+          ? (normalizedRouted.includes(scopedSlug)
+              ? normalizedRouted.slice(0, 3)
+              : [...normalizedRouted.slice(0, 2), scopedSlug])
+          : routedSlugs;
 
         if (!selectedSlugs || selectedSlugs.length === 0) {
           return jsonResponse(request, env, {
             answer_markdown: "This topic is not yet covered in the curated wiki archive.",
             internal_wiki_links: [],
+            internal_wiki_pages: [],
             external_sources: [],
             disclaimer: DISCLAIMER_TEXT,
             is_blocked: false,
             mode,
             safety_notice: safetyNotice,
+            synthesis_offline: false,
           });
         }
 
         // 5. Step 2: Grounded Synthesis with strict slug allowlisting & Object.hasOwn
         const validSlugs: string[] = [];
+        const validPages: InternalWikiPage[] = [];
         const collectedSources: Source[] = [];
         const contextBlocks: string[] = [];
 
@@ -846,6 +891,7 @@ export default {
 
           const article = articlesMap[slug];
           validSlugs.push(slug);
+          validPages.push({ slug, title: article.title });
           const safeSources = Array.isArray(article.sources)
             ? article.sources.filter((src) => src && isSafeHttpsUrl(src.url_or_doi))
             : [];
@@ -862,35 +908,42 @@ export default {
           return jsonResponse(request, env, {
             answer_markdown: "This topic is not yet covered in the curated wiki archive.",
             internal_wiki_links: [],
+            internal_wiki_pages: [],
             external_sources: [],
             disclaimer: DISCLAIMER_TEXT,
             is_blocked: false,
             mode,
             safety_notice: safetyNotice,
+            synthesis_offline: false,
           });
         }
 
+        const effectiveSafetyNotice =
+          safetyNotice || (validSlugs.includes(DKA_HHS_SLUG) ? EDUCATIONAL_EMERGENCY_NOTICE : null);
+
         const fullContext = contextBlocks.join("\n\n");
-        const answer = await synthesizeAnswer(
+        const { answer, offline: synthesisOffline, truncated: synthesisTruncated } = await synthesizeAnswer(
           safety.sanitizedQuery,
-          validSlugs,
           fullContext,
           mode,
-          env.GEMINI_API_KEY
+          env.GEMINI_API_KEY,
+          env.GEMINI_MODEL
         );
 
         const responsePayload = {
           answer_markdown: answer,
           internal_wiki_links: validSlugs,
+          internal_wiki_pages: validPages,
           external_sources: collectedSources,
           disclaimer: DISCLAIMER_TEXT,
           is_blocked: false,
           cached: false,
           mode,
-          safety_notice: safetyNotice,
+          safety_notice: effectiveSafetyNotice,
+          synthesis_offline: synthesisOffline,
         };
 
-        if (edgeCache && cacheKeyReq) {
+        if (edgeCache && cacheKeyReq && !synthesisOffline && !synthesisTruncated) {
           await edgeCache.put(
             cacheKeyReq,
             new Response(JSON.stringify(responsePayload), {

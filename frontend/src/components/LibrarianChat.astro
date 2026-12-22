@@ -6,6 +6,8 @@ interface Props {
   articleTitle?: string;
   compact?: boolean;
   collapsible?: boolean;
+  starterQuestions?: string[];
+  anchorId?: string;
 }
 
 const {
@@ -14,17 +16,19 @@ const {
   articleTitle = '',
   compact = false,
   collapsible = false,
+  starterQuestions: customStarterQuestions,
+  anchorId,
 } = Astro.props;
 const turnstileSitekey = import.meta.env.PUBLIC_TURNSTILE_SITEKEY || '';
 const isScoped = Boolean(articleSlug);
 const panelSlugPart = articleSlug ? articleSlug.replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, '') : 'home';
 const panelId = `librarian-panel-${panelSlugPart || 'main'}`;
 
-const starterQuestions = isScoped
+const defaultStarterQuestions = isScoped
   ? [
       'Break down the medical terms on this page',
       'Explain this topic with an everyday analogy',
-      'Summarize the key studies on this page',
+      'What do the primary studies on this page show?',
     ]
   : [
       'What is Type 1.5 diabetes (LADA)?',
@@ -33,17 +37,23 @@ const starterQuestions = isScoped
       'What is prediabetes and how is it different from Type 2?',
     ];
 
-const headingText = isScoped ? 'Ask About This Article' : 'Ask the Diabetes Guide';
-const badgeText = isScoped ? 'Page-Scoped' : 'Evidence-Backed AI';
+const starterQuestions =
+  Array.isArray(customStarterQuestions) && customStarterQuestions.length > 0
+    ? customStarterQuestions
+    : defaultStarterQuestions;
+
+const headingText = isScoped ? 'Ask About This Topic' : 'Ask the Diabetes Guide';
+const badgeText = isScoped ? 'Article + Related' : 'Evidence-Backed AI';
 const descriptionText = isScoped
-  ? `Ask anything about ${articleTitle || 'this article'} in everyday language. Answers come strictly from this page's cited research and never give personal medical advice.`
+  ? `Ask a custom question about ${articleTitle || 'this article'} or how it connects to related conditions. Grounded strictly in curated research — never personal medical advice.`
   : 'Ask questions in everyday language. Answers are synthesized strictly from our curated research archive—never personal medical advice or dosing.';
 const placeholderText = isScoped
-  ? 'Ask anything about this page in plain English...'
+  ? `Ask a custom question about ${articleTitle || 'this topic'} or related articles...`
   : 'Ask a question in everyday language (e.g., What is Type 1.5 diabetes?)...';
 ---
 
 <div
+  id={anchorId || undefined}
   class={`librarian-chat-card not-content ${compact ? 'is-compact' : ''} ${collapsible ? 'is-collapsible' : ''}`}
   data-api-endpoint={apiEndpoint}
   data-turnstile-sitekey={turnstileSitekey}
@@ -146,10 +156,11 @@ const placeholderText = isScoped
     <div data-role="response" class="chat-response is-hidden">
       <div data-role="alert" class="response-alert is-hidden"></div>
       <div data-role="safety-notice" class="response-safety-notice is-hidden" role="alert"></div>
+      <div data-role="offline-notice" class="response-offline-notice is-hidden" role="status"></div>
       <div data-role="answer" class="response-text"></div>
 
       <div data-role="internal-box" class="response-section is-hidden">
-        <h4>Archived Wiki Pages Cited</h4>
+        <h4 data-role="internal-heading">Archived Wiki Pages Cited</h4>
         <ul data-role="internal-list" class="wiki-link-list"></ul>
       </div>
 
@@ -165,9 +176,28 @@ const placeholderText = isScoped
 
 <script>
   const SAFE_INTERNAL_SLUG_RE = /^\/(subtypes|mechanisms|comorbidities)\/[a-z0-9-]+\/$/;
+  const CATEGORY_LABELS: Record<string, string> = {
+    subtypes: 'Subtype',
+    mechanisms: 'Mechanism',
+    comorbidities: 'Comorbidity',
+  };
 
   function isSafeInternalSlug(slug: unknown): slug is string {
     return typeof slug === 'string' && SAFE_INTERNAL_SLUG_RE.test(slug.trim());
+  }
+
+  function categoryFromSlug(slug: string): string {
+    const match = SAFE_INTERNAL_SLUG_RE.exec(slug.trim());
+    return match ? (CATEGORY_LABELS[match[1]] || '') : '';
+  }
+
+  function formatSlugFallbackTitle(slug: string): string {
+    const parts = slug.replace(/^\/|\/$/g, '').split('/');
+    const last = parts[parts.length - 1] || slug;
+    return last
+      .split('-')
+      .map((w) => (w ? w[0].toUpperCase() + w.slice(1) : ''))
+      .join(' ');
   }
 
   function parseSafeHttpsUrl(rawUrl: unknown): string | null {
@@ -289,8 +319,10 @@ const placeholderText = isScoped
     const responseDiv = container.querySelector('[data-role="response"]') as HTMLElement | null;
     const alertBox = container.querySelector('[data-role="alert"]') as HTMLElement | null;
     const safetyNoticeBox = container.querySelector('[data-role="safety-notice"]') as HTMLElement | null;
+    const offlineNoticeBox = container.querySelector('[data-role="offline-notice"]') as HTMLElement | null;
     const answerBox = container.querySelector('[data-role="answer"]') as HTMLElement | null;
     const internalBox = container.querySelector('[data-role="internal-box"]') as HTMLElement | null;
+    const internalHeading = container.querySelector('[data-role="internal-heading"]') as HTMLElement | null;
     const internalList = container.querySelector('[data-role="internal-list"]') as HTMLUListElement | null;
     const externalBox = container.querySelector('[data-role="external-box"]') as HTMLElement | null;
     const externalList = container.querySelector('[data-role="external-list"]') as HTMLUListElement | null;
@@ -438,6 +470,7 @@ const placeholderText = isScoped
       setVisible(responseDiv, false);
       setVisible(alertBox, false);
       setVisible(safetyNoticeBox, false);
+      setVisible(offlineNoticeBox, false);
       setVisible(internalBox, false);
       setVisible(externalBox, false);
       submitBtn.disabled = true;
@@ -462,6 +495,15 @@ const placeholderText = isScoped
         });
 
         if (!res.ok) {
+          if (
+            res.status === 404 &&
+            (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') &&
+            endpoint.startsWith('/api/')
+          ) {
+            throw new Error(
+              'Local API route not found (404). "npm run dev" only runs Astro static pages — run "npm run preview" inside frontend/ to start the local Cloudflare Worker with /api/ask.'
+            );
+          }
           const errData = await res.json().catch(() => ({}));
           throw new Error(errData.detail || `Server returned error (${res.status})`);
         }
@@ -490,22 +532,76 @@ const placeholderText = isScoped
             safetyNoticeBox.appendChild(noticeStrong);
             safetyNoticeBox.appendChild(document.createTextNode(String(data.safety_notice)));
           }
-          if (answerBox) {
+          if (data.synthesis_offline && offlineNoticeBox) {
+            setVisible(offlineNoticeBox, true);
+            offlineNoticeBox.textContent = '';
+            const offlineStrong = document.createElement('strong');
+            offlineStrong.textContent = 'AI Synthesis Temporarily Offline: ';
+            offlineNoticeBox.appendChild(offlineStrong);
+            offlineNoticeBox.appendChild(
+              document.createTextNode(
+                'Live AI explanations are currently unavailable. Explore the matching archive articles and primary peer-reviewed studies below.'
+              )
+            );
+            if (answerBox) answerBox.textContent = '';
+          } else if (answerBox) {
             renderFormattedAnswer(answerBox, String(data.answer_markdown || ''));
           }
         }
 
-        // Render Internal Links via safe DOM construction
-        if (internalList && Array.isArray(data.internal_wiki_links)) {
+        // Render Internal Links with human-readable titles via safe DOM construction
+        if (internalList) {
           internalList.textContent = '';
-          const safeLinks = data.internal_wiki_links.filter(isSafeInternalSlug);
-          if (safeLinks.length > 0) {
+          const pageItems: Array<{ slug: string; title: string }> = [];
+          const seenSlugs = new Set<string>();
+
+          if (Array.isArray(data.internal_wiki_pages)) {
+            for (const p of data.internal_wiki_pages) {
+              if (!p || typeof p !== 'object') continue;
+              const rawSlug = (p as { slug?: unknown }).slug;
+              if (!isSafeInternalSlug(rawSlug)) continue;
+              const normSlug = rawSlug.trim();
+              if (seenSlugs.has(normSlug)) continue;
+              seenSlugs.add(normSlug);
+              const rawTitle = (p as { title?: unknown }).title;
+              const title =
+                typeof rawTitle === 'string' && rawTitle.trim().length > 0
+                  ? rawTitle.trim()
+                  : formatSlugFallbackTitle(normSlug);
+              pageItems.push({ slug: normSlug, title });
+            }
+          }
+
+          if (pageItems.length === 0 && Array.isArray(data.internal_wiki_links)) {
+            for (const link of data.internal_wiki_links) {
+              if (!isSafeInternalSlug(link)) continue;
+              const normSlug = link.trim();
+              if (seenSlugs.has(normSlug)) continue;
+              seenSlugs.add(normSlug);
+              pageItems.push({ slug: normSlug, title: formatSlugFallbackTitle(normSlug) });
+            }
+          }
+
+          if (pageItems.length > 0) {
+            if (internalHeading) {
+              internalHeading.textContent = data.synthesis_offline
+                ? 'Matching Archive Articles'
+                : 'Archived Wiki Pages Cited';
+            }
             setVisible(internalBox, true);
-            for (const link of safeLinks) {
+            for (const item of pageItems) {
               const li = document.createElement('li');
+              const cat = categoryFromSlug(item.slug);
+              if (cat) {
+                const badge = document.createElement('span');
+                badge.className = 'wiki-category-pill';
+                badge.textContent = cat;
+                li.appendChild(badge);
+                li.appendChild(document.createTextNode(' '));
+              }
               const a = document.createElement('a');
-              a.setAttribute('href', link);
-              a.textContent = link;
+              a.setAttribute('href', item.slug);
+              a.textContent = item.title;
               li.appendChild(a);
               internalList.appendChild(li);
             }
@@ -598,6 +694,7 @@ const placeholderText = isScoped
     box-shadow: var(--wiki-shadow-1);
     padding: 1.25rem;
     margin: 1rem 0 1.5rem;
+    scroll-margin-top: 5rem;
   }
 
   @media (min-width: 44rem) {
@@ -950,6 +1047,36 @@ const placeholderText = isScoped
     color: var(--wiki-danger-text);
     font-size: 0.9rem;
     line-height: 1.48;
+  }
+
+  .response-offline-notice {
+    margin-bottom: 0.9rem;
+    padding: 0.85rem 1rem;
+    border-radius: var(--wiki-radius-control);
+    background: #fffbeb;
+    border: 1px solid #d97706;
+    color: #92400e;
+    font-size: 0.9rem;
+    line-height: 1.48;
+  }
+
+  :global([data-theme='dark']) .response-offline-notice {
+    background: rgba(217, 119, 6, 0.16);
+    border-color: #f59e0b;
+    color: #fde68a;
+  }
+
+  .wiki-link-list :global(.wiki-category-pill) {
+    display: inline-block;
+    font-size: 0.68rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 0.1rem 0.48rem;
+    border-radius: 999px;
+    background: var(--wiki-accent-100);
+    color: var(--wiki-accent-text);
+    vertical-align: middle;
   }
 
   .response-text {

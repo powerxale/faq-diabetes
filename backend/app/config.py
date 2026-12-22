@@ -24,12 +24,12 @@ class Settings(BaseSettings):
     CATALOG_PATH: Path = ROOT_DIR / "frontend" / "src" / "content" / "docs" / "catalog.md"
 
     # LLM Settings
-    LIBRARIAN_MODEL: str = "gemini/gemini-2.5-flash"
+    LIBRARIAN_MODEL: str = "gemini/gemini-3.5-flash-lite"
     GEMINI_API_KEY: SecretStr = SecretStr("")
     OPENAI_API_KEY: SecretStr = SecretStr("")
     LLM_TIMEOUT_SECONDS: float = 15.0
-    ROUTER_MAX_TOKENS: int = 256
-    SYNTHESIS_MAX_TOKENS: int = 1024
+    ROUTER_MAX_TOKENS: int = 512
+    SYNTHESIS_MAX_TOKENS: int = 4096
 
     # Turnstile & Proxy Settings
     TURNSTILE_SECRET: SecretStr = SecretStr("")

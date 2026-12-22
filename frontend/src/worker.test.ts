@@ -389,13 +389,13 @@ describe("Cloudflare Worker HTTP Security Controls", () => {
         { ...env, GEMINI_API_KEY: "test-gemini-key" }
       );
       assert.equal(okRes.status, 200);
-      assert.match(seenGeminiBody, /"maxOutputTokens":256/);
+      assert.match(seenGeminiBody, /"maxOutputTokens":512/);
     } finally {
       globalThis.fetch = originalFetch;
     }
   });
 
-  it("supports mode='simple'|'research', article_slug fast-path, DKA notice, and rejects invalid slug/mode", async () => {
+  it("supports mode='simple'|'research', hybrid article_slug + related routing, DKA notice, and rejects invalid slug/mode", async () => {
     const env = makeMockEnv({ GEMINI_API_KEY: "test-gemini-key" });
 
     const badMode = await worker.fetch(
@@ -420,27 +420,38 @@ describe("Cloudflare Worker HTTP Security Controls", () => {
 
     const originalFetch = globalThis.fetch;
     const seenSystems: string[] = [];
+    let callCount = 0;
     try {
       globalThis.fetch = (async (_input: RequestInfo | URL, init?: RequestInit) => {
+        callCount += 1;
         const parsed = JSON.parse(String(init?.body || "{}")) as {
           systemInstruction?: { parts?: Array<{ text?: string }> };
         };
         seenSystems.push(parsed.systemInstruction?.parts?.[0]?.text || "");
+        const text =
+          callCount === 1
+            ? JSON.stringify({
+                selected_slugs: [
+                  "/comorbidities/acute-crises-dka-hhs/",
+                  "/subtypes/type-1-autoimmune-staging/",
+                ],
+              })
+            : "Clear plain-English cross-article answer.";
         return new Response(
           JSON.stringify({
-            candidates: [{ content: { parts: [{ text: "Clear plain-English answer." }] } }],
+            candidates: [{ content: { parts: [{ text }] } }],
           }),
           { status: 200, headers: { "Content-Type": "application/json" } }
         );
       }) as typeof fetch;
 
-      // Scoped to DKA/HHS page -> skips Step 1 routing (only 1 Gemini call) + attaches safety_notice
+      // Hybrid routing anchored on DKA/HHS + related T1D article + DKA safety_notice + titled pages
       const scopedRes = await worker.fetch(
         new Request("https://example.workers.dev/api/ask", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
-            query: "Break down the medical terms on this page",
+            query: "How does this connect to Type 1 autoimmune staging?",
             article_slug: "/comorbidities/acute-crises-dka-hhs/",
             mode: "simple",
           }),
@@ -451,15 +462,58 @@ describe("Cloudflare Worker HTTP Security Controls", () => {
       const scopedData = (await scopedRes.json()) as {
         mode: string;
         safety_notice: string | null;
+        synthesis_offline: boolean;
         internal_wiki_links: string[];
+        internal_wiki_pages: Array<{ slug: string; title: string }>;
       };
       assert.equal(scopedData.mode, "simple");
-      assert.deepEqual(scopedData.internal_wiki_links, ["/comorbidities/acute-crises-dka-hhs/"]);
+      assert.equal(scopedData.synthesis_offline, false);
+      assert.deepEqual(scopedData.internal_wiki_links, [
+        "/comorbidities/acute-crises-dka-hhs/",
+        "/subtypes/type-1-autoimmune-staging/",
+      ]);
+      assert.equal(scopedData.internal_wiki_pages.length, 2);
+      assert.equal(scopedData.internal_wiki_pages[0].slug, "/comorbidities/acute-crises-dka-hhs/");
+      assert.ok(scopedData.internal_wiki_pages[0].title.length > 5);
       assert.match(scopedData.safety_notice || "", /EMERGENCY WARNING/);
-      assert.equal(seenSystems.length, 1);
-      assert.match(seenSystems[0], /8th-grade reading level/);
+      assert.equal(seenSystems.length, 2);
+      assert.match(seenSystems[1], /8th-grade reading level/);
     } finally {
       globalThis.fetch = originalFetch;
     }
+  });
+
+  it("returns honest offline status with titled matching links instead of dumping plain_summary when LLM is unconfigured", async () => {
+    const env = makeMockEnv();
+    const res = await worker.fetch(
+      new Request("https://example.workers.dev/api/ask", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          query: "How does LADA connect to thyroid disease?",
+          article_slug: "/subtypes/lada-pathophysiology/",
+          mode: "simple",
+        }),
+      }),
+      env
+    );
+    assert.equal(res.status, 200);
+    const data = (await res.json()) as {
+      answer_markdown: string;
+      synthesis_offline: boolean;
+      internal_wiki_links: string[];
+      internal_wiki_pages: Array<{ slug: string; title: string }>;
+      external_sources: Array<{ title: string }>;
+    };
+    assert.equal(data.synthesis_offline, true);
+    assert.match(data.answer_markdown, /temporarily offline/i);
+    assert.equal(data.answer_markdown.includes("In Plain English"), false);
+    assert.equal(data.internal_wiki_links.includes("/subtypes/lada-pathophysiology/"), true);
+    assert.equal(
+      data.internal_wiki_links.includes("/comorbidities/autoimmune-thyroid-celiac-overlap/"),
+      true
+    );
+    assert.equal(data.internal_wiki_pages.length, data.internal_wiki_links.length);
+    assert.ok(data.external_sources.length >= 1);
   });
 });

@@ -343,7 +343,7 @@ def test_llm_mode_uses_header_auth_and_escapes_mdx_angles(tmp_path: Path, monkey
         use_llm=True,
     )
 
-    assert result["synthesis_mode"] == "gemini-2.5-flash"
+    assert result["synthesis_mode"] == "gemini-3.5-flash-lite"
     assert result["errors"] == []
     assert "test-secret-key" not in str(captured["url"])
     assert captured["headers"] == {

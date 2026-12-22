@@ -23,9 +23,9 @@ if (catalog) {
 ---
 
 {relatedArticles.length > 0 && (
-  <section class="related-articles not-content" data-pagefind-ignore aria-label="Continue Reading">
+  <section class="related-articles not-content" data-pagefind-ignore aria-label="Connected Articles">
     <div class="related-header">
-      <h2 class="related-title">Continue Reading</h2>
+      <h2 class="related-title">Connected Articles</h2>
       <a href="/catalog/" class="related-browse-all">
         All topics <span aria-hidden="true">→</span>
       </a>
@@ -33,12 +33,14 @@ if (catalog) {
     <div class="related-grid">
       {relatedArticles.map((article) => (
         <a href={article.slug} class="related-card">
-          <div class="related-card-top">
-            <span class="related-cat">{article.shortCategoryLabel}</span>
-            <span class="related-studies">{article.sourceCount} studies</span>
+          <div class="related-card-main">
+            <div class="related-card-meta">
+              <span class="related-cat">{article.shortCategoryLabel}</span>
+              <span class="related-studies">{article.sourceCount} studies</span>
+            </div>
+            <h3 class="related-card-title">{article.title}</h3>
           </div>
-          <h3 class="related-card-title">{article.title}</h3>
-          <p class="related-card-overview">{article.overview}</p>
+          <span class="related-card-arrow" aria-hidden="true">→</span>
         </a>
       ))}
     </div>
@@ -47,8 +49,8 @@ if (catalog) {
 
 <style>
   .related-articles {
-    margin-top: 2.25rem;
-    padding-top: 1.5rem;
+    margin-top: 2rem;
+    padding-top: 1.25rem;
     border-top: 1px solid var(--wiki-border);
   }
 
@@ -57,19 +59,19 @@ if (catalog) {
     align-items: baseline;
     justify-content: space-between;
     gap: 1rem;
-    margin-bottom: 1rem;
+    margin-bottom: 0.75rem;
   }
 
   .related-title {
     margin: 0;
     font-family: var(--wiki-font-serif);
     font-weight: 400;
-    font-size: clamp(1.25rem, 2.2vw, 1.5rem);
+    font-size: clamp(1.2rem, 2.2vw, 1.45rem);
     color: var(--wiki-ink);
   }
 
   .related-browse-all {
-    font-size: 0.85rem;
+    font-size: 0.84rem;
     font-weight: 500;
     color: var(--wiki-accent-text);
     text-decoration: none;
@@ -84,76 +86,83 @@ if (catalog) {
   .related-grid {
     display: grid;
     grid-template-columns: 1fr;
-    gap: 0.85rem;
+    gap: 0.55rem;
   }
 
   @media (min-width: 42rem) {
     .related-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 1rem;
+      gap: 0.6rem;
     }
   }
 
   .related-card {
     display: flex;
-    flex-direction: column;
-    padding: 1rem 1.1rem;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.65rem;
+    padding: 0.62rem 0.85rem;
     border-radius: var(--wiki-radius-control);
     border: 1px solid var(--wiki-border);
     background: var(--wiki-surface);
     box-shadow: var(--wiki-shadow-1);
     text-decoration: none;
     color: inherit;
-    transition: transform 200ms var(--wiki-ease-out), box-shadow 200ms var(--wiki-ease-out), border-color 180ms ease;
+    transition: transform 180ms var(--wiki-ease-out), box-shadow 180ms var(--wiki-ease-out), border-color 150ms ease;
   }
 
   @media (hover: hover) {
     .related-card:hover {
-      transform: translateY(-2px);
+      transform: translateY(-1px);
       box-shadow: var(--wiki-shadow-2);
       border-color: var(--wiki-border-strong);
     }
   }
 
-  .related-card-top {
+  .related-card-main {
+    display: flex;
+    flex-direction: column;
+    gap: 0.22rem;
+    min-width: 0;
+  }
+
+  .related-card-meta {
     display: flex;
     align-items: center;
-    justify-content: space-between;
     gap: 0.5rem;
-    margin-bottom: 0.35rem;
   }
 
   .related-cat {
-    font-size: 0.7rem;
-    font-weight: 500;
+    font-size: 0.68rem;
+    font-weight: 600;
     text-transform: uppercase;
-    letter-spacing: 0.07em;
+    letter-spacing: 0.06em;
     color: var(--wiki-accent-text);
   }
 
   .related-studies {
-    font-size: 0.76rem;
+    font-size: 0.72rem;
     color: var(--wiki-ink-3);
     font-variant-numeric: tabular-nums;
   }
 
   .related-card-title {
-    margin: 0 0 0.35rem;
-    font-family: var(--wiki-font-sans);
-    font-size: 0.96rem;
-    font-weight: 500;
-    line-height: 1.35;
-    color: var(--wiki-ink);
-  }
-
-  .related-card-overview {
     margin: 0;
-    font-size: 0.84rem;
-    line-height: 1.5;
-    color: var(--wiki-ink-2);
+    font-family: var(--wiki-font-sans);
+    font-size: 0.88rem;
+    font-weight: 500;
+    line-height: 1.32;
+    color: var(--wiki-ink);
     display: -webkit-box;
     -webkit-line-clamp: 2;
     -webkit-box-orient: vertical;
     overflow: hidden;
+  }
+
+  .related-card-arrow {
+    flex-shrink: 0;
+    font-size: 0.88rem;
+    color: var(--wiki-accent-text);
+    font-weight: 500;
   }
 </style>

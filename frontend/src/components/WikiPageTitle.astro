@@ -36,6 +36,8 @@ const article = slug && catalog ? catalog.bySlug.get(slug) ?? null : null;
         <span>{article.sourceCount} primary {article.sourceCount === 1 ? 'study' : 'studies'}</span>
         <span aria-hidden="true">·</span>
         <span>~{article.readingMinutes} min read</span>
+        <span aria-hidden="true">·</span>
+        <a href="#ask-librarian" class="wiki-meta-ask">Ask a question ↓</a>
       </div>
     </div>
   </div>
@@ -151,10 +153,23 @@ const article = slug && catalog ? catalog.bySlug.get(slug) ?? null : null;
 
   .wiki-meta-stats {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: 0.45rem;
     font-size: 0.82rem;
     color: var(--wiki-ink-3);
     font-variant-numeric: tabular-nums;
+  }
+
+  .wiki-meta-ask {
+    color: var(--wiki-accent-text);
+    font-weight: 500;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .wiki-meta-ask:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
   }
 </style>
