@@ -46,6 +46,7 @@ related_pages:
 - /comorbidities/acute-crises-dka-hhs/
 - /comorbidities/autonomic-neuropathy-gastroparesis/
 - /comorbidities/diabetic-foot-wound-healing/
+- /subtypes/pediatric-geriatric-diabetes/
 ---
 
 ## Pathophysiological Overview

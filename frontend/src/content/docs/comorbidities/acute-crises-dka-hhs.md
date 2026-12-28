@@ -63,6 +63,7 @@ related_pages:
 - /comorbidities/diabetic-cardiomyopathy-heart-failure/
 - /subtypes/neonatal-diabetes-mechanisms/
 - /comorbidities/hypoglycemia-unawareness/
+- /subtypes/pediatric-geriatric-diabetes/
 ---
 
 ## Pathophysiological Divergence: Classic DKA vs. HHS

@@ -61,6 +61,7 @@ related_pages:
 - /subtypes/mody-monogenic-subtypes/
 - /mechanisms/metformin-insulin-mechanisms/
 - /subtypes/secondary-drug-induced-diabetes/
+- /mechanisms/gut-microbiome-intestinal-barrier/
 ---
 
 ## Pathophysiological Overview

@@ -57,6 +57,7 @@ related_pages:
 - /mechanisms/islet-autoantibodies-c-peptide/
 - /mechanisms/metformin-insulin-mechanisms/
 - /subtypes/secondary-drug-induced-diabetes/
+- /mechanisms/gut-microbiome-intestinal-barrier/
 ---
 
 ## Genetic Susceptibility and Islet Vulnerability

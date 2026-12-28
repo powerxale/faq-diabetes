@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-28T16:46:57Z",
+  "updated_at": "2026-12-28T16:48:34Z",
   "entries": {
     "10.2337/dc21-1752": {
       "doi": "10.2337/dc21-1752",
@@ -461,7 +461,8 @@
       ],
       "ingest_status": "ingested",
       "ingested_into_slugs": [
-        "/comorbidities/acute-crises-dka-hhs/"
+        "/comorbidities/acute-crises-dka-hhs/",
+        "/subtypes/pediatric-geriatric-diabetes/"
       ],
       "ingested_at": "2026-12-05T10:16:06Z"
     },
@@ -643,7 +644,8 @@
       ],
       "ingest_status": "ingested",
       "ingested_into_slugs": [
-        "/mechanisms/beta-cell-dysfunction-dedifferentiation/"
+        "/mechanisms/beta-cell-dysfunction-dedifferentiation/",
+        "/mechanisms/gut-microbiome-intestinal-barrier/"
       ],
       "ingested_at": "2026-12-05T10:16:15Z"
     },
@@ -899,7 +901,8 @@
       "ingest_status": "ingested",
       "ingested_into_slugs": [
         "/mechanisms/hba1c-cgm-biomarkers/",
-        "/comorbidities/masld-hepatic-steatosis/"
+        "/comorbidities/masld-hepatic-steatosis/",
+        "/subtypes/pediatric-geriatric-diabetes/"
       ],
       "ingested_at": "2026-12-05T10:16:24Z"
     },
@@ -1240,7 +1243,8 @@
       "ingest_status": "ingested",
       "ingested_into_slugs": [
         "/subtypes/type-3c-pancreatogenic-diabetes/",
-        "/mechanisms/incretin-axis-glp1-gip-glucagon/"
+        "/mechanisms/incretin-axis-glp1-gip-glucagon/",
+        "/mechanisms/gut-microbiome-intestinal-barrier/"
       ]
     },
     "10.1038/s41392-022-00974-4": {
@@ -1265,7 +1269,8 @@
       "ingest_status": "ingested",
       "ingested_into_slugs": [
         "/subtypes/type-3c-pancreatogenic-diabetes/",
-        "/subtypes/secondary-drug-induced-diabetes/"
+        "/subtypes/secondary-drug-induced-diabetes/",
+        "/mechanisms/gut-microbiome-intestinal-barrier/"
       ]
     },
     "10.1093/nar/gkae1010": {
@@ -1670,7 +1675,8 @@
       "ingest_status": "ingested",
       "ingested_into_slugs": [
         "/mechanisms/islet-autoantibodies-c-peptide/",
-        "/comorbidities/hypoglycemia-unawareness/"
+        "/comorbidities/hypoglycemia-unawareness/",
+        "/subtypes/pediatric-geriatric-diabetes/"
       ]
     },
     "10.1161/circulationaha.122.061732": {
@@ -2176,8 +2182,10 @@
       "topic_ids": [
         "sleep-apnea-neurocognitive-depression"
       ],
-      "ingest_status": "pending",
-      "ingested_into_slugs": []
+      "ingest_status": "ingested",
+      "ingested_into_slugs": [
+        "/comorbidities/sleep-apnea-neurocognitive-depression/"
+      ]
     },
     "10.1002/jev2.12404": {
       "doi": "10.1002/jev2.12404",
@@ -2196,8 +2204,10 @@
       "topic_ids": [
         "sleep-apnea-neurocognitive-depression"
       ],
-      "ingest_status": "pending",
-      "ingested_into_slugs": []
+      "ingest_status": "ingested",
+      "ingested_into_slugs": [
+        "/comorbidities/sleep-apnea-neurocognitive-depression/"
+      ]
     },
     "10.1016/s2468-2667(21)00249-8": {
       "doi": "10.1016/s2468-2667(21)00249-8",
@@ -2216,8 +2226,10 @@
       "topic_ids": [
         "sleep-apnea-neurocognitive-depression"
       ],
-      "ingest_status": "pending",
-      "ingested_into_slugs": []
+      "ingest_status": "ingested",
+      "ingested_into_slugs": [
+        "/comorbidities/sleep-apnea-neurocognitive-depression/"
+      ]
     }
   }
 }

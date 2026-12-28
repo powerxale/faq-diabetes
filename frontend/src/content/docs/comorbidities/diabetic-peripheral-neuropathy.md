@@ -55,6 +55,8 @@ related_pages:
 - /comorbidities/autonomic-neuropathy-gastroparesis/
 - /comorbidities/diabetic-foot-wound-healing/
 - /subtypes/neonatal-diabetes-mechanisms/
+- /subtypes/pediatric-geriatric-diabetes/
+- /comorbidities/sleep-apnea-neurocognitive-depression/
 ---
 
 ## Classification & Clinical Burden of Diabetic Neuropathies

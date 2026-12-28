@@ -64,6 +64,7 @@ related_pages:
 - /comorbidities/acute-crises-dka-hhs/
 - /comorbidities/diabetic-kidney-disease/
 - /comorbidities/diabetic-cardiomyopathy-heart-failure/
+- /comorbidities/sleep-apnea-neurocognitive-depression/
 ---
 
 ## Pathophysiological Overview

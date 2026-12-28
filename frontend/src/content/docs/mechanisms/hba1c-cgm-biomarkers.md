@@ -58,6 +58,7 @@ related_pages:
 - /mechanisms/incretin-axis-glp1-gip-glucagon/
 - /mechanisms/sglt2-incretin-pharmacology/
 - /mechanisms/exercise-nutrition-circadian/
+- /comorbidities/sleep-apnea-neurocognitive-depression/
 ---
 
 ## Glycated Hemoglobin ($\text{HbA}_{1\text{c}}$) Kinetics & Epidemiological Validation
