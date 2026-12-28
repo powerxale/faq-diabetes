@@ -151,5 +151,9 @@ typing-inspection==0.4.5
     #   pydantic-settings
 urllib3==2.8.0
     # via requests
+uv==0.14.0
+    # via diabetes-librarian-backend (backend/pyproject.toml)
 uvicorn==0.55.0
+    # via diabetes-librarian-backend (backend/pyproject.toml)
+zizmor==1.33.1
     # via diabetes-librarian-backend (backend/pyproject.toml)
