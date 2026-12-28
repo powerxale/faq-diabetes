@@ -232,3 +232,23 @@ This document records chronological curation events, including `INGEST`, `LINT`,
   - `raw/2022-microbiota-in-health-and-diseases.md`
   - `raw/2023-the-global-epidemiology-of-nonalcoholic-fatty-liver-disease-nafld-a.md`
   - `raw/2025-breast-cancer-pathogenesis-and-treatments.md`
+
+---
+
+### [2026-12-28 16:48] INGEST: Automated `raw/` Pipeline (9 source(s))
+- **Operation:** Automated `OPERATION 1: INGEST` (deterministic-fallback)
+- **Curator:** Automated Pipeline (`scripts/auto_ingest.py`)
+- **Files Created:**
+  - `comorbidities/sleep-apnea-neurocognitive-depression.md`
+  - `mechanisms/gut-microbiome-intestinal-barrier.md`
+  - `subtypes/pediatric-geriatric-diabetes.md`
+- **Raw Sources Marked Ingested:**
+  - `raw/2020-cognitive-dysfunction-in-diabetes-how-to-implement-emerging-guideli.md`
+  - `raw/2024-minimal-information-for-studies-of-extracellular-vesicles-misev2023.md`
+  - `raw/2022-estimation-of-the-global-prevalence-of-dementia-in-2019-and-forecas.md`
+  - `raw/2024-nf-b-in-biology-and-targeted-therapy-new-insights-and-translational.md`
+  - `raw/2019-supplementation-with-akkermansia-muciniphila-in-overweight-and-obes.md`
+  - `raw/2022-microbiota-in-health-and-diseases.md`
+  - `raw/2022-management-of-hyperglycaemia-in-type-2-diabetes-2022-a-consensus-re.md`
+  - `raw/2012-management-of-hyperglycemia-in-type-2-diabetes-a-patient-centered-a.md`
+  - `raw/2010-standards-of-medical-care-in-diabetes-2010.md`

@@ -54,6 +54,7 @@ related_pages:
 - /comorbidities/diabetic-peripheral-neuropathy/
 - /mechanisms/genetics-epigenetics-diabetes/
 - /comorbidities/diabetic-foot-wound-healing/
+- /mechanisms/gut-microbiome-intestinal-barrier/
 ---
 
 ## The Cardiorenal–Atherosclerotic Nexus in Diabetes
