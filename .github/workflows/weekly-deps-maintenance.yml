@@ -1,0 +1,302 @@
+name: Weekly Dependency & Lockfile Maintenance
+
+on:
+  schedule:
+    # Mondays at 04:05 UTC (after 03:30 Dependabot, before 04:23 security-audit and 06:17 harvest)
+    - cron: '5 4 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  auto-merge-dependabot:
+    name: Auto-Merge Passing Minor/Patch Dependabot PRs
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - name: Enable auto-merge on eligible minor/patch Dependabot PRs
+        env:
+          AUTOMATION_PAT: ${{ secrets.AUTOMATION_PAT }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          if [ -z "${AUTOMATION_PAT:-}" ]; then
+            echo "AUTOMATION_PAT is not configured; skipping Dependabot auto-merge."
+            exit 0
+          fi
+          export GH_TOKEN="$AUTOMATION_PAT"
+
+          PRS_JSON="$(mktemp)"
+          trap 'rm -f "$PRS_JSON"' EXIT
+
+          gh pr list \
+            --repo "$REPO" \
+            --author "app/dependabot" \
+            --state open \
+            --limit 30 \
+            --json number,url,headRefName,title,body,autoMergeRequest > "$PRS_JSON"
+
+          ELIGIBLE_URLS="$(python3 - "$PRS_JSON" <<'PY'
+          import json
+          import re
+          import sys
+
+          with open(sys.argv[1], encoding="utf-8") as fh:
+              prs = json.load(fh)
+
+          allowed_prefixes = (
+              "dependabot/npm_and_yarn/frontend/frontend-minor-patch",
+              "dependabot/pip/backend/backend-minor-patch",
+              "dependabot/github_actions/github-actions-minor-patch",
+              "dependabot/github_actions/codeql-action",
+          )
+          bump_re = re.compile(
+              r"\bfrom\s+v?(\d+)\.\d+(?:\.\d+)?\S*\s+to\s+v?(\d+)\.\d+(?:\.\d+)?",
+              re.IGNORECASE,
+          )
+
+          for pr in prs:
+              if pr.get("autoMergeRequest"):
+                  continue
+              head = pr.get("headRefName", "")
+              if not any(head.startswith(p) for p in allowed_prefixes):
+                  continue
+              text = f"{pr.get('title', '')}\n{pr.get('body', '')}"
+              bumps = bump_re.findall(text)
+              if any(int(old_major) != int(new_major) for old_major, new_major in bumps):
+                  continue
+              print(pr["url"])
+          PY
+          )"
+
+          if [ -z "$ELIGIBLE_URLS" ]; then
+            echo "No eligible minor/patch Dependabot PRs need auto-merge."
+            exit 0
+          fi
+
+          while IFS= read -r PR_URL; do
+            [ -z "$PR_URL" ] && continue
+            echo "Enabling auto-merge on $PR_URL"
+            for attempt in 1 2 3; do
+              if gh pr merge --auto --squash "$PR_URL"; then
+                break
+              fi
+              if [ "$attempt" -eq 3 ]; then
+                echo "Warning: Could not enable auto-merge on $PR_URL after 3 attempts." >&2
+              fi
+              sleep 3
+            done
+          done <<< "$ELIGIBLE_URLS"
+
+  lockfile-security-refresh:
+    name: Refresh Lockfiles & Track Unresolved Advisories
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '22'
+          cache: 'npm'
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+          cache-dependency-path: backend/requirements-dev.lock
+
+      - name: Install locked Node and Python dependencies
+        run: |
+          set -euo pipefail
+          (cd frontend && npm ci)
+          python -m pip install -r backend/requirements-dev.lock
+          python -m pip install --no-deps -e ./backend
+
+      - name: Attempt non-breaking lockfile security self-heal
+        run: |
+          set -euo pipefail
+          if ! (cd frontend && npm audit --audit-level=moderate >/dev/null 2>&1); then
+            echo "Frontend npm advisories found; attempting non-breaking npm audit fix..."
+            (cd frontend && npm audit fix --audit-level=moderate || true)
+          fi
+
+          if ! python -m pip_audit --progress-spinner off -r backend/requirements.lock >/dev/null 2>&1 || \
+             ! python -m pip_audit --progress-spinner off -r backend/requirements-dev.lock >/dev/null 2>&1; then
+            echo "Python lockfile advisories found; recompiling uv lockfiles..."
+            python -m uv pip compile backend/pyproject.toml --upgrade -o backend/requirements.lock --python-version 3.12
+            python -m uv pip compile backend/pyproject.toml --extra dev --upgrade -o backend/requirements-dev.lock --python-version 3.12
+            python -m pip install -r backend/requirements-dev.lock
+          fi
+
+      - name: Check if lockfiles changed
+        id: lockfiles
+        run: |
+          set -euo pipefail
+          if [ -z "$(git status --porcelain frontend/package-lock.json backend/requirements.lock backend/requirements-dev.lock)" ]; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "No lockfile updates needed."
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Validate frontend and backend after lockfile refresh
+        if: steps.lockfiles.outputs.changed == 'true'
+        run: |
+          set -euo pipefail
+          (cd frontend && npm run typecheck && npm run build && npm test)
+          python scripts/validate_wiki.py --coverage
+          python -m pytest backend/tests scripts/tests -v
+          python -m ruff check backend scripts
+
+      - name: Open or update lockfile refresh Pull Request
+        if: steps.lockfiles.outputs.changed == 'true'
+        env:
+          AUTOMATION_PAT: ${{ secrets.AUTOMATION_PAT }}
+          FALLBACK_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          if [ -n "${AUTOMATION_PAT:-}" ]; then
+            export GH_TOKEN="$AUTOMATION_PAT"
+            AUTO_MERGE="true"
+          else
+            export GH_TOKEN="$FALLBACK_TOKEN"
+            AUTO_MERGE="false"
+          fi
+
+          BRANCH="deps/auto-lockfile-security"
+          gh auth setup-git --hostname github.com
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git checkout -B "$BRANCH"
+          git add frontend/package-lock.json backend/requirements.lock backend/requirements-dev.lock
+          git commit -m "build(deps): automated lockfile security refresh"
+          git push --force -u origin "$BRANCH"
+
+          EXISTING_PR="$(gh pr list --repo "$REPO" --head "$BRANCH" --state open --json url --jq '.[0].url // ""')"
+          if [ -n "$EXISTING_PR" ]; then
+            PR_URL="$EXISTING_PR"
+            echo "Updated existing lockfile refresh PR: $PR_URL"
+          else
+            PR_URL="$(gh pr create \
+              --repo "$REPO" \
+              --base main \
+              --head "$BRANCH" \
+              --title "build(deps): automated lockfile security refresh ($(date -u +%Y-%m-%d))" \
+              --body "Automated non-breaking lockfile security refresh via \`npm audit fix\` / \`uv pip compile --upgrade\`. Passed \`typecheck\`, \`build\`, \`npm test\`, \`validate_wiki.py\`, \`pytest\`, and \`ruff\`.")"
+            echo "Created PR: $PR_URL"
+          fi
+
+          if [ "$AUTO_MERGE" = "true" ]; then
+            for attempt in 1 2 3; do
+              if gh pr merge --auto --squash "$PR_URL"; then
+                break
+              fi
+              if [ "$attempt" -eq 3 ]; then
+                echo "Warning: Failed to enable auto-merge on $PR_URL" >&2
+              fi
+              sleep 3
+            done
+          fi
+
+      - name: Sync deduplicated advisory tracking issue
+        env:
+          AUTOMATION_PAT: ${{ secrets.AUTOMATION_PAT }}
+          FALLBACK_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          if [ -n "${AUTOMATION_PAT:-}" ]; then
+            export GH_TOKEN="$AUTOMATION_PAT"
+          else
+            export GH_TOKEN="$FALLBACK_TOKEN"
+          fi
+
+          REPORT_FILE="$(mktemp)"
+          trap 'rm -f "$REPORT_FILE"' EXIT
+
+          HAS_UNRESOLVED="false"
+
+          if ! (cd frontend && npm audit --audit-level=moderate > "$REPORT_FILE.npm" 2>&1); then
+            HAS_UNRESOLVED="true"
+            {
+              echo "## Frontend (\`npm audit --audit-level=moderate\`)"
+              echo '```text'
+              cat "$REPORT_FILE.npm"
+              echo '```'
+              echo ""
+            } >> "$REPORT_FILE"
+          fi
+          rm -f "$REPORT_FILE.npm"
+
+          if ! python -m pip_audit --progress-spinner off -r backend/requirements.lock > "$REPORT_FILE.pip_rt" 2>&1; then
+            HAS_UNRESOLVED="true"
+            {
+              echo "## Backend Runtime (\`backend/requirements.lock\`)"
+              echo '```text'
+              cat "$REPORT_FILE.pip_rt"
+              echo '```'
+              echo ""
+            } >> "$REPORT_FILE"
+          fi
+          rm -f "$REPORT_FILE.pip_rt"
+
+          if ! python -m pip_audit --progress-spinner off -r backend/requirements-dev.lock > "$REPORT_FILE.pip_dev" 2>&1; then
+            HAS_UNRESOLVED="true"
+            {
+              echo "## Backend Dev/CI (\`backend/requirements-dev.lock\`)"
+              echo '```text'
+              cat "$REPORT_FILE.pip_dev"
+              echo '```'
+              echo ""
+            } >> "$REPORT_FILE"
+          fi
+          rm -f "$REPORT_FILE.pip_dev"
+
+          ISSUE_TITLE="[Security Advisory] Unresolved transitive dependency advisories"
+          OPEN_ISSUE_NUM="$(gh issue list --repo "$REPO" --state open --search "\"$ISSUE_TITLE\" in:title" --json number,title --jq ".[] | select(.title == \"$ISSUE_TITLE\") | .number" | head -n 1 || true)"
+
+          if [ "$HAS_UNRESOLVED" = "true" ]; then
+            BODY_FILE="$(mktemp)"
+            trap 'rm -f "$REPORT_FILE" "$BODY_FILE"' EXIT
+            {
+              echo "Automated weekly dependency maintenance detected transitive advisories that could not be resolved by non-breaking \`npm audit fix\` or \`uv pip compile --upgrade\`."
+              echo ""
+              echo "Last checked: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+              echo ""
+              cat "$REPORT_FILE"
+            } > "$BODY_FILE"
+
+            if [ -n "$OPEN_ISSUE_NUM" ]; then
+              gh issue edit "$OPEN_ISSUE_NUM" --repo "$REPO" --body-file "$BODY_FILE"
+              echo "Updated existing advisory issue #$OPEN_ISSUE_NUM"
+            else
+              if ! gh issue create --repo "$REPO" --title "$ISSUE_TITLE" --label security --body-file "$BODY_FILE"; then
+                gh issue create --repo "$REPO" --title "$ISSUE_TITLE" --body-file "$BODY_FILE"
+              fi
+            fi
+          elif [ -n "$OPEN_ISSUE_NUM" ]; then
+            gh issue close "$OPEN_ISSUE_NUM" --repo "$REPO" --comment "All transitive advisories are now resolved in repository lockfiles."
+            echo "Closed resolved advisory issue #$OPEN_ISSUE_NUM"
+          else
+            echo "All lockfiles are clean; no open advisory tracking issue."
+          fi
