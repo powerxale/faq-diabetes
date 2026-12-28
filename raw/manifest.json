@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-21T15:32:41Z",
+  "updated_at": "2026-12-28T16:46:57Z",
   "entries": {
     "10.2337/dc21-1752": {
       "doi": "10.2337/dc21-1752",
@@ -456,7 +456,8 @@
       "sha256": "3ae1b808d4e4dbc08f86849d808aa52f410acef8b9e392eec7a57621a4d688da",
       "fetched_at": "2026-12-02T21:41:16Z",
       "topic_ids": [
-        "acute-crises-dka-hhs-pathophysiology"
+        "acute-crises-dka-hhs-pathophysiology",
+        "pediatric-and-geriatric-diabetes-physiology"
       ],
       "ingest_status": "ingested",
       "ingested_into_slugs": [
@@ -637,7 +638,8 @@
       "sha256": "f06b0ed618042e091c9d06b46802ad7eee24016896317d7053d3a2b28944a118",
       "fetched_at": "2026-12-02T21:47:47Z",
       "topic_ids": [
-        "beta-cell-dysfunction-dedifferentiation"
+        "beta-cell-dysfunction-dedifferentiation",
+        "gut-microbiome-intestinal-barrier"
       ],
       "ingest_status": "ingested",
       "ingested_into_slugs": [
@@ -891,7 +893,8 @@
       "fetched_at": "2026-12-02T23:13:24Z",
       "topic_ids": [
         "hba1c-cgm-biomarkers-diagnostics",
-        "masld-mash-hepatic-steatosis"
+        "masld-mash-hepatic-steatosis",
+        "pediatric-and-geriatric-diabetes-physiology"
       ],
       "ingest_status": "ingested",
       "ingested_into_slugs": [
@@ -1231,7 +1234,8 @@
       "fetched_at": "2026-12-07T05:21:13Z",
       "topic_ids": [
         "type-3c-pancreatogenic-diabetes",
-        "incretin-axis-glp1-gip-glucagon"
+        "incretin-axis-glp1-gip-glucagon",
+        "gut-microbiome-intestinal-barrier"
       ],
       "ingest_status": "ingested",
       "ingested_into_slugs": [
@@ -1255,7 +1259,8 @@
       "fetched_at": "2026-12-07T05:21:28Z",
       "topic_ids": [
         "type-3c-pancreatogenic-diabetes",
-        "secondary-drug-induced-diabetes"
+        "secondary-drug-induced-diabetes",
+        "gut-microbiome-intestinal-barrier"
       ],
       "ingest_status": "ingested",
       "ingested_into_slugs": [
@@ -1659,7 +1664,8 @@
       "fetched_at": "2026-12-07T05:29:04Z",
       "topic_ids": [
         "islet-autoantibodies-c-peptide-diagnostics",
-        "hypoglycemia-unawareness-counterregulation"
+        "hypoglycemia-unawareness-counterregulation",
+        "pediatric-and-geriatric-diabetes-physiology"
       ],
       "ingest_status": "ingested",
       "ingested_into_slugs": [
@@ -2152,6 +2158,66 @@
       "ingested_into_slugs": [
         "/subtypes/secondary-drug-induced-diabetes/"
       ]
+    },
+    "10.1007/s00125-019-04977-9": {
+      "doi": "10.1007/s00125-019-04977-9",
+      "pmid": "31420699",
+      "pmcid": "PMC6890615",
+      "title": "Cognitive dysfunction in diabetes: how to implement emerging guidelines.",
+      "authors": "Biessels GJ, Whitmer RA",
+      "year": 2020,
+      "journal": "Diabetologia",
+      "study_type": "Pathophysiology Review",
+      "access_level": "full_text_oa",
+      "quality_score": 88.78,
+      "raw_file": "raw/2020-cognitive-dysfunction-in-diabetes-how-to-implement-emerging-guideli.md",
+      "sha256": "8d534082d3bcc72ced1f6b375a76df5785d341002fcc2bdd1b58c1a6d4db8ec7",
+      "fetched_at": "2026-12-28T16:45:30Z",
+      "topic_ids": [
+        "sleep-apnea-neurocognitive-depression"
+      ],
+      "ingest_status": "pending",
+      "ingested_into_slugs": []
+    },
+    "10.1002/jev2.12404": {
+      "doi": "10.1002/jev2.12404",
+      "pmid": "38326288",
+      "pmcid": "PMC10850029",
+      "title": "Minimal information for studies of extracellular vesicles (MISEV2023): From basic to advanced approaches.",
+      "authors": "Welsh JA, Goberdhan DCI, O'Driscoll L, et al.",
+      "year": 2024,
+      "journal": "Journal of extracellular vesicles",
+      "study_type": "Pathophysiology Review",
+      "access_level": "full_text_oa",
+      "quality_score": 88.0,
+      "raw_file": "raw/2024-minimal-information-for-studies-of-extracellular-vesicles-misev2023.md",
+      "sha256": "0dc4da76afd9afacc06fefdc1c1952c4fb6ed3d1159c20f53b3e4713b6dfee39",
+      "fetched_at": "2026-12-28T16:46:04Z",
+      "topic_ids": [
+        "sleep-apnea-neurocognitive-depression"
+      ],
+      "ingest_status": "pending",
+      "ingested_into_slugs": []
+    },
+    "10.1016/s2468-2667(21)00249-8": {
+      "doi": "10.1016/s2468-2667(21)00249-8",
+      "pmid": "34998485",
+      "pmcid": "PMC8810394",
+      "title": "Estimation of the global prevalence of dementia in 2019 and forecasted prevalence in 2050: an analysis for the Global Burden of Disease Study 2019.",
+      "authors": "GBD 2019 Dementia Forecasting Collaborators",
+      "year": 2022,
+      "journal": "The Lancet. Public health",
+      "study_type": "Pathophysiology Review",
+      "access_level": "full_text_oa",
+      "quality_score": 88.0,
+      "raw_file": "raw/2022-estimation-of-the-global-prevalence-of-dementia-in-2019-and-forecas.md",
+      "sha256": "07fec6c4128ecedb37ccbd799eff512c147ac9a7c52c9dcd6166c47043749ace",
+      "fetched_at": "2026-12-28T16:46:57Z",
+      "topic_ids": [
+        "sleep-apnea-neurocognitive-depression"
+      ],
+      "ingest_status": "pending",
+      "ingested_into_slugs": []
     }
   }
 }
